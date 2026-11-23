@@ -469,6 +469,13 @@ Before - only records with exactly the same value were found, so a partial value
 === "Before"
     ![CXBOX-1281-before.gif](v3.0.2/CXBOX-1281-before.gif)
 
+#### Fixed: List, Tree - column title with a value of the record
+<!-- CXBOX-1464 -->
+
+Before - a column title with `${...}` showed the template in the window of the columns ("Additional columns", "Change") and in the Excel export, while the header of the table showed the value of the record.
+
+After - the window of the columns and the Excel export show the same title as the header. See [Calculated field title](/widget/type/list/list/#calculatedfieldtitle).
+
 #### Fixed: AdditionalInfo - full width when hidden
 <!-- CXBOX-318 -->
 

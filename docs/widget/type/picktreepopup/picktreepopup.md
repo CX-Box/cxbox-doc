@@ -617,8 +617,35 @@ After an action (save, delete, cancel-create) the popup refreshes only the **nod
 !!! info
     Sibling records and parent records are **not** refreshed automatically. `PostAction.refreshBC` is not supported for a tree in this release: the root page is loaded again, but the expanded nodes and their already loaded child records stay as they are.
 
-#### Customization of displayed columns
-not applicable
+#### <a id="customizationcolumns">Customization of displayed columns</a>
+Available since [v2.0.11](/new/version2011/)
+
+The user hides and swaps the columns of the popup by the gear icon above its tree, in the same way as on a
+[List](/widget/type/list/list/#customization-of-displayed-columns) widget. The settings are personal for the user and are
+stored in the *ADDITIONAL_FIELDS* table under the `view` of the popup and the `widget` of its **.widget.json**.
+
+!!! info
+    The service fields of the tree (`parentId`, `isLeaf`) are `hidden`, so they are not shown in the settings.
+
+###### How to add?
+??? Example
+    Add in **options** parameter **additional** to corresponding **.widget.json** of the popup.
+
+    ```
+    "additional": {
+      "enabled": true
+    }
+    ```
+
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/picktree/customizationcolumns/myentity3352pickpickpicktreepopup.widget.json
+    --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3352/view/myexample3352form){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/picktree/customizationcolumns){:target="_blank"}
+
 #### Filtration
 ##### Basic
 see more  [Fields](/widget/type/property/filtration/filtration/)
@@ -726,9 +753,68 @@ The result of a full text search is displayed in the same way as the result of f
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/tree/base/inner){:target="_blank"}
 
 ##### Personal filter group
-not applicable
+Available since [v2.0.11](/new/version2011/)
+
+A filter the user has filled in the popup can be saved as a personal group and applied again from the select above the
+tree of the popup, in the same way as on a [List](/widget/type/list/list/#personal-filter-group) widget. The window
+"Filter group setting" is opened by the gear icon above the tree and is shown above the popup.
+see [Personal filter group](/widget/type/property/filtration/filtration/#by-personal-filter-group)
+
+###### How does it look?
+![filtergroup_picktree.gif](../property/filtration/filtergroup_picktree.gif)
+
+###### How to add?
+??? Example
+    The steps are done for the business component of the popup.
+
+    `Step 1` Add **@SearchParameter** to corresponding **DataResponseDTO**.
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/property/filtration/filtergroup/forpicklist/MyEntity3630PickDTO.java
+    --8<--
+    ```
+
+    `Step 2` Add **fields.enableFilter** to corresponding **FieldMetaBuilder**.
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/property/filtration/filtergroup/forpicklist/MyEntity3630PickMeta.java:buildIndependentMeta
+    --8<--
+    ```
+
+    `Step 3` Add **filterSetting** to the **.widget.json** of the popup.
+
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/property/filtration/filtergroup/myentity3630pickpicktreepopup.widget.json
+    --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3616/view/myexample3616picktreepopup){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/property/filtration/filtergroup){:target="_blank"}
+
 ##### Filter group
-not applicable
+Available since [v2.0.11](/new/version2011/)
+
+The filter groups of the **business component of the popup** (**BC_FILTER_GROUPS**) are shown in the select above the
+tree of the popup.
+see [Filter group](/widget/type/property/filtration/filtration/#by-filter-group)
+
+###### How does it look?
+![filter_group_save_picktree.gif](../property/filtration/filter_group_save_picktree.gif)
+
+###### How to add?
+??? Example
+    Add the business component **of the popup** in **BC_FILTER_GROUPS** TABLE
+
+      ```csv
+        name;bc;filters;ID
+        Dictionary = High;myEntity3618PickPick;customFieldDictionary.equalsOneOf=%5B%22High%22%5D;
+      ```
+
+    The found records are shown by the [search modes](#searchmodes).
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3616/view/myexample3618picktreepopup){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/property/filtration/filtergroupsave){:target="_blank"}
 
 #### <a id="searchmodes">Search modes</a>
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3261/view/myexample3261list){:target="_blank"} ·

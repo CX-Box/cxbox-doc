@@ -546,8 +546,39 @@ There are three methods to create a record:
 not applicable
 
 ### Additional properties
-#### Customization of displayed columns
-not applicable
+#### <a id="customizationcolumns">Customization of displayed columns</a>
+Available since [v2.0.11](/new/version2011/)
+
+The user hides and swaps the columns of the popup by the gear icon above its table, in the same way as on a
+[List](/widget/type/list/list/#customization-of-displayed-columns) widget. The settings are personal for the user and are
+stored in the *ADDITIONAL_FIELDS* table under the `view` of the popup and the `widget` of its **.widget.json**.
+
+!!! info
+    The checkbox column of the multiple selection is not a field of the widget: it is not shown in the settings, it is not
+    moved and the fields of the popup cannot be dragged over it.
+
+###### How to add?
+??? Example
+    Add in **options** parameter **additional** to corresponding **.widget.json** of the popup.
+
+    ```
+    "additional": {
+      "enabled": true
+    }
+    ```
+
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/assoc/customizationcolumns/myentity3078assocpickassoclistpopup.widget.json
+    --8<--
+    ```
+
+    Pre-hidden columns are set by **options**.**additional**.**fields**, as on a
+    [List](/widget/type/list/list/#customization-of-displayed-columns).
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3078/view/myexample3078form){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/assoc/customizationcolumns){:target="_blank"}
+
 #### Filtration
 ##### Basic
 see more  [Fields](/widget/type/property/filtration/filtration/)
@@ -641,12 +672,107 @@ see [FullTextSearch](/widget/type/property/filtration/filtration/#by-fulltextsea
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/property/filtration/fulltextsearch/forassoc){:target="_blank"}
 
 ##### Personal filter group
-not applicable
+Available since [v2.0.11](/new/version2011/)
+
+A filter the user has filled in the popup can be saved as a personal group and applied again from the select above the
+table of the popup, in the same way as on a [List](/widget/type/list/list/#personal-filter-group) widget. The window
+"Filter group setting" is opened by the gear icon above the table and is shown above the popup.
+see [Personal filter group](/widget/type/property/filtration/filtration/#by-personal-filter-group)
+
+###### How does it look?
+![filtergroup_assoc.gif](../property/filtration/filtergroup_assoc.gif)
+
+###### How to add?
+??? Example
+    The steps are done for the business component of the popup.
+
+    `Step 1` Add **@SearchParameter** to corresponding **DataResponseDTO**.
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/property/filtration/filtergroup/forassoc/MyEntity3623PickDTO.java
+    --8<--
+    ```
+
+    `Step 2` Add **fields.enableFilter** to corresponding **FieldMetaBuilder**.
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/property/filtration/filtergroup/forassoc/MyEntity3623PickMeta.java:buildIndependentMeta
+    --8<--
+    ```
+
+    `Step 3` Add **filterSetting** to the **.widget.json** of the popup.
+
+    `enabled` true/false
+
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/property/filtration/filtergroup/myentity3623pickassoclistpopup.widget.json
+    --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3616/view/myexample3616assoc){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/property/filtration/filtergroup){:target="_blank"}
+
 ##### Filter group
-not applicable
+Available since [v2.0.11](/new/version2011/)
+
+The filter groups of the **business component of the popup** (**BC_FILTER_GROUPS**) are shown in the select above the
+table of the popup. The group of the parent widget is not used: the rows of the popup come from the business component
+of the popup, so the group has to be registered for that business component.
+see [Filter group](/widget/type/property/filtration/filtration/#by-filter-group)
+
+###### How does it look?
+![filter_group_save_assoc.gif](../property/filtration/filter_group_save_assoc.gif)
+
+###### How to add?
+??? Example
+    Add the business component **of the popup** in **BC_FILTER_GROUPS** TABLE
+
+      `name` - name predefined filter
+
+      `BC` - name business component of the popup
+
+      `filters` - conditions for filtration
+
+      ```csv
+        name;bc;filters;ID
+        Dictionary = High;myEntity3624Pick;customFieldDictionary.equalsOneOf=%5B%22High%22%5D;
+      ```
+
+    The fields used in `filters` must be filterable in the business component of the popup (`@SearchParameter` in its
+    **DataResponseDTO** and `fields.enableFilter` in its **FieldMetaBuilder**), otherwise the group is applied but
+    changes nothing.
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3616/view/myexample3618assoclistpopup){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/property/filtration/filtergroupsave){:target="_blank"}
+
 #### Pagination
 `Pagination` is the process of dividing content into separate, discrete pages, making it easier to navigate and consume large amounts of information.
 see [Pagination](/widget/type/property/pagination/pagination)
 
 #### Export to Excel
-not applicable
+Available since [v2.0.11](/new/version2011/)
+
+`Export to Excel` enables users to download a .xlsx file containing the data of the popup. The export is accessible via
+the gear icon above the table of the popup, and its menu is shown above the popup.
+see [Excel](/widget/type/property/export/excel/excel)
+
+###### How to add?
+??? Example
+    Add `export` to the **.widget.json** of the popup.
+
+    ```
+    "export": {
+      "enabled": true,
+      "title": "Custom Name"
+    }
+    ```
+
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/property/excel/inner/myentity3134multiassoclistpopupforpicklistpopupassoclistpopup.widget.json
+    --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3134/view/myexample3134assoclistpopup){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/property/excel/inner){:target="_blank"}

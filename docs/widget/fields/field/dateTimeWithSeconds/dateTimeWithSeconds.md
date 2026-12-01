@@ -263,6 +263,13 @@ Search uses (data format is YYYY-MM-DD HH:MM):
 * `greaterOrEqualThan`(>=) and `lessOrEqualThan`(<=) operators. When the date is first set in the filter field, the time values will either be 00:00:00 or 23:59:59, depending on the date field.
 * `equals` (=) operator.Search is carried out between 00:00:00 and 23:59:59.
 
+**Copy buttons** between the two range inputs allow duplicating a value from one field into the other:
+
+* `>` – copies the start value into the end field
+* `<` – copies the end value into the start field
+
+A button is active only when its source field contains a value.
+
 ### How does it look?
 === "List widget"
     === "By Range"

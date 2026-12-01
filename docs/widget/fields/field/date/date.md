@@ -255,6 +255,13 @@ Search uses (data format is YYYY-MM-DD):
 * `greaterOrEqualThan`(>=) and `lessOrEqualThan`(<=) operators.  
 * `equals` (=) operator.
 
+**Copy buttons** between the two range inputs allow duplicating a value from one field into the other:
+
+* `>` – copies the start value into the end field
+* `<` – copies the end value into the start field
+
+A button is active only when its source field contains a value.
+
 ### How does it look?
 === "List widget"
     === "By Range"

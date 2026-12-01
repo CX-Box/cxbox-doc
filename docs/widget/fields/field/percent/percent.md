@@ -269,6 +269,13 @@ Search uses:
 * `greaterOrEqualThan`(>=) and `lessOrEqualThan`(<=) operators.
 * `equals` (=) operator.
 
+**Copy buttons** between the `From` and `To` inputs allow duplicating a value from one field into the other:
+
+* `>` – copies the `From` value into `To`
+* `<` – copies the `To` value into `From`
+
+A button is active only when its source field contains a value.
+
 ### How does it look?
 === "List widget"
     === "By Range"

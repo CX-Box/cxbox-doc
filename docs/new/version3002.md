@@ -594,3 +594,8 @@ The [Pagination](/widget/type/property/pagination/pagination/#limitrules) articl
 <!-- CXBOX-1063 -->
 <!-- CXBOX-390 -->
 The [StatsBlock](/widget/type/statblocks/statblocks/), [List](/widget/type/list/list/) and [HeaderWidget](/widget/type/headerwidget/headerwidget/) articles describe the show condition by parent entity and the properties of the title fields. The Title Color sections of the widget articles list pickList and inlinePickList among the applicable fields.
+
+#### Added: Range filter - copy buttons
+<!-- CXBOX-903 -->
+<!-- CXBOX-877 -->
+The copy buttons of the range filter were described in the release notes only. Now the Filtering sections of the [number](https://doc.cxbox.org/widget/fields/field/number/number/#filtering), [money](https://doc.cxbox.org/widget/fields/field/money/money/#filtering), [percent](https://doc.cxbox.org/widget/fields/field/percent/percent/#filtering), [date](https://doc.cxbox.org/widget/fields/field/date/date/#filtering), [dateTime](https://doc.cxbox.org/widget/fields/field/dateTime/dateTime/#filtering) and [dateTimeWithSeconds](https://doc.cxbox.org/widget/fields/field/dateTimeWithSeconds/dateTimeWithSeconds/#filtering) articles explain them: `>` copies the value of the first input into the second one, `<` copies the value of the second input into the first one, and a button is active only when its source field contains a value.

@@ -75,9 +75,9 @@ Fields for choosing records of other entities: one record or several records, in
 === "pickList"
     ![img_edit_form.png](field/pickList/img_edit_form.png)
 === "pickTree"
-    ![img_form.gif](field/pickTree/img_form.gif)
+    ![img_form.png](field/pickTree/img_form.png)
 === "suggestionPickList"
-    ![img_form.gif](field/suggestionpicklist/img_form.gif)
+    ![img_form.png](field/suggestionpicklist/img_form.png)
 
 *   [InlinePickList](/widget/fields/field/inlinePickList/inlinePickList) is similar to PickList, but uses a dropdown instead of a popup for value selection.
 *   [Multivalue](/widget/fields/field/multivalue/multivalue) allows to select multiple values from a Popup list of entities.
@@ -98,11 +98,11 @@ Fields for the files of records.
 Fields for numbers: they restrict user input to numeric values and support filtering by range.
 
 === "money"
-    ![img_form.gif](field/money/img_form.gif)
+    ![img_form.png](field/money/img_form.png)
 === "number"
     ![img_form.png](field/number/img_form.png)
 === "percent"
-    ![img_form.gif](field/percent/img_form.gif)
+    ![img_form.png](field/percent/img_form.png)
 
 *   [Money](/widget/fields/field/money/money) is used for showing and editing fields containing money.
 *   [Number](/widget/fields/field/number/number) is used to input and present numbers. It automatically restricts user input to numeric values only.

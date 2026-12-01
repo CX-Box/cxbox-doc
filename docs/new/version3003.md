@@ -6,6 +6,25 @@
 
 ## **Key updates December 2026**
 
+### CXBOX ([Demo](https://demo.cxbox.org))
+
+#### Fixed: RichText - the red frame of a field with a validation error
+<!-- CXBOX-1479 -->
+
+A [RichText](https://doc.cxbox.org/widget/fields/field/richtext/) field with a validation error — an empty
+mandatory field after Save, for example — kept its usual grey frame, so only the message under the field told
+the user that something was wrong. The red frame of a wrong value was declared for `input` elements, and the
+RichText editor is a `div`, so no rule matched it. Now the editor takes the error color of the border like every
+other field type, both in a Form widget and in the other widgets, where the field shows its error in a popup.
+Read-only RichText is not affected.
+
+=== "After"
+    The frame around the editor is red, as for the other field types.  
+    ![CXBOX-1479-after.png](v3.0.3/CXBOX-1479-after.png)
+=== "Before"
+    Only the message under the field was red, the frame stayed grey.  
+    ![CXBOX-1479-before.png](v3.0.3/CXBOX-1479-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Filter groups, customization of columns and Excel export of the popup widgets

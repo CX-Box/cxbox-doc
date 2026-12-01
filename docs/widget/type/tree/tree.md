@@ -1088,8 +1088,46 @@ see more [Pagination modes](/widget/type/property/pagination/pagination)
         [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/property/pagination/availablelimitselist){:target="_blank"}
 
 #### Export to Excel
-!!! info
-    Export to Excel is **not available** for the `Tree` widget in this release
+Available since [v3.0.3](/new/version3003/)
+
+`Export to Excel` enables users to download a .xlsx file containing the data of the widget.
+see [Excel](/widget/type/property/export/excel/excel)
+
+What gets into the file:
+
+* **the columns — as the user sees them**: the columns of the widget with the
+  [customization of the displayed columns](#customization-of-displayed-columns) applied. The service fields of the tree
+  (`parentId`, `isLeaf`) are `hidden` and are skipped, and the technical column `id` is added after the columns of the widget.
+* **the rows — not what is on the screen**: the file holds **every** record of the business component that matches the
+  filters of the user, as a flat list without the hierarchy, no matter which nodes the user has expanded. The filter by
+  the parent record is the way the tree loads a node, not a filter of the user, so it does not narrow the file.
+
+!!! example
+    The tree of the sample below shows one root record until the user expands it, and the file of the export holds all
+    5 records of the business component — the root and its 4 children, in 5 flat rows.
+
+###### How does it look?
+![export_excel_tree.gif](../property/export/excel/export_excel_tree.gif)
+
+###### How to add?
+??? Example
+    Add `export` to corresponding **.widget.json**.
+
+    ```
+    "export": {
+      "enabled": true,
+      "title": "Custom Name"
+    }
+    ```
+
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/other/exceltree/myexample1478tree.widget.json
+    --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample1478/view/myexample1478tree){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/other/exceltree){:target="_blank"}
 
 #### Multi-upload files
 **not available**

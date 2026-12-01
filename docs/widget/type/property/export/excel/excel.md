@@ -4,10 +4,21 @@
 This function is available:
  
 * for widgets: [List](/widget/type/list/list),only mode **basic** [AdditionalList](/widget/type/additionallist/additionallist),[GroupingHierarchy](/widget/type/groupinghierarchy/groupinghierarchy),
-[AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#export-to-excel), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#export-to-excel).
+[AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#export-to-excel), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#export-to-excel),
+[Tree](/widget/type/tree/tree/#export-to-excel), [AssocTreePopup](/widget/type/assoctreepopup/assoctreepopup/#export-to-excel), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#export-to-excel).
 
 !!! info
-    Export to Excel is **not available** for [Tree](/widget/type/tree/tree), [AssocTreePopup](/widget/type/assoctreepopup/assoctreepopup) and [PickTreePopup](/widget/type/picktreepopup/picktreepopup) in this release, see `CXBOX-1369`.
+    **The file is not a picture of the screen.** Its **columns** are the columns of the widget as the user sees them,
+    with the customization of the displayed columns applied, plus the technical column `id` at the end. Its **rows** are
+    **every** record of the business component that matches the filters of the user — not the current page of the
+    widget, and for a tree widget not only the nodes the user has expanded. The file of a tree widget is flat, without
+    the hierarchy and without the service fields `parentId` and `isLeaf`; the filter by the parent record is the way a
+    tree loads a node, not a filter of the user, so it is not applied to the file.
+    For the tree widgets available since [v3.0.3](/new/version3003/).
+
+The export takes the first rows of the business component, their number is limited by `appExportExcelLimit`
+(500 by default). When the limit is reached, the warning "The table contains a large amount of data - only the first
+rows are presented in the report" is shown above the table.
 * for fields: Hint, Multivalue, Inline, Pick List,Radio, Money, Percent, Number, Dictionary, Date Time With Seconds, Date, Checkbox, Date Time, Text, Input.
 See more [field types](/widget/fields/fieldtypes/)
 
@@ -45,6 +56,12 @@ A custom title can be provided if needed.
     ![any_export_excel.gif](any_export_excel.gif)
 === "Filtration"
     ![fltr_export_excel.gif](fltr_export_excel.gif)
+=== "Tree"
+    ![export_excel_tree.gif](export_excel_tree.gif)
+=== "AssocTreePopup"
+    ![export_excel_assoctree.gif](export_excel_assoctree.gif)
+=== "PickTreePopup"
+    ![export_excel_picktree.gif](export_excel_picktree.gif)
 
 ### How to add?
 ??? Example

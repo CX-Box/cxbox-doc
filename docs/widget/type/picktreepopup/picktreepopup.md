@@ -914,7 +914,44 @@ see more [Pagination modes](/widget/type/property/pagination/pagination)
         [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/property/defaultlimitpage){:target="_blank"}
 
 #### Export to Excel
-not applicable
+Available since [v3.0.3](/new/version3003/)
+
+`Export to Excel` enables users to download a .xlsx file containing the data of the popup. The export is accessible via
+the gear icon above the tree of the popup, and its menu is shown above the popup.
+see [Excel](/widget/type/property/export/excel/excel)
+
+What gets into the file:
+
+* **the columns — as the user sees them**: the columns of the popup with the
+  [customization of the displayed columns](#customizationcolumns) applied. The service fields of the tree
+  (`parentId`, `isLeaf`) are `hidden` and are skipped, and the technical column `id` is added after the columns of the widget.
+* **the rows — not what is on the screen**: the file holds **every** record of the business component **of the popup**
+  that matches the filters applied in the popup, as a flat list without the hierarchy, no matter which nodes the user
+  has expanded. The filter by the parent record is the way the tree loads a node, not a filter of the user, so it does
+  not narrow the file.
+
+###### How does it look?
+![export_excel_picktree.gif](../property/export/excel/export_excel_picktree.gif)
+
+###### How to add?
+??? Example
+    Add `export` to the **.widget.json** of the popup.
+
+    ```
+    "export": {
+      "enabled": true,
+      "title": "Custom Name"
+    }
+    ```
+
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/other/exceltree/myentity1478pickpicktreepopup.widget.json
+    --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample1478/view/myexample1478form){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/other/exceltree){:target="_blank"}
 
 #### Multi-upload files
 not applicable

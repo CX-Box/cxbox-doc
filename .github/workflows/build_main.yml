@@ -37,7 +37,7 @@ jobs:
       - run: pip install --no-cache-dir mkdocs-mermaid2-plugin
       - run: mkdocs gh-deploy --force
 
-  # --- Telegram notifications (secrets TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID) ---
+  # --- Telegram notifications (secrets TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, optional TELEGRAM_THREAD_ID) ---
   # Only a failed build sends a message. No message on start, success or cancel.
   notify-failure:
     needs: [deploy]

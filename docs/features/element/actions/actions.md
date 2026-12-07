@@ -13,8 +13,6 @@ There are 2 types of actions:
 
 ## Basic
 
-### Anatomy of an action
-
 Unlike most widget elements, actions are not declared in `*.widget.json` — they are declared **in the BC's
 `Service`** (`getActions()`). Every action — standard or custom — is described by the same set of properties:
 

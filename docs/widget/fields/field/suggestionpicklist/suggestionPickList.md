@@ -561,6 +561,24 @@ Also, it optionally allows you to filter data on target view before it will be o
         _not applicable_
 
 
+## Search behavior
+
+### Requery on open
+Available since [v2.0.9](/new/version209/)
+
+When the dropdown is opened (on focus), the list is requeried from the data source with the field's current value as
+the search string, so the options shown are always up to date, not just whatever was fetched on a previous open.
+
+### Instant open and search delay
+Available since [v2.0.12](/new/version2012/)
+
+Clicking the field opens the dropdown and requests data right away — there is no minimum number of characters the
+user has to type first. Whether a request with an empty search string returns data (and how much) is decided by the
+backend.
+
+While the user is typing, requests are sent with a short delay (debounce) after the last keystroke, instead of on
+every character, so the backend is not queried on each keypress.
+
 ## Required
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3087){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/suggestion/required){:target="_blank"}

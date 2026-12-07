@@ -24,3 +24,13 @@ The articles of the popup widgets said `not applicable` for the properties that 
 
 The windows of these properties (the gear menu, the select of the filter groups, "Filter group setting",
 the export menu) are shown above the popup.
+
+#### Added: Description of suggestionPickList - search behavior
+<!-- CXBOX-604 -->
+
+The [suggestionPickList](https://doc.cxbox.org/widget/fields/field/suggestionpicklist/suggestionpicklist/#search-behavior)
+article did not describe how the field requests data from its source. It is described now:
+
+* the dropdown is requeried with the current value each time it is opened (on focus), available since v2.0.9;
+* clicking the field opens the dropdown and requests data right away, with no minimum number of characters required,
+  and requests while typing are sent with a short debounce delay instead of on every keystroke, available since v2.0.12.

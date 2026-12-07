@@ -19,11 +19,11 @@ Unlike most widget elements, actions are not declared in `*.widget.json` — the
 * **key** (`type`) — the action's identifier. A handful of keys are *reserved* for the standard CRUD actions
   (see [Standard (CRUD) actions](#standard-crud-actions)); any other string is a fully
   [custom action](#custom-actions).
-* [**text**](#text) — (optional, can be an empty string) static button label.
+* **text** — (optional, can be an empty string) static button label.
 * **icon** — (optional) static button icon, `withIcon(icon, showOnlyIcon)`.
 * **availability condition** — (optional) `available(bc -> ...)`, a function of the current `BusinessComponent`
   deciding whether the button is shown.
-* [**scope**](#scope) — (required) `BC`, `RECORD` or `MASS` — whether the action applies to the whole BC, to one
+* [**scope**](/features/element/actions/scope/scope/) — (required) `BC`, `RECORD` or `MASS` — whether the action applies to the whole BC, to one
   selected record, or to several records at once.
 * [**preAction**](#preaction) — (optional) what happens on the frontend **before** the backend is called:
   a confirmation / information / error dialog, or a custom one.
@@ -40,6 +40,10 @@ Unlike most widget elements, actions are not declared in `*.widget.json` — the
 Clicking **any** action — standard or custom — always makes the same 3 requests: the action call itself, then
 `GET /api/v1/data` and `GET /api/v1/row-meta` to refresh the record, see
 [Custom-action](/basic/frontbackinteraction/#customactionapi). There is no action that runs purely on the frontend.
+
+!!! tips
+    We recommend always giving an action its own `text` with a string. If `text` is not specified, localized text
+    will be used by default, see more [Localization](/features/locale/locale).
 
 #### Example
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
@@ -78,7 +82,7 @@ action, with all its automatic wiring.
 ## Custom actions
 
 Any key that isn't one of the 6 reserved above is a **custom action** — a button with your own business logic and no
-special frontend wiring. Declare it with `.action(...)`: a key, a button text, a [scope](#scope), and an `invoker`
+special frontend wiring. Declare it with `.action(...)`: a key, a button text, a [scope](/features/element/actions/scope/scope/), and an `invoker`
 that runs your logic and returns the result (and, if needed, a [postAction](#postaction)).
 
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
@@ -115,87 +119,131 @@ separately in [waitUntil and drillDownAndWaitUntil](/features/element/actions/po
 
 Both are declared exactly the same way — `.action(key, text).scope(...).invoker(...)` — and both always call the
 backend (there is no "frontend-only" action, see [Anatomy of an action](#anatomy-of-an-action)). The only thing that
-makes a difference is the **key**:
+makes a difference is the **key**: the frontend recognizes exactly the 6 reserved strings (`create`, `save`,
+`cancel-create`, `delete`, `copy`, `associate`) and wires them into its create/edit flow for free; any other key is a
+plain button that only does what its `invoker` and `preAction`/`postAction` tell it to. Below is, for each reserved
+action, what the standard button does automatically, how to get a custom action as close to it as possible, and what
+you genuinely cannot reproduce with a custom key.
 
-* give it one of the 6 reserved keys (by using `.create(...)`/`.save(...)`/`.cancelCreate(...)`/`.delete(...)`/
-  `.associate(...)`, or, for `copy` — which has no dedicated shortcut — `.action(act -> act.action(ActionType.COPY.getType(), "Copy")...)`)
-  — and the frontend automatically does, **for free**, whatever it
-  always does for that CRUD action: toggles edit mode, treats the record as a draft until it is saved, wires the
-  button into autosave, etc. Your own code only has to add the extra business logic.
-* give it any other key — and none of that happens automatically. It is a plain button: call the invoker, then apply
-  whatever `preAction`/`postAction` the invoker returned. If you want it to *look and behave* like a CRUD action (for
-  example, refresh the record the same way `Save` does, or navigate away the same way `Save` normally would), you
-  have to reproduce that effect yourself — usually by returning the matching `postAction` and, if the standard action
-  would have saved the record first, adding `withAutoSaveBefore()`.
+### Save
 
-The demo's meeting screen shows both approaches side by side, for the very same "save the record" scenario:
+**Standard**: validates the changed fields, calls the backend, merges the returned record into the row, and — because
+the key is literally `save` — exits edit mode and clears the row's "changed" state.
+
+**Custom**: give your action its own key and an `invoker` that persists the change and returns the updated record;
+add `.withAutoSaveBefore()` if the action should also save whatever fields the user is currently editing first, and
+return `PostAction.refreshBc(...)` (or another postAction) for what should visibly happen afterwards — none of that
+is automatic for a custom key. The demo's meeting screen shows exactly this, for the very same "save the record"
+scenario as the real `Save` button:
 
 [:fontawesome-brands-github: GitHub](https://github.com/CX-Box/cxbox-demo/blob/main/src/main/java/org/demo/service/cxbox/inner/MeetingWriteService.java#L180-L290){:target="_blank"}
 
-```java
-.save(sv -> sv) // reserved key "save" — the frontend exits edit mode and treats the record as saved automatically
-...
-.action(act -> act
-        .action("save-with-validation", "Save") // plain custom action with the reserved action's own text/icon
-        .scope(ActionScope.RECORD)
-        .invoker((bc, dto) -> {
-            MeetingStartAndEndDateValidator.validateStartAndEndDate(bc, dto);
-            return new ActionResultDTO<>(dto); // returning the (validated) record is all that happens automatically here
-        })
-)
-...
-.action(act -> act
-        .scope(ActionScope.RECORD)
-        .withAutoSaveBefore() // manually reproduces what the reserved "save" does before running
-        .action("saveAndContinue", "Save")
-        .withPreAction(PreAction.confirmWithWidget("meetingResultFormPopup", cfw -> cfw
-                .title("Approvale?")
-                .yesText("Approve and Save")
-                .noText("Cancel")
-        ))
-        .invoker((bc, dto) -> {
-            MeetingStartAndEndDateValidator.validateStartAndEndDate(bc, dto);
-            return new ActionResultDTO<MeetingDTO>().setAction(
-                    PostAction.drillDown(DrillDownType.INNER,
-                            "/screen/meeting/view/meetingview/" + CxboxRestController.meeting + "/" + bc.getId()));
-        })
-)
-```
+=== "Standard: save"
+    ```java
+    .save(sv -> sv) // the frontend exits edit mode and treats the record as saved automatically
+    ```
 
-`save-with-validation` and `saveAndContinue` are both **plain custom actions** — nothing in their key tells the
-frontend they are related to saving. To make them behave like the real `Save` button, the service adds explicitly
-what `Save` would have done anyway: `withAutoSaveBefore()` for the implicit save, and a `postAction`
-(`PostAction.drillDown(...)`) for what should happen once the record is saved. The reserved `save` action above needs
-none of that — the frontend already knows what a `save` click means.
+=== "Custom: saveAndContinue"
+    ```java
+    .action(act -> act
+            .scope(ActionScope.RECORD)
+            .withAutoSaveBefore() // manually reproduces what the reserved "save" does before running
+            .action("saveAndContinue", "Save")
+            .invoker((bc, dto) -> {
+                MeetingStartAndEndDateValidator.validateStartAndEndDate(bc, dto);
+                return new ActionResultDTO<MeetingDTO>().setAction(
+                        PostAction.drillDown(DrillDownType.INNER,
+                                "/screen/meeting/view/meetingview/" + CxboxRestController.meeting + "/" + bc.getId()));
+            })
+    )
+    ```
 
-A smaller, runnable version of the same idea is the `approve` action from [Custom actions](#custom-actions) above:
-it is a plain custom action, so it adds `PostAction.refreshBc(...)` itself to refresh the record — the reserved
-`save`/`create`/`delete`/`cancel-create` actions on the very same screen never need to, the frontend already does it
-for them.
+**What won't work the same**: the screen won't automatically leave edit mode and stop showing the record as "changed"
+the way it does after a real `Save` click. Your custom button can still reload the data so it *looks* up to date, but
+only the real `Save` button reliably clears the "you have unsaved changes" state.
 
-## <a id="text">Text</a>
+### Create
 
-!!! tips
-    We recommend always using text with a string.
-    If text is not specified, localized text will be used by default. see more [Localization](/features/locale/locale)
+**Standard**: adds a brand-new, *empty* row directly in the UI, with no backend call at all, and puts it into edit
+mode so the user can fill it in; the row only reaches the backend once `save` is clicked.
 
-## <a id="scope">Scope</a>
+**Custom**: not fully possible. Every action, custom or not, calls the backend first (see
+[Anatomy of an action](#anatomy-of-an-action)) — a custom action's `invoker` runs *after* that call, so the closest
+it can get is to create a real, already-persisted record (e.g. with sensible defaults) and
+`PostAction.refreshBc(...)` to show it, or `PostAction.drillDown(...)` to a form for it:
 
-`scope` decides which record(s) the action's `invoker` runs against:
+=== "Standard: create"
+    ```java
+    .create(crt -> crt.text("Add")) // empty client-side row, no backend call yet
+    ```
 
-* **`BC`** — the action is not tied to a selected record (a toolbar-level button, e.g. `Create`).
-* **`RECORD`** — the action needs one selected row; the `invoker` receives that one record. This is the default.
-* **`MASS`** — the action can run against several selected rows at once; it uses `massInvoker` instead of `invoker`
-  (which receives the set of selected ids) and `MassActionResultDTO`, so a few rows can fail while the rest succeed.
-  See [Mass operations](/widget/type/property/massoperations/massoperations/) for the full description.
+=== "Custom: createApproved"
+    ```java
+    .action(act -> act
+            .action("createApproved", "Add approved")
+            .scope(ActionScope.BC)
+            .withoutAutoSaveBefore()
+            .invoker((bc, dto) -> {
+                MyEntity entity = new MyEntity();
+                entity.setStatus(StatusEnum.APPROVED);
+                repository.save(entity); // already persisted — unlike the standard draft row
+                return new ActionResultDTO<>().setAction(PostAction.refreshBc(MyController.myBc));
+            })
+    )
+    ```
 
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/massoperations){:target="_blank"}
+**What won't work the same**: the user won't get an empty row to fill in before anything is actually saved. A custom
+button always saves something to the database first, so there is no "blank draft the user can still walk away from
+without a trace" — whatever appears on screen already exists.
 
-```java
---8<--
-{{ external_links.github_raw_doc }}/feature/massoperations/MyExample6101Service.java:massEdit
---8<--
-```
+### Cancel-create
+
+**Standard**: discards the draft row the reserved `create` made, without ever having persisted it (for an inner BC,
+via the `onCancel` hook instead of a real delete).
+
+**Custom**: not meaningful. `cancel-create` only makes sense for the draft row that the reserved `create` produces —
+once you are not using that reserved key, there is no unsaved draft to discard. A custom action that "undoes" a
+record necessarily means deleting an already-persisted one, which is really [Delete](#delete), not Cancel-create.
+
+**What won't work the same**: "undo, as if it never happened." By the time a custom button runs, the record it acts
+on is already saved — so a custom "cancel" button is really a delete, not a true undo of something that was never
+stored in the first place.
+
+### Delete
+
+**Standard**: calls `deleteEntity`, removes the row from the client, and the framework itself attaches
+`PostAction.postDelete()` for the frontend's generic cleanup.
+
+**Custom**: this is the one that *can* be reproduced almost exactly — call the repository yourself and refresh:
+
+=== "Standard: delete"
+    ```java
+    .delete(dlt -> dlt.text("Delete")) // deleteEntity + automatic PostAction.postDelete()
+    ```
+
+=== "Custom: archive"
+    ```java
+    .action(act -> act
+            .action("archive", "Archive")
+            .scope(ActionScope.RECORD)
+            .invoker((bc, dto) -> {
+                repository.deleteById(bc.getIdAsLong());
+                return new ActionResultDTO<>().setAction(PostAction.refreshBc(MyController.myBc));
+            })
+    )
+    ```
+
+**What won't work the same**: nothing, really — a custom button that deletes the record and refreshes the screen
+looks and behaves exactly like the real `Delete` button to the user.
+
+### Copy and associate
+
+The same rule applies: give the action the reserved key (`copy`, `associate`) to get the frontend's own handling of
+it for free — pre-filling a new row from the source record for `copy`, adding an existing external record to the
+current BC for `associate` (see [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/) /
+[PickListPopup](/widget/type/picklistpopup/picklistpopup/)). A custom action has to build that record itself in its
+`invoker` — there is no shortcut for "copy this record's fields" or "attach that picked record" outside the reserved
+keys.
 
 ## <a id="preaction">preAction</a>
 

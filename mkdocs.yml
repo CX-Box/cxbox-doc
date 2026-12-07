@@ -184,6 +184,7 @@ nav:
   - Features:
       - Actions:
           - basic: features/element/actions/actions.md
+          - Scope: features/element/actions/scope/scope.md
           - postAction:
               - waitUntil and drillDownAndWaitUntil: features/element/actions/postaction/drilldownandwaituntil/ddandwaituntil.md
       - Authorization:

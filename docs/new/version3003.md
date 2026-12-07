@@ -28,7 +28,7 @@ the export menu) are shown above the popup.
 #### Added: Description of suggestionPickList - search behavior
 <!-- CXBOX-604 -->
 
-The [suggestionPickList](https://doc.cxbox.org/widget/fields/field/suggestionpicklist/suggestionpicklist/#search-behavior)
+The [suggestionPickList](https://doc.cxbox.org/widget/fields/field/suggestionpicklist/suggestionpicklist/#basic)
 article did not describe how the field requests data from its source. It is described now:
 
 * the dropdown is requeried with the current value each time it is opened (on focus), available since v2.0.9;

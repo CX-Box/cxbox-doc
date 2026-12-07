@@ -15,14 +15,12 @@
     ![img_form.gif](img_form.gif)
 
 !!! Search behavior 
-    * **Requery on open**
-    `Available since [v2.0.9](/new/version209/)`
+    * **Requery on open** (since [v2.0.9](/new/version209/))
     ??? Example
         When the dropdown is opened (on focus), the list is requeried from the data source with the field's current value as
         the search string, so the options shown are always up to date, not just whatever was fetched on a previous open.
 
-    * **Instant open and search delay**
-    `Available since [v2.0.12](/new/version2012/)`
+    * **Instant open and search delay**(since [v2.0.12](/new/version2012/))
     ??? Example
         Clicking the field opens the dropdown and requests data right away — there is no minimum number of characters the
         user has to type first. Whether a request with an empty search string returns data (and how much) is decided by the

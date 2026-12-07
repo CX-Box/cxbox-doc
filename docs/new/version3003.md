@@ -123,6 +123,38 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+#### Fixed: Dictionary - icon of a value that is missing from the field meta `values`
+<!-- CXBOX-640 -->
+
+A record can hold a value that is no longer offered by the field: it was excluded from the dictionary, so the field meta
+`values` does not contain it any more, while the field meta `allValues` still describes it with its icon.
+The Dictionary field took the icons only from `values`, so for such a value the icon disappeared both in the read mode
+(list, form and the icon mode) and in the edit mode of the field.
+
+Now the icon of the current value is also taken from `allValues`: the value is displayed with its icon just like the values
+that are in `values`, in the read mode and in the edit mode. The dropdown still offers only `values`: the value that is
+missing from them is not offered for a choice. The text of such a value is not lost in any mode.
+
+**Cause:** the icon was looked up in `values` only; in the edit mode the `Select` had no option for the value that is
+missing from `values`, so it showed the bare text of the value. The fix finds the icon in `allValues` for the read mode, and
+adds a hidden option with that icon (not shown in the dropdown, not selectable) for such a current value in the edit mode.
+
+**Read mode**  
+=== "After"
+    The value `Reference` is excluded from `values`, its icon is displayed in the list.  
+    ![CXBOX-640-read-after.png](v3.0.3/CXBOX-640-read-after.png)
+=== "Before"
+    The icon of the value `Reference` is lost, the other rows have their icons.  
+    ![CXBOX-640-read-before.png](v3.0.3/CXBOX-640-read-before.png)
+
+**Edit mode**  
+=== "After"
+    The selected value is displayed with its icon in the list and in the form; the dropdown does not offer it.  
+    ![CXBOX-640-edit-after.png](v3.0.3/CXBOX-640-edit-after.png)
+=== "Before"
+    The selected value is displayed as a bare text, without the icon.  
+    ![CXBOX-640-edit-before.png](v3.0.3/CXBOX-640-edit-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

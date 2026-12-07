@@ -14,23 +14,22 @@
 === "Form widget"
     ![img_form.gif](img_form.gif)
 
-Search behavior :
+!!! Search behavior 
+    * **Requery on open**
+    `Available since [v2.0.9](/new/version209/)`
+    ??? Example
+        When the dropdown is opened (on focus), the list is requeried from the data source with the field's current value as
+        the search string, so the options shown are always up to date, not just whatever was fetched on a previous open.
 
-* Requery on open
-Available since [v2.0.9](/new/version209/)
-
-When the dropdown is opened (on focus), the list is requeried from the data source with the field's current value as
-the search string, so the options shown are always up to date, not just whatever was fetched on a previous open.
-
-* Instant open and search delay
-Available since [v2.0.12](/new/version2012/)
-
-Clicking the field opens the dropdown and requests data right away — there is no minimum number of characters the
-user has to type first. Whether a request with an empty search string returns data (and how much) is decided by the
-backend.
-
-While the user is typing, requests are sent with a short delay (debounce) after the last keystroke, instead of on
-every character, so the backend is not queried on each keypress.
+    * **Instant open and search delay**
+    `Available since [v2.0.12](/new/version2012/)`
+    ??? Example
+        Clicking the field opens the dropdown and requests data right away — there is no minimum number of characters the
+        user has to type first. Whether a request with an empty search string returns data (and how much) is decided by the
+        backend.
+        
+        While the user is typing, requests are sent with a short delay (debounce) after the last keystroke, instead of on
+        every character, so the backend is not queried on each keypress.
 
 ### How to add?
 

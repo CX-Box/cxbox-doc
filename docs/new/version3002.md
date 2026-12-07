@@ -8,6 +8,299 @@
 
 ### CXBOX ([Demo](https://demo.cxbox.org))
 
+#### <a id="ghMassOperations">Added: GroupingHierarchy widget - mass operations (NEW!)</a>
+<!-- CXBOX-1401 -->
+
+Mass operations are now available on the [GroupingHierarchy](/widget/type/groupinghierarchy/groupinghierarchy/) widget. Previously, the user could apply one action to many rows at once only on the [List](/widget/type/list/list/) widget. Now the same works for records grouped by several levels.
+
+The mass operation guides the user through the same steps as on the List widget:
+
+=== "Step 1: Select"
+    Checkboxes appear next to the records. In GroupingHierarchy each record has to be selected separately: a group has no checkbox of its own, and the checkbox in the first line of a group selects only the first record of this group. Empty groups cannot be selected. The selected records are shown as tags above the table.  
+    ![CXBOX-1401-gh-step1-select.png](v3.0.2/CXBOX-1401-gh-step1-select.png)
+=== "Step 2: Review"
+    The selected records are shown in read-only mode, in their groups, so the user can check the selection before going on.  
+    ![CXBOX-1401-gh-step2-review.png](v3.0.2/CXBOX-1401-gh-step2-review.png)
+=== "Step 3: Confirm (Optional)"
+    Depending on the operation, this step shows a form for additional data or a confirmation text.  
+    ![CXBOX-1401-gh-step3-confirm.png](v3.0.2/CXBOX-1401-gh-step3-confirm.png)
+=== "Step 4: Results"
+    The user sees the result of every record with the reason of each failure, can export the result to Excel and retry the operation for the failed records.  
+    ![CXBOX-1401-gh-step4-results.png](v3.0.2/CXBOX-1401-gh-step4-results.png)
+
+!!! info
+    See the [Mass operations](/widget/type/property/massoperations/massoperations/) documentation.
+
+#### <a id="massSignEncrypt">Added: List and GroupingHierarchy widget - mass sign and encrypt (NEW!)</a>
+<!-- CXBOX-1401 -->
+
+Users can now sign and encrypt the files of many rows of a [List](/widget/type/list/list/) or [GroupingHierarchy](/widget/type/groupinghierarchy/groupinghierarchy/) widget with CryptoPro in one go. This removes the need to open each record and sign its file one by one: the user selects the rows, chooses the certificate once and sees the progress of the rows (`done / total`), the processing can be stopped.
+
+All types of signing and encrypting are available: signing, encrypting, signing and encrypting, encrypting and signing.
+
+=== "List"
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3712/view/myexample3712massencryptsignlist){:target="_blank"}
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/encryptsign/encryptsign/mass){:target="_blank"}
+    <video controls width="800">
+    <source src="/widget/type/property/massoperations/sign/07_encrypt_sign_list_3712.mp4" type="video/mp4">
+    </video>
+=== "GroupingHierarchy"
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3712/view/myexample3712massencryptsigngh){:target="_blank"}
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/encryptsign/encryptsign/mass){:target="_blank"}
+    <video controls width="800">
+    <source src="/widget/type/property/massoperations/sign/08_encrypt_sign_gh_3712.mp4" type="video/mp4">
+    </video>
+
+!!! info
+    See the [Mass operations - signing and encrypting](/widget/type/property/massoperations/sign/) documentation.
+
+#### Added: sign and encrypt - huge files support (NEW!)
+<!-- CXBOX-1428 -->
+
+Signing and encryption with CryptoPro now work with large files, both in the signing popup and in mass operations.
+
+Before - the whole file was given to the CryptoPro plugin at once. The plugin handles files of only 10-60 MB depending on the computer; on a larger file it could hang without an error, and the browser extension had to be restarted.
+
+After:
+
+* a **detached signature** and **encryption** work with a file of any size: the file is processed in parts;
+* an **attached signature** (the file inside the signature) works up to 30 MB. A larger file is rejected at once with a clear message that shows the file size and the limit. The limit can be removed with the setting `REACT_APP_CRYPTOPRO_ATTACHED_ASSEMBLY`;
+* when the plugin fails, the user sees a short title, advice what to do and the details: PIN dialog cancelled, certificate expired, plugin not found or outdated, file too large and others;
+* a signature that the plugin returned empty is no longer shown as "signed".
+
+!!! info
+    See [Signing and encrypting - file size](/features/sign/sign/#file_size) for the limits and [settings and constants](/features/sign/sign/#constants).
+
+#### <a id="chartHeight">Added: Column2D, DualAxes2D, Line2D, Pie1D, RelationGraph - plot area height (NEW!)</a>
+<!-- CXBOX-1466 -->
+
+The height of a chart can now be set. A chart placed next to a form stands level with it, so the screen looks neat and does not waste space.
+
+Before - a chart always had its own fixed height and did not take into account the widgets next to it. Next to a short form, for example a filter form, the chart was much higher than the form, and an empty space was left under the form.
+
+After - the height of the chart is set in rows of a standard form (`maxRows`), so it is easy to make it as high as the form next to it. This works the same way for [Column2D](/widget/type/column2d/column2d/#chartheight), [DualAxes2D](/widget/type/dualaxes2d/dualaxes2d/#chartheight), [Line2D](/widget/type/line2d/line2d/#chartheight), [Pie1D](/widget/type/pie1d/pie1d/#chartheight) and [RelationGraph](/widget/type/relationgraph/relationgraph/#chartheight), as well as Funnel and RingProgress. Without the setting the chart keeps its own height, as before.
+
+=== "After"
+    The chart is 3 rows high and stands level with the 3 rows of the form next to it.  
+    ![CXBOX-1466-height-after.png](v3.0.2/CXBOX-1466-height-after.png)
+=== "Before"
+    The chart is much higher than the form next to it.  
+    ![CXBOX-1466-height-before.png](v3.0.2/CXBOX-1466-height-before.png)
+
+!!! info
+    See the [Chart height](/widget/type/property/chartheight/chartheight/) documentation.
+
+#### <a id="column2dDirection">Added: Column2D widget - direction support (NEW!)</a>
+<!-- CXBOX-1466 -->
+
+The bars of [Column2D](/widget/type/column2d/column2d/) can now grow not only up, but also down, to the right or to the left. Horizontal bars are handy when the categories have long names, such as client names: the names are read in full along the axis.
+
+=== "Bottom to top (BT, default)"
+    ![CXBOX-1466-mode-BT.png](v3.0.2/CXBOX-1466-mode-BT.png)
+=== "Left to right (LR)"
+    ![CXBOX-1466-mode-LR.png](v3.0.2/CXBOX-1466-mode-LR.png)
+=== "Top to bottom (TB)"
+    ![CXBOX-1466-mode-TB.png](v3.0.2/CXBOX-1466-mode-TB.png)
+=== "Right to left (RL)"
+    ![CXBOX-1466-mode-RL.png](v3.0.2/CXBOX-1466-mode-RL.png)
+
+!!! info
+    See [Column2D - Mode](/widget/type/column2d/column2d/#mode).
+
+#### <a id="column2dValuePosition">Added: Column2D widget - value position support (NEW!)</a>
+<!-- CXBOX-1466 -->
+
+[Column2D](/widget/type/column2d/column2d/) can now show the value on every bar. The user reads the exact numbers at once and does not have to hover over each bar.
+
+The value is shown after the end of the bar (`outer`) or in the middle of it (`inner`). By default the values are shown only in the tooltip.
+
+=== "Without values (default)"
+    ![CXBOX-1466-value-none.png](v3.0.2/CXBOX-1466-value-none.png)
+=== "outer"
+    ![CXBOX-1466-value-outer.png](v3.0.2/CXBOX-1466-value-outer.png)
+=== "inner"
+    ![CXBOX-1466-value-inner.png](v3.0.2/CXBOX-1466-value-inner.png)
+
+!!! info
+    See [Column2D - Label position](/widget/type/column2d/column2d/#labelposition).
+
+#### Added: StatsBlock widget - colored tag (NEW!)
+<!-- CXBOX-1467 -->
+
+A block of [StatsBlock](/widget/type/statblocks/statblocks/) can show a field of its record as a colored tag right after the value, for example the change compared with the previous period. Each block has its own tag.
+
+The color of the tag is set the same way as the color of a block, and it colors only the tag.
+
+=== "With tag"
+    ![CXBOX-1467-tag.png](v3.0.2/CXBOX-1467-tag.png)
+=== "Without tag"
+    ![CXBOX-1467-without-tag.png](v3.0.2/CXBOX-1467-without-tag.png)
+
+!!! info
+    See [StatsBlock - Tag](/widget/type/statblocks/statblocks/#Tag).
+
+#### Added: fileUpload field - download progress
+<!-- CXBOX-1470 -->
+
+We have added the **Download progress** window: the user sees that the download of a file has started and how it goes.
+
+=== "After"
+    When the user downloads a file, the **Download progress** window opens at once and shows the received part of the file, as the **Upload progress** window of an upload. A download error is shown in the line of the file with the reason received from the server, instead of the error popup. A `postAction` of a `BusinessException` is not run, as for an upload.  
+    ![CXBOX-1470-after.png](v3.0.2/CXBOX-1470-after.png)
+=== "Before"
+    Nothing changed on the screen until the file was downloaded completely, and the browser showed the file only at the end. With a large file or a slow file storage the user did not see that the download had started and clicked the file again and again. A download error was shown in a popup.  
+    ![CXBOX-1470-before.png](v3.0.2/CXBOX-1470-before.png)
+
+!!! info
+    See [FileStorage - Download progress](/features/element/filestorage/fileStorage/#download_progress).
+
+#### Added: radio field - vertical layout (NEW!)
+<!-- CXBOX-1422 -->
+
+The options of a [radio](/widget/fields/field/radio/radio/) field can now be placed one under another. Long options are easier to read this way, and the field does not stretch the form in width.
+
+=== "horizontal (default)"
+    The options are in a row.  
+    ![CXBOX-1422-form-horizontal.png](v3.0.2/CXBOX-1422-form-horizontal.png)
+=== "vertical"
+    Each option is on its own line.  
+    ![CXBOX-1422-form-vertical.png](v3.0.2/CXBOX-1422-form-vertical.png)
+
+!!! info
+    See [radio - Display Mode](/widget/fields/field/radio/radio/#displayMode).
+
+#### Added: radio field - vertical limit (NEW!)
+<!-- CXBOX-1422 -->
+
+The [radio](/widget/fields/field/radio/radio/) field is used to choose one of a few options, and in real projects these options are often long phrases. Now you can limit the height of each option in rows, separately for view and edit mode, so one long option does not stretch the form. A cut option ends with **...**, the full text is shown in a tooltip.
+
+=== "With limit"
+    Each option takes up to 2 rows.  
+    ![CXBOX-1422-height-limit.png](v3.0.2/CXBOX-1422-height-limit.png)
+=== "Without limit"
+    A long option takes as many rows as it needs.  
+    ![CXBOX-1422-height-without-limit.png](v3.0.2/CXBOX-1422-height-without-limit.png)
+
+!!! info
+    See [radio - Value height](/widget/fields/field/radio/radio/#height).
+
+#### Added: pickList, pickTree fields - selected records number in filter
+<!-- CXBOX-252 -->
+
+When a filter chosen in the popup of a [pickList](/widget/fields/field/pickList/pickList/) or [pickTree](/widget/fields/field/pickTree/pickTree/) is applied, the "..." badge shows the number of selected records.
+
+=== "After" 
+    ![CXBOX-252-after.png](v3.0.2/CXBOX-252-after.png)
+=== "Before"
+    ![CXBOX-252-before.png](v3.0.2/CXBOX-252-before.png)
+
+#### Added: dictionary, multipleSelect fields - drop-down width
+<!-- CXBOX-150 -->
+
+The drop-down list of a [dictionary](/widget/fields/field/dictionary/dictionary/) and a [multipleSelect](/widget/fields/field/multipleSelect/multipleSelect/) field now adapts to the longest value, and a very long value is shortened with "..." and shown in a tooltip.
+
+=== "dictionary"
+    === "After"
+        ![CXBOX-150-dictionary-after.jpg](v3.0.2/CXBOX-150-dictionary-after.jpg)
+    === "Before"
+        ![CXBOX-150-dictionary-before.jpg](v3.0.2/CXBOX-150-dictionary-before.jpg)
+=== "multipleSelect"
+    === "After"
+        ![CXBOX-150-multipleselect-after.jpg](v3.0.2/CXBOX-150-multipleselect-after.jpg)
+    === "Before"
+        ![CXBOX-150-multipleselect-before.jpg](v3.0.2/CXBOX-150-multipleselect-before.jpg)
+
+#### <a id="copyDetails">Added: Error popup - "Copy details"</a>
+<!-- CXBOX-1384 -->
+<!-- CXBOX-1250 -->
+
+Every error popup now has a **Copy details** row. One click copies everything the support team needs to find the request in the server log: session id, screen and view, request, status, time of the request and the answer of the server. The arrow shows the same details right in the popup, so a screenshot is enough to start the investigation.
+
+=== "After"
+    The details row is always visible.  
+    ![CXBOX-1384_error_popup_after.png](v3.0.2/CXBOX-1384_error_popup_after.png)
+=== "Before"
+    The same error: an empty popup, nothing to copy or to show on a screenshot.  
+    ![CXBOX-1384_error_popup_before.png](v3.0.2/CXBOX-1384_error_popup_before.png)
+
+=== "System error - After"
+    ![CXBOX-1384_system_error_after_details.png](v3.0.2/CXBOX-1384_system_error_after_details.png)
+=== "System error - Before"
+    Only the response body was available under "Details".  
+    ![CXBOX-1384_system_error_before.png](v3.0.2/CXBOX-1384_system_error_before.png)
+
+??? info "Technical details: what is copied"
+    * **Copy details** copies the details as JSON: session id (the same value is written to the [SIEM](/features/element/siem/siem/) log as `session: ...`), current screen, view and browser URL, request method and URL, HTTP status, request start and finish time, response headers and body. The last lines say what the token renewal stands on in this browser (`webLocks`, `indexedDb`) and the three [authorization constants](/features/element/authorization/keycloak/keycloakauthorization/#signInAgain) it runs with.
+    * The arrow expands the same details on screen: session id, start and finish time, error code and request. Opening the details copies them as well.
+
+    Example of the copied JSON:
+
+    ```json
+    {
+      "sessionId": "3C1F67AF784230E3EB5DB594EA3B27EC",
+      "clientId": 1789057000000,
+      "login": "DEMO",
+      "location": "http://localhost:3000/#/screen/meeting",
+      "screen": "meeting",
+      "view": "meetinglist",
+      "statusCode": 403,
+      "statusText": "Forbidden",
+      "method": "GET",
+      "url": "http://localhost:3000/api/v1/data/meeting/meetingStats?_page=1&_limit=5",
+      "startedAt": "2026-09-10T18:26:00.410Z",
+      "finishedAt": "2026-09-10T18:26:00.757Z",
+      "responseHeaders": { "www-authenticate": "Bearer error=\"insufficient_scope\"" },
+      "responseBody": null,
+      "userAgent": "Mozilla/5.0 ...",
+      "webLocks": true,
+      "indexedDb": true,
+      "userManager": "rotationSafe",
+      "authErrorMode": "soft",
+      "signInCallbackDetection": "oidcResponse"
+    }
+    ```
+
+#### <a id="devPanel">Added: Dev panel - runtime inspections</a>
+<!-- CXBOX-1110 -->
+
+Before - when a widget was not shown on a view (for example, it has a type the core does not know), the developer saw an empty place and had to look for the reason in the server log and in the browser console.
+
+After - the dev panel has a new indicator **Runtime errors** with the number of errors and warnings of the current view. A click opens the list of problems of the backend (meta validation) and of the frontend (errors of the browser), and in Debug mode the widget with a problem gets a colored frame.
+
+=== "After"
+    ![CXBOX-1110-after.png](v3.0.2/CXBOX-1110-after.png)
+=== "Before"
+    ![CXBOX-1110-before.png](v3.0.2/CXBOX-1110-before.png)
+
+??? info "Technical details: what the list shows and how to turn it on"
+    The **Runtime errors** indicator is next to **Refresh meta** and **Debug mode**. It shows the number of errors (red) and warnings (yellow) of the current view. A click opens a list:
+
+    * **Backend** - problems found by the [meta validation](#metaValidation) of the core. Each problem shows the check, the widget or the view it belongs to, and the text, for example `Type "MyCustomList" (bc "client") is unknown to FieldExtractor beans, fields are hidden`. The name of the widget can be copied.
+    * **Failed validators** - checks that failed themselves: their problems are unknown, see the server log.
+    * **Frontend** - `console.error` and `console.warn`, uncaught errors and unhandled promise rejections of the browser. The same messages are counted, not repeated.
+
+    Only the problems of the current view are shown. Frontend messages are cleared when the user goes to another view and at logout.
+
+    In **Debug mode** the widget with a problem gets a red (error) or yellow (warning) frame, and the screen/view label of the debug panel is colored the same way when the view itself has problems.
+
+    Turn the dev panel and the meta validation on in `application.yml` (in cxbox-demo they are on by default):
+
+    ```yaml
+    cxbox:
+      meta:
+        dev-panel-enabled: ${DEV_PANEL_ENABLED:true}
+        validation:
+          enabled: ${META_VALIDATION_ENABLED:true}
+          log-level: ${META_VALIDATION_LOG_LEVEL:error}
+    ```
+
+    The results are given to the frontend in `LoginServiceImpl`:
+
+    ```java
+    .devPanelEnabled(metaConfigurationProperties.isDevPanelEnabled())
+    .metaValidation(metaHotReloadService.validateMeta())
+    ```
+
 #### <a id="signInAgain">Added: Authorization - "Sign in again" popup</a>
 <!-- CXBOX-1384 -->
 <!-- CXBOX-1250 -->
@@ -63,49 +356,6 @@ After - returned roles are activated again at the next login.
 !!! info
     See [Keycloak authorization - roles synchronization](/features/element/authorization/keycloak/keycloakauthorization/#rolesSync).
 
-#### Added: Mass signing and encryption
-<!-- CXBOX-1401 -->
-
-Mass signing and encrypting is a mass operation that signs and encrypts the files of all selected rows with CryptoPro in one go. All types of Signing and encrypting are available: signing, encrypting, signing and encrypting, encrypting and signing. The user sees the progress of the rows (`done / total`) and can stop the processing.
-
-This function is available for widgets:
-
-* List
-* GroupingHierarchy
-
-=== "List"
-    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3712/view/myexample3712massencryptsignlist){:target="_blank"}
-    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/encryptsign/encryptsign/mass){:target="_blank"}
-    <video controls width="800">
-    <source src="/widget/type/property/massoperations/sign/07_encrypt_sign_list_3712.mp4" type="video/mp4">
-    </video>
-=== "GroupingHierarchy"
-    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3712/view/myexample3712massencryptsigngh){:target="_blank"}
-    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/encryptsign/encryptsign/mass){:target="_blank"}
-    <video controls width="800">
-    <source src="/widget/type/property/massoperations/sign/08_encrypt_sign_gh_3712.mp4" type="video/mp4">
-    </video>
-
-!!! info
-    See the [Mass operations - signing and encrypting](/widget/type/property/massoperations/sign/) documentation.
-
-#### Added: CryptoPro - large files and clear errors
-<!-- CXBOX-1428 -->
-
-Signing and encryption with CryptoPro now work with large files, both in the signing popup and in mass operations.
-
-Before - the whole file was given to the CryptoPro plugin at once. The plugin handles files of only 10-60 MB depending on the computer; on a larger file it could hang without an error, and the browser extension had to be restarted.
-
-After:
-
-* a **detached signature** and **encryption** work with a file of any size: the file is processed in parts;
-* an **attached signature** (the file inside the signature) works up to 30 MB. A larger file is rejected at once with a clear message that shows the file size and the limit. The limit can be removed with the setting `REACT_APP_CRYPTOPRO_ATTACHED_ASSEMBLY`;
-* when the plugin fails, the user sees a short title, advice what to do and the details: PIN dialog cancelled, certificate expired, plugin not found or outdated, file too large and others;
-* a signature that the plugin returned empty is no longer shown as "signed".
-
-!!! info
-    See [Signing and encrypting - file size](/features/sign/sign/#file_size) for the limits and [settings and constants](/features/sign/sign/#constants).
-
 #### Fixed: CryptoPro popup closes before signing ends
 <!-- CXBOX-1390 -->
 
@@ -120,167 +370,22 @@ The search of the certificates in CryptoPro has also become faster.
 === "Before"
     ![CXBOX-1390-before-1-signing.png](v3.0.2/CXBOX-1390-before-1-signing.png)
 
-#### <a id="copyDetails">Added: Error popup - "Copy details"</a>
-<!-- CXBOX-1384 -->
-<!-- CXBOX-1250 -->
+#### Fixed: Tooltips and calendar richText toolbar
+<!-- CXBOX-1358 -->
 
-Every error popup now has a **Copy details** row. One click copies everything the support team needs to find the request in the server log: session id, screen and view, request, status, time of the request and the answer of the server. The arrow shows the same details right in the popup, so a screenshot is enough to start the investigation.
-
-=== "After"
-    The details row is always visible.  
-    ![CXBOX-1384_error_popup_after.png](v3.0.2/CXBOX-1384_error_popup_after.png)
-=== "Before"
-    The same error: an empty popup, nothing to copy or to show on a screenshot.  
-    ![CXBOX-1384_error_popup_before.png](v3.0.2/CXBOX-1384_error_popup_before.png)
-
-=== "System error - After"
-    ![CXBOX-1384_system_error_after_details.png](v3.0.2/CXBOX-1384_system_error_after_details.png)
-=== "System error - Before"
-    Only the response body was available under "Details".  
-    ![CXBOX-1384_system_error_before.png](v3.0.2/CXBOX-1384_system_error_before.png)
-
-??? info "Technical details: what is copied"
-    * **Copy details** copies the details as JSON: session id (the same value is written to the [SIEM](/features/element/siem/siem/) log as `session: ...`), current screen, view and browser URL, request method and URL, HTTP status, request start and finish time, response headers and body. The last lines say what the token renewal stands on in this browser (`webLocks`, `indexedDb`) and the three [authorization constants](/features/element/authorization/keycloak/keycloakauthorization/#signInAgain) it runs with.
-    * The arrow expands the same details on screen: session id, start and finish time, error code and request. Opening the details copies them as well.
-
-    Example of the copied JSON:
-
-    ```json
-    {
-      "sessionId": "3C1F67AF784230E3EB5DB594EA3B27EC",
-      "clientId": 1789057000000,
-      "login": "DEMO",
-      "location": "http://localhost:3000/#/screen/meeting",
-      "screen": "meeting",
-      "view": "meetinglist",
-      "statusCode": 403,
-      "statusText": "Forbidden",
-      "method": "GET",
-      "url": "http://localhost:3000/api/v1/data/meeting/meetingStats?_page=1&_limit=5",
-      "startedAt": "2026-09-10T18:26:00.410Z",
-      "finishedAt": "2026-09-10T18:26:00.757Z",
-      "responseHeaders": { "www-authenticate": "Bearer error=\"insufficient_scope\"" },
-      "responseBody": null,
-      "userAgent": "Mozilla/5.0 ...",
-      "webLocks": true,
-      "indexedDb": true,
-      "userManager": "rotationSafe",
-      "authErrorMode": "soft",
-      "signInCallbackDetection": "oidcResponse"
-    }
-    ```
-
-#### <a id="devPanel">Added: Dev panel - runtime errors</a>
-<!-- CXBOX-1110 -->
-
-Before - when a widget was not shown on a view (for example, it has a type the core does not know), the developer saw an empty place and had to look for the reason in the server log and in the browser console.
-
-After - the dev panel has a new indicator **Runtime errors** with the number of errors and warnings of the current view. A click opens the list of problems of the backend (meta validation) and of the frontend (errors of the browser), and in Debug mode the widget with a problem gets a colored frame.
+* Before - the tooltip with the full value of a `text` field shortened by [`text_maxDisplayed`](/widget/fields/field/text/text/?h=textmaxrows#support-for-truncating-long-values) could be cut off by the borders of the widget. After - it is shown over the widget.
 
 === "After"
-    ![CXBOX-1110-after.png](v3.0.2/CXBOX-1110-after.png)
+    ![CXBOX-1358-list-after.png](v3.0.2/CXBOX-1358-list-after.png)
 === "Before"
-    ![CXBOX-1110-before.png](v3.0.2/CXBOX-1110-before.png)
+    ![CXBOX-1358-list-before.png](v3.0.2/CXBOX-1358-list-before.png)
 
-??? info "Technical details: what the list shows and how to turn it on"
-    The **Runtime errors** indicator is next to **Refresh meta** and **Debug mode**. It shows the number of errors (red) and warnings (yellow) of the current view. A click opens a list:
-
-    * **Backend** - problems found by the [meta validation](#metaValidation) of the core. Each problem shows the check, the widget or the view it belongs to, and the text, for example `Type "MyCustomList" (bc "client") is unknown to FieldExtractor beans, fields are hidden`. The name of the widget can be copied.
-    * **Failed validators** - checks that failed themselves: their problems are unknown, see the server log.
-    * **Frontend** - `console.error` and `console.warn`, uncaught errors and unhandled promise rejections of the browser. The same messages are counted, not repeated.
-
-    Only the problems of the current view are shown. Frontend messages are cleared when the user goes to another view and at logout.
-
-    In **Debug mode** the widget with a problem gets a red (error) or yellow (warning) frame, and the screen/view label of the debug panel is colored the same way when the view itself has problems.
-
-    Turn the dev panel and the meta validation on in `application.yml` (in cxbox-demo they are on by default):
-
-    ```yaml
-    cxbox:
-      meta:
-        dev-panel-enabled: ${DEV_PANEL_ENABLED:true}
-        validation:
-          enabled: ${META_VALIDATION_ENABLED:true}
-          log-level: ${META_VALIDATION_LOG_LEVEL:error}
-    ```
-
-    The results are given to the frontend in `LoginServiceImpl`:
-
-    ```java
-    .devPanelEnabled(metaConfigurationProperties.isDevPanelEnabled())
-    .metaValidation(metaHotReloadService.validateMeta())
-    ```
-
-#### Added: Charts - Column2D direction, value labels, chart height
-<!-- CXBOX-1466 -->
-
-Before - the bars of [Column2D](/widget/type/column2d/column2d/) grew only up, the user saw the values only in the tooltip,
-and the height of a chart could not be set: a chart next to a form was higher or lower than the form.
-
-After - three options of the charts, without them the charts work as before:
-
-* **[Mode](/widget/type/column2d/column2d/#mode)** - the bars of Column2D grow up (`BT`), down (`TB`), to the right (`LR`) or to the left (`RL`).
-* **[Label position](/widget/type/column2d/column2d/#labelposition)** - the value is shown in the middle of every bar (`inner`) or after its end (`outer`).
-* **[Chart height](/widget/type/property/chartheight/chartheight/)** - `maxRows` sets the height of Column2D, Line2D, DualAxes2D, Pie1D,
-  RelationGraph, Funnel and RingProgress in rows of a standard form, so a chart stands level with a form next to it.
-
-=== "Mode LR"
-    ![CXBOX-1466-mode.png](v3.0.2/CXBOX-1466-mode.png)
-=== "Label position outer"
-    ![CXBOX-1466-labelposition.png](v3.0.2/CXBOX-1466-labelposition.png)
-
-!!! info
-    See [Column2D - Mode](/widget/type/column2d/column2d/#mode), [Column2D - Label position](/widget/type/column2d/column2d/#labelposition)
-    and [Chart height](/widget/type/property/chartheight/chartheight/).
-
-#### Added: radio - vertical layout and row limit
-<!-- CXBOX-1422 -->
-
-The [radio](/widget/fields/field/radio/radio/) field is used to choose one of a few options, and in real projects these options are often long phrases. Before, a long value took as many rows as it needed, and one field could stretch a row of a list or a form to half of the screen.
-
-Now you can set how the options are arranged and how much space each of them takes:
-
-* **[Display Mode](/widget/fields/field/radio/radio/#displayMode)** - the options are in a row (`horizontal`, as before) or each option is on its own line (`vertical`).
-* **[Value height](/widget/fields/field/radio/radio/#height)** - the number of rows of each value, separately for view and edit mode. A cut value ends with **...**, the full text is shown in a tooltip.
-
-=== "horizontal"
-    ![CXBOX-1422-form-horizontal.png](v3.0.2/CXBOX-1422-form-horizontal.png)
-=== "vertical"
-    ![CXBOX-1422-form-vertical.png](v3.0.2/CXBOX-1422-form-vertical.png)
-
-=== "View mode"
-    The value takes one row.  
-    ![CXBOX-1422-list-view.png](v3.0.2/CXBOX-1422-list-view.png)
-=== "Edit mode"
-    Each option takes up to 3 rows.  
-    ![CXBOX-1422-list-edit.png](v3.0.2/CXBOX-1422-list-edit.png)
-
-#### Added: StatsBlock - tag next to the value
-<!-- CXBOX-1467 -->
-
-A block of [StatsBlock](/widget/type/statblocks/statblocks/) can show a field of its record as a colored tag right after the value, for example the change compared with the previous period. Each block has its own tag.
-
-The color of the tag is set the same way as the color of a block, and it colors only the tag.
-
-![CXBOX-1467-tag.png](v3.0.2/CXBOX-1467-tag.png)
-
-!!! info
-    See [StatsBlock - Tag](/widget/type/statblocks/statblocks/#Tag).
-
-#### Fixed: Multi-upload - drop zone when adding is not allowed
-<!-- CXBOX-1218 -->
-
-After - when adding files is not allowed (for example, the task is closed), the "Add Files" button is hidden and the drag-and-drop zone is gray and does not accept files. While the screen is loading the zone is gray too and becomes active when it is known that adding is allowed.
-
-Before - the button was hidden, but the zone stayed active: the user could drop a file and start an upload that is not allowed.
+* Before - in the inline form of [CalendarList](/widget/type/calendarlist/calendarlist/) and [CalendarYearList](/widget/type/calendaryearlist/calendaryearlist/) the drop-down lists of the `richText` toolbar (headings, text color) were cut off by the form, and the event popup could close. After - the lists are shown over the form.
 
 === "After"
-    ![CXBOX-1218-after.png](v3.0.2/CXBOX-1218-after.png)
+    ![CXBOX-1358-calendar-after.png](v3.0.2/CXBOX-1358-calendar-after.png)
 === "Before"
-    ![CXBOX-1218-before.png](v3.0.2/CXBOX-1218-before.png)
-
-!!! info
-    See [Multi-upload files - Availability](/widget/type/property/multiupload/multiupload/#availability). Nothing has to be configured: the zone follows the availability of its action.
+    ![CXBOX-1358-calendar-before.png](v3.0.2/CXBOX-1358-calendar-before.png)
 
 #### Fixed: File upload - error reason for each file
 <!-- CXBOX-1038 -->
@@ -297,17 +402,82 @@ Before - every failed file showed the same text, "Error. File not loaded and no 
 !!! info
     See [Multi-upload files - Upload errors](/widget/type/property/multiupload/multiupload/#upload_errors).
 
-#### Added: File download - Download progress window
-<!-- CXBOX-1470 -->
+#### Fixed: Multi-upload - drop zone when adding is not allowed
+<!-- CXBOX-1218 -->
 
-After - when the user downloads a file, the **Download progress** window opens at once and shows the received part of the file, as the **Upload progress** window of an upload. A download error is shown in the line of the file with the reason received from the server, instead of the error popup. A `postAction` of a `BusinessException` is not run, as for an upload.
+After - when adding files is not allowed (for example, the task is closed), the "Add Files" button is hidden and the drag-and-drop zone is gray and does not accept files. While the screen is loading the zone is gray too and becomes active when it is known that adding is allowed.
 
-Before - nothing changed on the screen until the file was downloaded completely, and the browser showed the file only at the end. With a large file or a slow file storage the user did not see that the download had started and clicked the file again and again. A download error was shown in a popup.
+Before - the button was hidden, but the zone stayed active: the user could drop a file and start an upload that is not allowed.
 
-![CXBOX-1470-after.png](v3.0.2/CXBOX-1470-after.png)
+=== "After"
+    ![CXBOX-1218-after.png](v3.0.2/CXBOX-1218-after.png)
+=== "Before"
+    ![CXBOX-1218-before.png](v3.0.2/CXBOX-1218-before.png)
 
 !!! info
-    See [FileStorage - Download progress](/features/element/filestorage/fileStorage/#download_progress).
+    See [Multi-upload files - Availability](/widget/type/property/multiupload/multiupload/#availability). Nothing has to be configured: the zone follows the availability of its action.
+
+#### Fixed: Notifications - "Close all" always visible
+<!-- CXBOX-1384 -->
+
+Before - the **Close all** button in the top right corner was visible even when there were no notifications.
+
+After - the button is hidden until a notification appears.
+
+#### Fixed: FormPopup - no "jumping" on forceActive fields
+<!-- CXBOX-1433 -->
+
+After - the user changes a `forceActive` field in a [FormPopup](/widget/type/formpopup/formpopup/) or in the confirmation of a mass operation with a form. The form stays on screen with the typed values, and a spinner is shown over it until the data is refreshed.
+
+Before - after each change of such a field the whole form was replaced by a loading skeleton and drawn again. The popup "jumped", the user lost the place in the form and the focus.
+
+=== "After"
+    <video controls width="800">
+    <source src="/new/v3.0.2/CXBOX-1433-after.mp4" type="video/mp4">
+    </video>
+=== "Before"
+    <video controls width="800">
+    <source src="/new/v3.0.2/CXBOX-1433-before.mp4" type="video/mp4">
+    </video>
+
+??? info "Technical details: how it works"
+    The behavior is the same as on List, Form and Info: while the meta of the row is refreshed after a change of a `forceActive` field, the form stays on screen and a spinner is shown over it. The loading skeleton is shown only when the popup opens and there is nothing to show yet. The same works in the confirmation of a [mass operation](/widget/type/property/massoperations/massoperations/) with a form.
+
+    See also [FormPopup](/widget/type/formpopup/formpopup/).
+
+#### Fixed: Full text search - empty search on clear
+<!-- CXBOX-325 -->
+
+Before - when the user cleared the full text search field, the application searched by the text "null".
+
+After - clearing the field removes the search, and the list shows all records again.
+
+=== "After"
+    ![CXBOX-325-after.png](v3.0.2/CXBOX-325-after.png) 
+=== "Before"
+    ![CXBOX-325-before.png](v3.0.2/CXBOX-325-before.png)
+
+#### Fixed: hint filter - search by part of the value
+<!-- CXBOX-1281 -->
+
+After - when the user enters a part of the value in the filter of a [hint](/widget/fields/field/hint/hint/#filtering) field, the records that contain it are shown.
+
+Before - only records with exactly the same value were found, so a partial value showed nothing.
+
+=== "After"
+    ![CXBOX-1281-after.gif](v3.0.2/CXBOX-1281-after.gif)
+=== "Before"
+    ![CXBOX-1281-before.gif](v3.0.2/CXBOX-1281-before.gif)
+
+#### Fixed: AdditionalInfo - full width when hidden
+<!-- CXBOX-318 -->
+
+When all [AdditionalInfo](/widget/type/additionalinfo/additionalinfo/) widgets on the right are hidden by a show condition, the other widgets of the view take the whole width.
+
+=== "widgets with AdditionalInfo"
+    ![CXBOX-318-withAI.png](v3.0.2/CXBOX-318-withAI.png)
+=== "widget with hidden AdditionalInfo"
+    ![CXBOX-318-withoutAI.png](v3.0.2/CXBOX-318-withoutAI.png)
 
 #### Fixed: File download - one automatic retry
 <!-- CXBOX-1438 -->
@@ -331,118 +501,12 @@ A widget without a title gives the file `25-11-2026.xlsx`.
 !!! info
     See [Export to Excel - Calculated title](/widget/type/property/export/excel/excel/#calculatedtitle).
 
-#### Fixed: FormPopup - no "jumping" on forceActive fields
-<!-- CXBOX-1433 -->
-
-After - the user changes a `forceActive` field in a [FormPopup](/widget/type/formpopup/formpopup/) or in the confirmation of a mass operation with a form. The form stays on screen with the typed values, and a spinner is shown over it until the data is refreshed.
-
-Before - after each change of such a field the whole form was replaced by a loading skeleton and drawn again. The popup "jumped", the user lost the place in the form and the focus.
-
-=== "After"
-    <video controls width="800">
-    <source src="/new/v3.0.2/CXBOX-1433-after.mp4" type="video/mp4">
-    </video>
-=== "Before"
-    <video controls width="800">
-    <source src="/new/v3.0.2/CXBOX-1433-before.mp4" type="video/mp4">
-    </video>
-
-??? info "Technical details: how it works"
-    The behavior is the same as on List, Form and Info: while the meta of the row is refreshed after a change of a `forceActive` field, the form stays on screen and a spinner is shown over it. The loading skeleton is shown only when the popup opens and there is nothing to show yet. The same works in the confirmation of a [mass operation](/widget/type/property/massoperations/massoperations/) with a form.
-
-    See also [FormPopup](/widget/type/formpopup/formpopup/).
-
 #### Fixed: showCondition by forceActive - data at once
 <!-- CXBOX-1432 -->
 
 After - the user changes a `forceActive` field of the parent, a child widget hidden by a `showCondition` becomes visible and shows its records at once.
 
 Before - the child widget appeared empty, and the records came only after the user pressed Save.
-
-#### Fixed: hint filter - search by part of the value
-<!-- CXBOX-1281 -->
-
-After - when the user enters a part of the value in the filter of a [hint](/widget/fields/field/hint/hint/#filtering) field, the records that contain it are shown.
-
-Before - only records with exactly the same value were found, so a partial value showed nothing.
-
-=== "After"
-    ![CXBOX-1281-after.gif](v3.0.2/CXBOX-1281-after.gif)
-=== "Before"
-    ![CXBOX-1281-before.gif](v3.0.2/CXBOX-1281-before.gif)
-
-#### Added: pickList, pickTree - number of selected records
-<!-- CXBOX-252 -->
-
-When a filter chosen in the popup of a [pickList](/widget/fields/field/pickList/pickList/) or [pickTree](/widget/fields/field/pickTree/pickTree/) is applied, the "..." badge shows the number of selected records.
-
-=== "After" 
-    ![CXBOX-252-after.png](v3.0.2/CXBOX-252-after.png)
-=== "Before"
-    ![CXBOX-252-before.png](v3.0.2/CXBOX-252-before.png)
-
-#### Added: dictionary, multipleSelect - list width
-<!-- CXBOX-150 -->
-
-The drop-down list of a [dictionary](/widget/fields/field/dictionary/dictionary/) and a [multipleSelect](/widget/fields/field/multipleSelect/multipleSelect/) field now adapts to the longest value, and a very long value is shortened with "..." and shown in a tooltip.
-
-=== "dictionary"
-    === "After"
-        ![CXBOX-150-dictionary-after.jpg](v3.0.2/CXBOX-150-dictionary-after.jpg)
-    === "Before"
-        ![CXBOX-150-dictionary-before.jpg](v3.0.2/CXBOX-150-dictionary-before.jpg)
-=== "multipleSelect"
-    === "After"
-        ![CXBOX-150-multipleselect-after.jpg](v3.0.2/CXBOX-150-multipleselect-after.jpg)
-    === "Before"
-        ![CXBOX-150-multipleselect-before.jpg](v3.0.2/CXBOX-150-multipleselect-before.jpg)
-
-#### Fixed: Full text search - empty search on clear
-<!-- CXBOX-325 -->
-
-Before - when the user cleared the full text search field, the application searched by the text "null".
-
-After - clearing the field removes the search, and the list shows all records again.
-
-=== "After"
-    ![CXBOX-325-after.png](v3.0.2/CXBOX-325-after.png) 
-=== "Before"
-    ![CXBOX-325-before.png](v3.0.2/CXBOX-325-before.png)
-
-#### Fixed: Tooltips and calendar richText toolbar
-<!-- CXBOX-1358 -->
-
-* Before - the tooltip with the full value of a `text` field shortened by [`text_maxDisplayed`](/widget/fields/field/text/text/?h=textmaxrows#support-for-truncating-long-values) could be cut off by the borders of the widget. After - it is shown over the widget.
-
-=== "After"
-    ![CXBOX-1358-list-after.png](v3.0.2/CXBOX-1358-list-after.png)
-=== "Before"
-    ![CXBOX-1358-list-before.png](v3.0.2/CXBOX-1358-list-before.png)
-
-* Before - in the inline form of [CalendarList](/widget/type/calendarlist/calendarlist/) and [CalendarYearList](/widget/type/calendaryearlist/calendaryearlist/) the drop-down lists of the `richText` toolbar (headings, text color) were cut off by the form, and the event popup could close. After - the lists are shown over the form.
-
-=== "After"
-    ![CXBOX-1358-calendar-after.png](v3.0.2/CXBOX-1358-calendar-after.png)
-=== "Before"
-    ![CXBOX-1358-calendar-before.png](v3.0.2/CXBOX-1358-calendar-before.png)
-
-#### Fixed: AdditionalInfo - full width when hidden
-<!-- CXBOX-318 -->
-
-When all [AdditionalInfo](/widget/type/additionalinfo/additionalinfo/) widgets on the right are hidden by a show condition, the other widgets of the view take the whole width.
-
-=== "widgets with AdditionalInfo"
-    ![CXBOX-318-withAI.png](v3.0.2/CXBOX-318-withAI.png)
-=== "widget with hidden AdditionalInfo"
-    ![CXBOX-318-withoutAI.png](v3.0.2/CXBOX-318-withoutAI.png)
-
-#### Fixed: Notifications - "Close all" always visible
-<!-- CXBOX-1384 -->
-
-Before - the **Close all** button in the top right corner was visible even when there were no notifications.
-
-After - the button is hidden until a notification appears.
-
 
 #### Other Changes
 see [cxbox-demo changelog](https://github.com/CX-Box/cxbox-demo/releases/tag/v.3.0.2)

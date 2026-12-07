@@ -5,7 +5,15 @@ are shown on a [Form](/widget/type/form/form/) widget, in a widget's toolbar, or
 [List](/widget/type/list/list/) / [Tree](/widget/type/tree/tree/) widget — and declared **in the BC's `Service`**
 (`getActions()`), not in `*.widget.json`.
 
-## Anatomy of an action
+There are 2 types of actions:
+
+* [**Standard (CRUD) actions**](#standard-crud-actions) — `create`/`save`/`cancel-create`/`delete`/`copy`/`associate`,
+  reserved keys the frontend treats specially.
+* [**Custom actions**](#custom-actions) — any other key, with your own business logic.
+
+## Basic
+
+### Anatomy of an action
 
 Every action — standard or custom — is described by the same set of properties:
 
@@ -34,30 +42,39 @@ Clicking **any** action — standard or custom — always makes the same 3 reque
 `GET /api/v1/data` and `GET /api/v1/row-meta` to refresh the record, see
 [Custom-action](/basic/frontbackinteraction/#customactionapi). There is no action that runs purely on the frontend.
 
+#### Example
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
+```java
+--8<--
+{{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:approve
+--8<--
+```
+
+`"approve"` is the **key**, `"Approve"` is the **text**, `ActionScope.RECORD` is the **scope**, the lambda is the
+**invoker**, and `PostAction.refreshBc(...)` is the **postAction** the invoker attaches to its result. There is no
+`preAction` or custom `icon` here — both are optional.
+
 ## Standard (CRUD) actions
 
 The framework reserves 6 keys (`ActionType`) that the frontend treats specially — it wires them into the standard
 create/edit flow (enters/exits edit mode, keeps the row's draft state, feeds `cancel-create`/`save` into autosave,
 and so on):
 
-| Key (reserved) | Builder shortcut | Default text / icon | Shown when |
-|---|---|---|---|
-| `create` | `.create(...)` | *Add* / plus | the BC has a parent record (or is top-level) |
-| `save` | `.save(...)` | *Save* / save | a record is selected |
-| `cancel-create` | `.cancelCreate(...)` | *Cancel* / close | a new (unsaved) record is being created |
-| `delete` | `.delete(...)` | *Delete* / delete | a record is selected |
-| `copy` | `.action(act -> act.action(ActionType.COPY.getType(), "Copy")...)` | *Copy* / copy | a record is selected |
-| `associate` | `.associate(...)` | *Add* / plus | the BC has a parent record |
+| Key (reserved) | Builder shortcut | Default text / icon | Shown when | How to add |
+|---|---|---|---|---|
+| `create` | `.create(...)` | *Add* / plus | the BC has a parent record (or is top-level) | [Form — Create](/widget/type/form/form/#standart_create) |
+| `save` | `.save(...)` | *Save* / save | a record is selected | [Form — Save](/widget/type/form/form/#standart_save) |
+| `cancel-create` | `.cancelCreate(...)` | *Cancel* / close | a new (unsaved) record is being created | [Form — Cancel-create](/widget/type/form/form/#standart_cancel_create) |
+| `delete` | `.delete(...)` | *Delete* / delete | a record is selected | [Form — Delete](/widget/type/form/form/#standart_delete) |
+| `copy` | `.action(act -> act.action(ActionType.COPY.getType(), "Copy")...)` | *Copy* / copy | a record is selected | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/) |
+| `associate` | `.associate(...)` | *Add* / plus | the BC has a parent record | [PickListPopup](/widget/type/picklistpopup/picklistpopup/) |
 
 You don't have to add any of them — they only appear once you call the matching builder method in `getActions()`.
 You *can* customize them: give `create`/`save`/`cancelCreate`/`delete` their own `text`, `availability condition`,
 `preAction` or extra business logic — they keep the reserved key, so the frontend still treats them as the standard
 action, with all its automatic wiring.
-
-How to add and customize `create`, `save`, `delete`, `cancel-create` (with live samples) is described in detail in
-[Form — Standard Actions](/widget/type/form/form/#standart_create); `copy`/`associate` are covered by the widgets
-that use them — [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/),
-[PickListPopup](/widget/type/picklistpopup/picklistpopup/).
 
 ## Custom actions
 

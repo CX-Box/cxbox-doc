@@ -1,9 +1,9 @@
 # Actions
 
-`Actions` are the buttons of a business component (BC): `Create`, `Save`, `Delete`, and any number of your own. They
-are shown on a [Form](/widget/type/form/form/) widget, in a widget's toolbar, or on a record of a
-[List](/widget/type/list/list/) / [Tree](/widget/type/tree/tree/) widget — and declared **in the BC's `Service`**
-(`getActions()`), not in `*.widget.json`.
+`Actions` let the user act on business data right from the screen: save a record, delete it, approve it, send a
+notification, export it to Excel, drill down into a related screen — whatever the business process calls for. Each
+action is a button on a [Form](/widget/type/form/form/) widget, in a widget's toolbar, or on a record of a
+[List](/widget/type/list/list/) / [Tree](/widget/type/tree/tree/) widget.
 
 There are 2 types of actions:
 
@@ -15,7 +15,8 @@ There are 2 types of actions:
 
 ### Anatomy of an action
 
-Every action — standard or custom — is described by the same set of properties:
+Unlike most widget elements, actions are not declared in `*.widget.json` — they are declared **in the BC's
+`Service`** (`getActions()`). Every action — standard or custom — is described by the same set of properties:
 
 * **key** (`type`) — the action's identifier. A handful of keys are *reserved* for the standard CRUD actions
   (see [Standard (CRUD) actions](#standard-crud-actions)); any other string is a fully

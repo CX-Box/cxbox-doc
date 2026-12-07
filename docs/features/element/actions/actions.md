@@ -65,24 +65,35 @@ Any key that isn't one of the 6 reserved above is a **custom action** — a butt
 special frontend wiring. Declare it with `.action(...)`: a key, a button text, a [scope](#scope), and an `invoker`
 that runs your logic and returns the result (and, if needed, a [postAction](#postaction)).
 
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3231/view/myexample3233asyncform){:target="_blank"} ·
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/postaction/waituntil/basic){:target="_blank"}
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
+`approve` is a plain custom action next to the standard `create`/`save`/`cancel-create`/`delete`: its `invoker` sets
+`status` to `APPROVED` and the result tells the frontend to refresh the record ([postAction](#postaction)), the same
+way `Save` would.
+
+### How does it look?
+=== "Before"
+    ![customaction-before.png](customaction-before.png)
+=== "After"
+    ![customaction-after.png](customaction-after.png)
 
 ### How to add?
 ??? Example
 
     **Step1** Add a custom action to the corresponding **VersionAwareResponseService**, next to the standard ones.
-    `searchData` calls an external system and shows a progress popup via `PostAction.waitUntil` (see [postAction](#postaction));
-    `gotofind` just navigates away, without calling the backend's business logic at all (`withoutAutoSaveBefore()` skips the implicit save).
 
     ```java
        --8<--
-       {{ external_links.github_raw_doc }}/feature/postaction/waituntil/basic/MyExample3233Service.java:getActions
+       {{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:getActions
        --8<--
     ```
 
-    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3231/view/myexample3233asyncform){:target="_blank"} ·
-    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/postaction/waituntil/basic){:target="_blank"}
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
+A custom action that goes through a longer backend call, shows a progress popup, and navigates away is covered
+separately in [waitUntil and drillDownAndWaitUntil](/features/element/actions/postaction/drilldownandwaituntil/ddandwaituntil/).
 
 ## <a id="customvsfrontend">Custom action on a CRUD operation vs. a plain custom action</a>
 
@@ -140,6 +151,11 @@ frontend they are related to saving. To make them behave like the real `Save` bu
 what `Save` would have done anyway: `withAutoSaveBefore()` for the implicit save, and a `postAction`
 (`PostAction.drillDown(...)`) for what should happen once the record is saved. The reserved `save` action above needs
 none of that — the frontend already knows what a `save` click means.
+
+A smaller, runnable version of the same idea is the `approve` action from [Custom actions](#custom-actions) above:
+it is a plain custom action, so it adds `PostAction.refreshBc(...)` itself to refresh the record — the reserved
+`save`/`create`/`delete`/`cancel-create` actions on the very same screen never need to, the frontend already does it
+for them.
 
 ## <a id="text">Text</a>
 
@@ -237,15 +253,13 @@ has finished:
 | `PostAction.postDelete()` | Signals that a record was deleted / a draft creation was cancelled. Attached automatically by the framework's own `delete`/`cancel-create` flow — you normally don't call it yourself. | — |
 
 ### <a id="refreshbc-example">refreshBc</a>
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/other/action/MyExampleBc6110Service.java){:target="_blank"}
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom/MyExample6111Service.java){:target="_blank"}
 
 ```java
-.action(act -> act
-        .action("text", "text")
-        .scope(ActionScope.BC)
-        .withoutAutoSaveBefore()
-        .invoker((bc, data) -> new ActionResultDTO<MyExample6110DTO>()
-                .setAction(PostAction.refreshBc(PlatformMyExample6110Controller.myExampleBc6110))))
+--8<--
+{{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:approve
+--8<--
 ```
 
 ### <a id="showmessage-example">showMessage</a>

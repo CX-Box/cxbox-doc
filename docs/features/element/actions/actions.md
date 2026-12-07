@@ -25,7 +25,7 @@ Unlike most widget elements, actions are not declared in `*.widget.json` — the
   deciding whether the button is shown.
 * [**scope**](/features/element/actions/scope/scope/) — (required) `BC`, `RECORD` or `MASS` — whether the action applies to the whole BC, to one
   selected record, or to several records at once.
-* [**preAction**](#preaction) — (optional) what happens on the frontend **before** the backend is called:
+* [**preAction**](/features/element/actions/preaction/preaction/) — (optional) what happens on the frontend **before** the backend is called:
   a confirmation / information / error dialog, or a custom one.
 * **invoker** — the business logic that runs when the button is clicked (the standard CRUD actions use
   `doCreateEntity`/`doUpdateEntity`/`deleteEntity` instead, see [Standard (CRUD) actions](#standard-crud-actions)).
@@ -244,57 +244,6 @@ current BC for `associate` (see [AssocListPopup](/widget/type/assoclistpopup/ass
 [PickListPopup](/widget/type/picklistpopup/picklistpopup/)). A custom action has to build that record itself in its
 `invoker` — there is no shortcut for "copy this record's fields" or "attach that picked record" outside the reserved
 keys.
-
-## <a id="preaction">preAction</a>
-
-`preAction` runs **before** the invoker — it can ask the user to confirm the action, just inform them, or show that
-the action cannot be run at all. `PreActionType` has 4 values:
-
-### CONFIRMATION
-A Yes/No dialog; the invoker only runs if the user confirms. `PreAction.confirm()` shows a generic
-"Confirm the '%s' action?" with the default title; `PreAction.confirm(cf -> cf...)` lets you set your own `title`,
-`text`, `yesText`, `noText` — or `confirmWithWidget(widgetName, cf -> ...)` to show a custom popup widget (a
-`*FormPopup.widget.json` on the same view/BC) instead of the plain text dialog.
-
-=== "confirm"
-    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/radio/validationconfirm){:target="_blank"}
-
-    ```java
-    --8<--
-    {{ external_links.github_raw_doc }}/fields/radio/validationconfirm/MyExample30Service.java:getActions
-    --8<--
-    ```
-
-=== "confirmWithWidget"
-    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/massoperations){:target="_blank"}
-
-    ```java
-    --8<--
-    {{ external_links.github_raw_doc }}/feature/massoperations/MyExample6101Service.java:massEditCustomTitle
-    --8<--
-    ```
-
-### INFORMATION
-Shows an informational message before the invoker runs (no yes/no choice — the action proceeds). Default message:
-"The '%s' action is being performed", or your own:
-
-```java
-.withPreAction(PreAction.info("Looking up external data, this can take a few seconds"))
-```
-
-### ERROR
-Shows an error-styled message instead of running the invoker at all — use it when the backend already knows, at
-meta-build time, that the action cannot be performed right now (this is different from a validation error the
-invoker itself raises, see [Validation](/advancedCustomization/element/validation/validation/)):
-
-```java
-.withPreAction(PreAction.error("The record is locked by another user"))
-```
-
-### CUSTOM
-Carries an arbitrary `customParameters` map instead of a fixed message, for a front-end-specific custom pre-action
-handler: `PreAction.custom(message, Map.of("key", "value"))`. `confirmWithWidget(...)` above is itself built on top
-of `CUSTOM`.
 
 ## <a id="postaction">postAction</a>
 

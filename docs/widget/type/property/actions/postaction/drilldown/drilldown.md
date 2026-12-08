@@ -1,4 +1,13 @@
-# drillDown
+# drillDown / drillDownWithFilter
+
+Navigate the user to another screen or view once an action's invoker is done. Two variants:
+
+* [**drillDown**](#drilldown) — navigate to a fixed URL, optionally passing the current record's id to open it
+  directly (same formats as a [field drilldown](/features/element/drilldown/drilldown/)).
+* [**drillDownWithFilter**](#drilldownwithfilter) — navigate to a URL **pre-filtered** to values from the current
+  record, so the screen you land on already shows only the relevant rows.
+
+## <a id="drilldown">drillDown</a>
 
 Navigate the user to another screen or view once the invoker is done — e.g. open the result of a long-running
 lookup, or take the user straight to the record they just acted on. This is the same navigation mechanism as a
@@ -7,7 +16,7 @@ click — see that article for the URL formats (`DrillDownType`) and transition 
 
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/postaction/waituntil/basic){:target="_blank"}
 
-## How to add?
+### How to add?
 ??? Example
 
     **Step1** Add `PostAction.drillDown(DrillDownType, url)` to the invoker's result.

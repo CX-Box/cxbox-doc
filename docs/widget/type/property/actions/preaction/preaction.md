@@ -32,6 +32,17 @@ dialog in the application, so it stays consistent no matter which action opened 
 ### How does it look?
 ![preaction-confirmation.png](preaction-confirmation.png)
 
+### What can you customize? (parameters)
+
+| Parameter | Default | Description |
+|---|---|---|
+| `title` / `cf.withoutTitle()` | *"Are you sure?"* | The dialog heading |
+| `text` / `cf.withoutText()` | Auto-generated, e.g. *"Confirm the action 'Approve'?"* | Body message |
+| `yesText` | *"Ok"* | Confirm button label |
+| `noText` | *"Cancel"* | Cancel button label |
+
+The **✕ close icon** (top-right of dialog) is not a parameter — it's fixed frontend chrome, the same everywhere.
+
 ### How to add?
 ??? Example
 
@@ -68,6 +79,14 @@ everywhere in the app, whatever the action — there's nothing here to reword pe
 ### How does it look?
 ![preaction-information.png](preaction-information.png)
 
+### What can you customize? (parameters)
+
+| Parameter | Default | Description |
+|---|---|---|
+| `message` | *"The action is being performed"* | The body message shown to the user |
+
+Title and **Ok** button label are fixed and not configurable per-action from the backend.
+
 ### How to add?
 ??? Example
 
@@ -102,6 +121,14 @@ app-wide — there's no per-action wording for those, only the explanation chang
 
 ### How does it look?
 ![preaction-error.png](preaction-error.png)
+
+### What can you customize? (parameters)
+
+| Parameter | Default | Description |
+|---|---|---|
+| `message` | *"The action cannot be performed"* | The error message explaining why the action is blocked |
+
+Title and **Ok** button label are fixed, same as INFORMATION.
 
 ### How to add?
 ??? Example
@@ -139,6 +166,17 @@ the popup's own **✕ close icon** — standard frontend chrome, not something y
 
 ### How does it look?
 ![preaction-custom.png](preaction-custom.png)
+
+### What can you customize? (parameters)
+
+| Parameter | Default | Description |
+|---|---|---|
+| `title` / `cfw.withoutTitle()` | The `title` from the `FormPopup` widget itself | The popup heading |
+| `yesText` | *"Ok"* (frontend i18n) | Confirm button label |
+| `noText` | *"Cancel"* (frontend i18n) | Cancel button label |
+| Widget fields | (the `FormPopup`'s own fields) | Whatever the user sees and fills in before confirming |
+
+The **✕ close icon** is not configurable — fixed frontend chrome.
 
 ### How to add?
 ??? Example

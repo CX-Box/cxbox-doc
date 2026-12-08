@@ -74,12 +74,10 @@ The user ticks several records (checkboxes in a list) and runs the action on all
 action for *everything* ([BC](#bc)) would be too broad — e.g. "approve these 3 requests I just reviewed together,
 leave the rest pending". A few rows can fail while the rest still succeed (`MassActionResultDTO`).
 
-There are 2 ways to get a `MASS` action: use one of the ready-made standard mass operations, or write your own.
+### <a id="mass-standard">Mass operations</a>
 
-### <a id="mass-standard">Standard mass operations</a>
-
-For the common cases (change a value on every selected row, with or without asking the user first, delete, sign/encrypt)
-cxbox already has a ready-made mechanism — you don't write a `massInvoker` by hand. See:
+For common mass operations (change a value on every selected row, with or without a confirmation, delete, sign/encrypt)
+cxbox already has a ready-made mechanism. See:
 
 * [Mass operations — overview](/widget/type/property/massoperations/massoperations/)
 * [Without confirmation](/widget/type/property/massoperations/withoutconfirm/)

@@ -1,4 +1,4 @@
-# Scope
+# scope
 
 `scope` decides which record(s) an action's business logic runs against when the user clicks it: nothing in
 particular, exactly one record, or several at once. There are 3 values:
@@ -74,23 +74,38 @@ The user ticks several records (checkboxes in a list) and runs the action on all
 action for *everything* ([BC](#bc)) would be too broad — e.g. "approve these 3 requests I just reviewed together,
 leave the rest pending". A few rows can fail while the rest still succeed (`MassActionResultDTO`).
 
-See [Mass operations](/widget/type/property/massoperations/massoperations/) for the full description of the
-checkbox UI and confirmation options.
+There are 2 ways to get a `MASS` action: use one of the ready-made standard mass operations, or write your own.
+
+### <a id="mass-standard">Standard mass operations</a>
+
+For the common cases (change a value on every selected row, with or without asking the user first, delete, sign/encrypt)
+cxbox already has a ready-made mechanism — you don't write a `massInvoker` by hand. See:
+
+* [Mass operations — overview](/widget/type/property/massoperations/massoperations/)
+* [Without confirmation](/widget/type/property/massoperations/withoutconfirm/)
+* [With confirmation](/widget/type/property/massoperations/withconfirm/)
+* [Signing and encrypting](/widget/type/property/massoperations/sign/)
+* [Delete](/widget/type/property/massoperations/delete/)
+
+### <a id="mass-custom">Custom mass operation</a>
+
+When the standard mechanism doesn't fit, declare the action yourself with `scope(ActionScope.MASS)` and a
+`massInvoker` — it receives the set of selected ids instead of one record, and returns a `MassActionResultDTO` so
+individual rows can fail independently while the rest still succeed.
 
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
-### How does it look?
+#### How does it look?
 === "Before"
     ![scope-mass-before.png](scope-mass-before.png)
 === "After"
     ![scope-mass-after.png](scope-mass-after.png)
 
-### How to add?
+#### How to add?
 ??? Example
 
-    **Step1** Add an action with `scope(ActionScope.MASS)` and a `massInvoker` — it receives the set of selected ids
-    instead of one record, and returns a `MassActionResultDTO` so individual rows can fail independently.
+    **Step1** Add an action with `scope(ActionScope.MASS)` and a `massInvoker`.
 
     ```java
        --8<--

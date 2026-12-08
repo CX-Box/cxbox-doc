@@ -72,10 +72,6 @@ The framework reserves 6 keys (`ActionType`) that the frontend treats specially:
 | `copy` | `.action(act -> act.action(ActionType.COPY.getType(), "Copy")...)` | *Copy* / copy | a record is selected | not documented for a specific widget type yet |
 | `associate` | `.associate(...)` | *Add* / plus | the BC has a parent record | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#Howtoaddbacis) |
 
-You don't have to add any of them — they only appear once you call the matching builder method in `getActions()`.
-You *can* customize them: give `create`/`save`/`cancelCreate`/`delete` their own `text`, `availability condition`,
-`preAction` or extra business logic — they keep the reserved key, so the frontend still treats them as the standard
-action, with all its automatic wiring.
 
 ## Custom actions
 

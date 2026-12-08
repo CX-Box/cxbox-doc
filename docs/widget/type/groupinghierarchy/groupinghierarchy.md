@@ -307,7 +307,7 @@ Fields Configuration. The fields array defines the individual fields present wit
 
 
 ## Actions
-`Actions` show available actions as separate buttons see more [Actions](/features/element/actions/actions).
+`Actions` show available actions as separate buttons see more [Actions](/widget/type/property/actions/actions).
 
 As for GroupingHierarchy widget, there are several actions. 
 #### Create 

@@ -395,7 +395,7 @@ Fields Configuration. The fields array defines the individual fields present wit
 **options.layout** - no use in this type.
 
 ## Actions
-`Actions` show available actions as separate buttons see more [Actions](/features/element/actions/actions).
+`Actions` show available actions as separate buttons see more [Actions](/widget/type/property/actions/actions).
 
 **Standard Actions**:
 

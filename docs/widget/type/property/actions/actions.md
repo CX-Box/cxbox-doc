@@ -7,8 +7,9 @@ action is a button on a [Form](/widget/type/form/form/) widget, in a widget's to
 
 There are 2 types of actions:
 
-* [**Standard (CRUD) actions**](#standard-crud-actions) — `create`/`save`/`cancel-create`/`delete`/`copy`/`associate`,
-  reserved keys the frontend treats specially.
+* [**Standard (CRUD) actions**](#standard-crud-actions) — `create`/`save`/`cancel-create`/`delete`/`associate`,
+  reserved keys the frontend treats specially (plus `copy`, a reserved key with no actual special handling —
+  see the note in that section).
 * [**Custom actions**](#custom-actions) — any other key, with your own business logic.
 
 ## Basic
@@ -61,7 +62,7 @@ Clicking **any** action — standard or custom — always makes the same 3 reque
 
 ## Standard (CRUD) actions
 
-The framework reserves 6 keys (`ActionType`) that the frontend treats specially: 
+The framework reserves 6 keys (`ActionType`), 5 of which the frontend treats specially:
 
 | Key (reserved) | Builder shortcut | Default text / icon | Shown when | Works in |
 |---|---|---|---|---|
@@ -69,17 +70,24 @@ The framework reserves 6 keys (`ActionType`) that the frontend treats specially:
 | `save` | `.save(...)` | *Save* / save | a record is selected | [Form](/widget/type/form/form/#standart_save), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_save), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_save) |
 | `cancel-create` | `.cancelCreate(...)` | *Cancel* / close | a new (unsaved) record is being created | [Form](/widget/type/form/form/#standart_cancel_create), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_cancel_create), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_cancel_create) |
 | `delete` | `.delete(...)` | *Delete* / delete | a record is selected | [Form](/widget/type/form/form/#standart_delete), [CardList](/widget/type/cardlist/cardlist/#actions), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_delete), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_delete), [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#standart_delete), [AssocTreePopup](/widget/type/assoctreepopup/assoctreepopup/#standart_delete) |
-| `copy` | `.action(act -> act.action(ActionType.COPY.getType(), "Copy")...)` | *Copy* / copy | a record is selected | not documented for a specific widget type yet |
 | `associate` | `.associate(...)` | *Add* / plus | the BC has a parent record | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#Howtoaddbacis) |
 
-In business terms, each reserved key means one specific thing to the user, regardless of the application:
+In business terms, each of these means one specific thing to the user, regardless of the application:
 
 * **create** — adds a new, empty record for the user to fill in.
 * **save** — stores whatever the user just entered or changed.
 * **cancel-create** — discards a record that was never saved.
 * **delete** — removes an existing record.
-* **copy** — adds a new record pre-filled from an existing one.
 * **associate** — attaches an already-existing record (picked from a popup) to the current one.
+
+!!! info "`copy` is reserved but not actually wired up"
+    `ActionType.COPY` (`.action(act -> act.action(ActionType.COPY.getType(), "Copy")...)`, default text *Copy*,
+    copy icon, shown when a record is selected) exists in the enum, but — unlike the 5 keys above — it has no
+    backend gateway handling (no `doCopyEntity`, nothing like it in `CrudmaGateway`/`*CrudmaService`) and isn't in
+    the frontend's reserved operation list (`OperationTypeCrud`: `create`/`save`/`delete`/`associate`/`cancel-create`/
+    `file-upload` — no `copy`). Nothing in cxbox-demo or cxbox-code-samples uses it either. In practice, declaring
+    `copy` gets you the default icon/text/availability and nothing else — duplicating the record's fields is
+    entirely up to your own `invoker`, exactly as if you had declared a plain [custom action](#custom-actions).
 
 ### How does it look?
 === "Before"
@@ -143,10 +151,11 @@ separately in [waitUntil and drillDownAndWaitUntil](/widget/type/property/action
 
 Both are declared exactly the same way — `.action(key, text).scope(...).invoker(...)` — and both always call the
 backend (there is no "frontend-only" action, see [Anatomy of an action](#anatomy-of-an-action)). The only thing that
-makes a difference is the **key**: the frontend recognizes exactly the 6 reserved strings (`create`, `save`,
-`cancel-create`, `delete`, `copy`, `associate`) and wires them into its create/edit flow for free; any other key is a
-plain button that only does what its `invoker` and `preAction`/`postAction` tell it to. Below is, for each reserved
-action, what the standard button does automatically, how to get a custom action as close to it as possible, and what
+makes a difference is the **key**: the frontend recognizes exactly 5 reserved strings (`create`, `save`,
+`cancel-create`, `delete`, `associate`) and wires them into its create/edit flow for free; any other key — including
+`copy`, which looks reserved but isn't actually handled specially (see the note under [Standard (CRUD)
+actions](#standard-crud-actions)) — is a plain button that only does what its `invoker` and `preAction`/`postAction`
+tell it to. Below is, for each reserved action, what the standard button does automatically, how to get a custom action as close to it as possible, and what
 you genuinely cannot reproduce with a custom key.
 
 ### Save
@@ -260,14 +269,23 @@ stored in the first place.
 **What won't work the same**: nothing, really — a custom button that deletes the record and refreshes the screen
 looks and behaves exactly like the real `Delete` button to the user.
 
-### Copy and associate
+### Associate
 
-The same rule applies: give the action the reserved key (`copy`, `associate`) to get the frontend's own handling of
-it for free — pre-filling a new row from the source record for `copy`, adding an existing external record to the
-current BC for `associate` (see [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/) /
-[PickListPopup](/widget/type/picklistpopup/picklistpopup/)). A custom action has to build that record itself in its
-`invoker` — there is no shortcut for "copy this record's fields" or "attach that picked record" outside the reserved
-keys.
+Give the action the reserved key `associate` to get the frontend's own handling of it for free: adding an
+already-picked external record to the current BC (see
+[AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/) /
+[PickListPopup](/widget/type/picklistpopup/picklistpopup/)). A custom action has to build that link itself in its
+`invoker` — there is no shortcut for "attach that picked record" outside the reserved key.
+
+### Copy
+
+Unlike the other reserved keys, `copy` is not actually a shortcut for anything — it's a plain custom action in
+disguise. Declaring an action with the `copy` key gets you a default icon, text ("Copy") and availability check
+(shown when a record is selected) for free, but no duplication behavior: nothing in the frontend or the backend
+gateway copies the record's fields for you. Whether you use `ActionType.COPY.getType()` as the key or invent your
+own, you have to write the exact same `invoker` — load the source record, build a new one from its fields, save it —
+yourself. So there's nothing to "replicate as closely as possible" here: a `copy` action and a custom action with any
+other key behave identically once you've written the invoker.
 
 <!--
 #### <a id="Actionsgroups">Actions groups</a>

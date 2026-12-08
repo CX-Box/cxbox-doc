@@ -34,8 +34,6 @@ Unlike most widget elements, actions are not declared in `*.widget.json` — the
 * [**postAction**](#postaction) — (optional) what happens on the frontend **after** the invoker has run: refresh the
   BC, download a file, navigate to another screen, show a message, etc. It is not declared up front together with the
   other properties — the invoker attaches it to its result at the moment the action runs.
-* fields validation results, business and other exceptions — the invoker can reject the action the same way
-  `doUpdateEntity` does, see [Validation](/advancedCustomization/element/validation/validation/).
 
 Clicking **any** action — standard or custom — always makes the same 3 requests: the action call itself, then
 `GET /api/v1/data` and `GET /api/v1/row-meta` to refresh the record, see
@@ -55,19 +53,19 @@ Clicking **any** action — standard or custom — always makes the same 3 reque
 --8<--
 ```
 
-`"approve"` is the **key**, `"Approve"` is the **text**, `ActionScope.RECORD` is the **scope**, the lambda is the
-**invoker**, and `PostAction.refreshBc(...)` is the **postAction** the invoker attaches to its result. There is no
-`preAction` or custom `icon` here — both are optional.
+* `"approve"` is the **key**
+* `"Approve"` is the **text**
+* `ActionScope.RECORD` is the **scope**
+* the lambda is the **invoker**
+* `PostAction.refreshBc(...)` is the **postAction** the invoker attaches to its result. 
 
 ## Standard (CRUD) actions
 
-The framework reserves 6 keys (`ActionType`) that the frontend treats specially — it wires them into the standard
-create/edit flow (enters/exits edit mode, keeps the row's draft state, feeds `cancel-create`/`save` into autosave,
-and so on):
+The framework reserves 6 keys (`ActionType`) that the frontend treats specially: 
 
 | Key (reserved) | Builder shortcut | Default text / icon | Shown when | How to add |
 |---|---|---|---|---|
-| `create` | `.create(...)` | *Add* / plus | the BC has a parent record (or is top-level) | [Form — Create](/widget/type/form/form/#standart_create) |
+| `create` | `.create(...)` | *Add* / plus | the BC has a parent record or is top-level| [Form — Create](/widget/type/form/form/#standart_create) |
 | `save` | `.save(...)` | *Save* / save | a record is selected | [Form — Save](/widget/type/form/form/#standart_save) |
 | `cancel-create` | `.cancelCreate(...)` | *Cancel* / close | a new (unsaved) record is being created | [Form — Cancel-create](/widget/type/form/form/#standart_cancel_create) |
 | `delete` | `.delete(...)` | *Delete* / delete | a record is selected | [Form — Delete](/widget/type/form/form/#standart_delete) |

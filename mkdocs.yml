@@ -162,13 +162,12 @@ nav:
            - basic: widget/type/property/actions/postaction/postaction.md
            - refreshBc/refreshParentBc: widget/type/property/actions/postaction/refreshbc/refreshbc.md
            - showMessage: widget/type/property/actions/postaction/showmessage/showmessage.md
-           - drillDown: widget/type/property/actions/postaction/drilldown/drilldown.md
+           - drillDown/drillDownWithFilter: widget/type/property/actions/postaction/drilldown/drilldown.md
            - waitUntil and drillDownAndWaitUntil: widget/type/property/actions/postaction/drilldownandwaituntil/ddandwaituntil.md
            - exportToExcel: widget/type/property/actions/postaction/exporttoexcel/exporttoexcel.md
            - downloadFile: widget/type/property/actions/postaction/downloadfile/downloadfile.md
            - downloadFileByUrl: widget/type/property/actions/postaction/downloadfilebyurl/downloadfilebyurl.md
            - openPickList: widget/type/property/actions/postaction/openpicklist/openpicklist.md
-           - delayedRefreshBC: widget/type/property/actions/postaction/delayedrefreshbc/delayedrefreshbc.md
            - postDelete: widget/type/property/actions/postaction/postdelete/postdelete.md
   - About CXBOX work:
       - Frontend - Backend Interaction: basic/frontbackinteraction.md

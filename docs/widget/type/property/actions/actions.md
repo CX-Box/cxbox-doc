@@ -23,15 +23,15 @@ Unlike most widget elements, actions are not declared in `*.widget.json` — the
 * **icon** — (optional) static button icon, `withIcon(icon, showOnlyIcon)`.
 * **availability condition** — (optional) `available(bc -> ...)`, a function of the current `BusinessComponent`
   deciding whether the button is shown.
-* [**scope**](/features/element/actions/scope/scope/) — (required) `BC`, `RECORD` or `MASS` — whether the action applies to the whole BC, to one
+* [**scope**](/widget/type/property/actions/scope/scope/) — (required) `BC`, `RECORD` or `MASS` — whether the action applies to the whole BC, to one
   selected record, or to several records at once.
-* [**preAction**](/features/element/actions/preaction/preaction/) — (optional) what happens on the frontend **before** the backend is called:
+* [**preAction**](/widget/type/property/actions/preaction/preaction/) — (optional) what happens on the frontend **before** the backend is called:
   a confirmation / information / error dialog, or a custom one.
 * **invoker** — the business logic that runs when the button is clicked (the standard CRUD actions use
   `doCreateEntity`/`doUpdateEntity`/`deleteEntity` instead, see [Standard (CRUD) actions](#standard-crud-actions)).
   It receives the BC and the current record, can change data, and returns an `ActionResultDTO` — the updated record
-  and, optionally, one or more [postActions](#postaction).
-* [**postAction**](#postaction) — (optional) what happens on the frontend **after** the invoker has run: refresh the
+  and, optionally, one or more [postActions](/widget/type/property/actions/postaction/postaction/).
+* [**postAction**](/widget/type/property/actions/postaction/postaction/) — (optional) what happens on the frontend **after** the invoker has run: refresh the
   BC, download a file, navigate to another screen, show a message, etc. It is not declared up front together with the
   other properties — the invoker attaches it to its result at the moment the action runs.
 
@@ -72,18 +72,48 @@ The framework reserves 6 keys (`ActionType`) that the frontend treats specially:
 | `copy` | `.action(act -> act.action(ActionType.COPY.getType(), "Copy")...)` | *Copy* / copy | a record is selected | not documented for a specific widget type yet |
 | `associate` | `.associate(...)` | *Add* / plus | the BC has a parent record | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#Howtoaddbacis) |
 
+In business terms, each reserved key means one specific thing to the user, regardless of the application:
+
+* **create** — adds a new, empty record for the user to fill in.
+* **save** — stores whatever the user just entered or changed.
+* **cancel-create** — discards a record that was never saved.
+* **delete** — removes an existing record.
+* **copy** — adds a new record pre-filled from an existing one.
+* **associate** — attaches an already-existing record (picked from a popup) to the current one.
+
+### How does it look?
+=== "Before"
+    ![standardaction-before.png](standardaction-before.png)
+=== "After"
+    ![standardaction-after.png](standardaction-after.png)
+
+Clicking `Add` (`create`) adds a new record with the default status; `Save` then stores it.
+
+### How to add?
+??? Example
+
+    **Step1** Call the matching builder method in `getActions()` — here, `create`/`save`/`cancelCreate`/`delete`.
+
+    ```java
+       --8<--
+       {{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:standardActions
+       --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
 ## Custom actions
 
 Any key that isn't one of the 6 reserved above is a **custom action** — a button with your own business logic and no
-special frontend wiring. Declare it with `.action(...)`: a key, a button text, a [scope](/features/element/actions/scope/scope/), and an `invoker`
-that runs your logic and returns the result (and, if needed, a [postAction](#postaction)).
+special frontend wiring. Declare it with `.action(...)`: a key, a button text, a [scope](/widget/type/property/actions/scope/scope/), and an `invoker`
+that runs your logic and returns the result (and, if needed, a [postAction](/widget/type/property/actions/postaction/postaction/)).
 
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
 `approve` is a plain custom action next to the standard `create`/`save`/`cancel-create`/`delete`: its `invoker` sets
-`status` to `APPROVED` and the result tells the frontend to refresh the record ([postAction](#postaction)), the same
+`status` to `APPROVED` and the result tells the frontend to refresh the record ([postAction](/widget/type/property/actions/postaction/postaction/)), the same
 way `Save` would.
 
 ### How does it look?
@@ -107,7 +137,7 @@ way `Save` would.
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
 A custom action that goes through a longer backend call, shows a progress popup, and navigates away is covered
-separately in [waitUntil and drillDownAndWaitUntil](/features/element/actions/postaction/drilldownandwaituntil/ddandwaituntil/).
+separately in [waitUntil and drillDownAndWaitUntil](/widget/type/property/actions/postaction/drilldownandwaituntil/ddandwaituntil/).
 
 ## <a id="customvsfrontend">Custom action on a CRUD operation vs. a plain custom action</a>
 
@@ -238,60 +268,6 @@ current BC for `associate` (see [AssocListPopup](/widget/type/assoclistpopup/ass
 [PickListPopup](/widget/type/picklistpopup/picklistpopup/)). A custom action has to build that record itself in its
 `invoker` — there is no shortcut for "copy this record's fields" or "attach that picked record" outside the reserved
 keys.
-
-## <a id="postaction">postAction</a>
-
-`postAction` is not declared on the action up front — the `invoker` attaches it to the `ActionResultDTO` it returns,
-via `.setAction(...)` (or `.setActions(...)` for more than one). It tells the frontend what to do once the invoker
-has finished:
-
-| postAction | What happens on the frontend | See |
-|---|---|---|
-| `PostAction.refreshBc(bc)` | Reloads the BC's data (the grid or the form). `refreshParentBc(bc)` does the same for the parent BC. | [example](#refreshbc-example) |
-| `PostAction.showMessage(type, text)` | Shows a toast/snackbar message. | [example](#showmessage-example) |
-| `PostAction.drillDown(type, url)` | Navigates to another screen/view (`DrillDownType.INNER` — in place, or a new tab). `drillDownWithFilter(...)` adds filter parameters built from the current record. | [example](#drilldown-example) |
-| `PostAction.waitUntil(field, value)...build()` | Polls a field until it reaches a given value, showing a progress popup. | [waitUntil and drillDownAndWaitUntil](/features/element/actions/postaction/drilldownandwaituntil/ddandwaituntil/) |
-| `PostAction.drillDownAndWaitUntil(url, bc, field, value)...build()` | Drills down, then does the same polling on the target screen. | [waitUntil and drillDownAndWaitUntil](/features/element/actions/postaction/drilldownandwaituntil/ddandwaituntil/) |
-| `PostAction.exportToExcel()` | Triggers the same Excel export as the widget's export button. | [example](#exporttoexcel-example) |
-| `PostAction.downloadFile(fileId)` | Downloads a file already stored by [File storage](/features/element/filestorage/fileStorage/), by its internal id. | — |
-| `PostAction.downloadFileByUrl(url)` | Downloads a file by an arbitrary URL instead of a stored file id. | — |
-| `PostAction.openPickList(name)` | Opens a pick-list popup by widget name. | — |
-| `PostAction.delayedRefreshBC(bc, seconds)` | Same as `refreshBc`, but after a delay — useful when the backend change isn't visible immediately (e.g. an async job). | — |
-| `PostAction.postDelete()` | Signals that a record was deleted / a draft creation was cancelled. Attached automatically by the framework's own `delete`/`cancel-create` flow — you normally don't call it yourself. | — |
-
-### <a id="refreshbc-example">refreshBc</a>
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom/MyExample6111Service.java){:target="_blank"}
-
-```java
---8<--
-{{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:approve
---8<--
-```
-
-### <a id="showmessage-example">showMessage</a>
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/massoperations){:target="_blank"}
-
-```java
---8<--
-{{ external_links.github_raw_doc }}/feature/massoperations/MyExample6101Service.java:massDelete
---8<--
-```
-
-### <a id="drilldown-example">drillDown</a>
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/postaction/waituntil/basic){:target="_blank"}
-
-```java
---8<--
-{{ external_links.github_raw_doc }}/feature/postaction/waituntil/basic/MyExample3233Service.java:getActions
---8<--
-```
-
-### <a id="exporttoexcel-example">exportToExcel</a>
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/property/excel/postAction/base){:target="_blank"}
-
-See [Excel export](/widget/type/property/export/excel/excel/) for the full widget-level configuration; `PostAction.exportToExcel()`
-lets a custom action trigger the very same export.
 
 <!--
 #### <a id="Actionsgroups">Actions groups</a>

@@ -159,7 +159,7 @@ Added description of how to filter a multifield column that contains a `radio` f
 #### Added: Description of Actions — anatomy, standard and custom actions, preAction/postAction
 <!-- CXBOX-502 -->
 
-We have described the [Actions](https://doc.cxbox.org/features/element/actions/actions/) element in full: the
+We have described the [Actions](https://doc.cxbox.org/widget/type/property/actions/actions/) element in full: the
 properties every action has (text, icon, availability, scope, preAction, invoker, postAction), the standard CRUD
 actions (`create`/`save`/`cancel-create`/`delete`/`copy`/`associate`) and how custom actions are declared, the
 difference between attaching custom business logic to a standard CRUD action and declaring a fully custom action

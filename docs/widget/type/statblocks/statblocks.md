@@ -244,7 +244,7 @@ see more  [Business component](/environment/businesscomponent/businesscomponent/
 
 ## Actions
 `Actions` show available actions as separate buttons
-see [Actions](/features/element/actions/actions)
+see [Actions](/widget/type/property/actions/actions)
 
  
 ## Additional properties

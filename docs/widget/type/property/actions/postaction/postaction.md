@@ -1,0 +1,28 @@
+# postAction
+
+`postAction` is not declared on the action up front — the `invoker` attaches it to the `ActionResultDTO` it returns,
+via `.setAction(...)` (or `.setActions(...)` for more than one). It tells the frontend what to do once the invoker
+has finished: reload data, show a message, take the user somewhere else, or hand them a file.
+
+## Which postAction do you need?
+
+* [**refreshBc**](/widget/type/property/actions/postaction/refreshbc/refreshbc/) — reload the record or the grid after a
+  change the normal save flow didn't already show, for example after a custom action edited data behind the scenes.
+* [**showMessage**](/widget/type/property/actions/postaction/showmessage/showmessage/) — tell the user the result of what
+  just happened, without navigating anywhere.
+* [**drillDown**](/widget/type/property/actions/postaction/drilldown/drilldown/) — take the user to another screen, for
+  example the newly created record's own view.
+* [**waitUntil and drillDownAndWaitUntil**](/widget/type/property/actions/postaction/drilldownandwaituntil/ddandwaituntil/) —
+  the action starts a long-running job; show progress and wait for a field to reach a value before continuing.
+* [**exportToExcel**](/widget/type/property/actions/postaction/exporttoexcel/exporttoexcel/) — trigger the same Excel
+  export the widget's own export button would.
+* [**downloadFile**](/widget/type/property/actions/postaction/downloadfile/downloadfile/) — give the user a file your
+  backend produced on the fly (a report, an export) via [File storage](/features/element/filestorage/fileStorage/).
+* [**downloadFileByUrl**](/widget/type/property/actions/postaction/downloadfilebyurl/downloadfilebyurl/) — give the user
+  a file that already lives somewhere else, by its URL, instead of through File storage.
+* [**openPickList**](/widget/type/property/actions/postaction/openpicklist/openpicklist/) — let the user pick an
+  existing record from a popup already declared on the same view, e.g. to assign someone to a request.
+* [**delayedRefreshBC**](/widget/type/property/actions/postaction/delayedrefreshbc/delayedrefreshbc/) — like `refreshBc`,
+  but after a delay — for when the change is finished by a background job, not by the invoker itself.
+* [**postDelete**](/widget/type/property/actions/postaction/postdelete/postdelete/) — the cleanup the framework attaches
+  automatically after `delete`/`cancel-create` — not something you call yourself.

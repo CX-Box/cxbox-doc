@@ -63,14 +63,14 @@ Clicking **any** action — standard or custom — always makes the same 3 reque
 
 The framework reserves 6 keys (`ActionType`) that the frontend treats specially: 
 
-| Key (reserved) | Builder shortcut | Default text / icon | Shown when | How to add |
+| Key (reserved) | Builder shortcut | Default text / icon | Shown when | Works in |
 |---|---|---|---|---|
-| `create` | `.create(...)` | *Add* / plus | the BC has a parent record or is top-level| [Form — Create](/widget/type/form/form/#standart_create) |
-| `save` | `.save(...)` | *Save* / save | a record is selected | [Form — Save](/widget/type/form/form/#standart_save) |
-| `cancel-create` | `.cancelCreate(...)` | *Cancel* / close | a new (unsaved) record is being created | [Form — Cancel-create](/widget/type/form/form/#standart_cancel_create) |
-| `delete` | `.delete(...)` | *Delete* / delete | a record is selected | [Form — Delete](/widget/type/form/form/#standart_delete) |
-| `copy` | `.action(act -> act.action(ActionType.COPY.getType(), "Copy")...)` | *Copy* / copy | a record is selected | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/) |
-| `associate` | `.associate(...)` | *Add* / plus | the BC has a parent record | [PickListPopup](/widget/type/picklistpopup/picklistpopup/) |
+| `create` | `.create(...)` | *Add* / plus | the BC has a parent record or is top-level| [Form](/widget/type/form/form/#standart_create), [List](/widget/type/list/list/#actions), [Tree](/widget/type/tree/tree/#actions), [GroupingHierarchy](/widget/type/groupinghierarchy/groupinghierarchy/#actions), [CardList](/widget/type/cardlist/cardlist/#actions), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_create), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_create) |
+| `save` | `.save(...)` | *Save* / save | a record is selected | [Form](/widget/type/form/form/#standart_save), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_save), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_save) |
+| `cancel-create` | `.cancelCreate(...)` | *Cancel* / close | a new (unsaved) record is being created | [Form](/widget/type/form/form/#standart_cancel_create), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_cancel_create), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_cancel_create) |
+| `delete` | `.delete(...)` | *Delete* / delete | a record is selected | [Form](/widget/type/form/form/#standart_delete), [CardList](/widget/type/cardlist/cardlist/#actions), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_delete), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_delete), [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#standart_delete), [AssocTreePopup](/widget/type/assoctreepopup/assoctreepopup/#standart_delete) |
+| `copy` | `.action(act -> act.action(ActionType.COPY.getType(), "Copy")...)` | *Copy* / copy | a record is selected | not documented for a specific widget type yet |
+| `associate` | `.associate(...)` | *Add* / plus | the BC has a parent record | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#Howtoaddbacis) |
 
 You don't have to add any of them — they only appear once you call the matching builder method in `getActions()`.
 You *can* customize them: give `create`/`save`/`cancelCreate`/`delete` their own `text`, `availability condition`,

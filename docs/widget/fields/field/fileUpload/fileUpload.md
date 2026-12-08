@@ -465,6 +465,69 @@ We have implemented multi-file upload. You can use a dedicated drag-and-drop zon
 
 see more [Multi-upload files](/widget/type/property/multiupload/multiupload)
 
+### <a id="inlinepreview">Inline preview in Form and Form-like widgets</a>
+Available since [v3.0.3](/new/version3003/)
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample159){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/fileupload/inlinepreview){:target="_blank"}
+
+With `"preview": {"enabled": true, "mode": "inline"}` the field shows the file right under itself, without a popup.
+
+It works in Form and the Form-like widgets: Form, Info, AdditionalInfo and AdditionalList.
+In the [FilePreview](/widget/type/filepreview/filepreview/) widget the file takes the whole widget.
+In the other widgets, for example List, the field is shown as usual and the file opens in a popup.
+
+* `minRows` of the field sets the height of the field together with the file, 10 rows by default. The file takes the space under the field.
+* The eye of the field opens the file on the whole screen, the cross returns to the view.
+* An image has a toolbar under it: rotate, zoom, reset and fullscreen. `"hideImageControl": true` hides it under the field;
+  on the whole screen the toolbar is always shown.
+* A field with a validation error has a red border around the file.
+
+#### How does it look?
+=== "Form widget"
+    ![inline_form.png](inline_form.png)
+=== "Info widget"
+    ![inline_info.png](inline_info.png)
+=== "AdditionalInfo widget"
+    ![inline_additionalinfo.png](inline_additionalinfo.png)
+=== "Fullscreen"
+    ![inline_fullscreen.gif](inline_fullscreen.gif)
+=== "Without image toolbar"
+    ![inline_notoolbar.png](inline_notoolbar.png)
+
+#### How to add?
+??? Example
+    Add **preview** with `"enabled": true` and `"mode": "inline"` to the field in **_.widget.json_**.
+    Add `minRows` to change the height of the field with the file.
+    === "Form widget"
+        ```json
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/fileupload/inlinepreview/myexample159form.widget.json
+        --8<--
+        ```
+    === "Info widget"
+        ```json
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/fileupload/inlinepreview/myexample159info.widget.json
+        --8<--
+        ```
+    === "AdditionalInfo widget"
+        ```json
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/fileupload/inlinepreview/myexample159addinfo.widget.json
+        --8<--
+        ```
+    === "Without image toolbar"
+        Add `"hideImageControl": true` to **preview**.
+        ```json
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/fileupload/inlinepreview/myexample159formnotoolbar.widget.json
+        --8<--
+        ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample159){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/fileupload/inlinepreview){:target="_blank"}
+
 ### Regulating the allowed upload types
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample107){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/fileupload/types){:target="_blank"}

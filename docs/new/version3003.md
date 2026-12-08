@@ -6,6 +6,43 @@
 
 ## **Key updates December 2026**
 
+### CXBOX ([Demo](https://demo.cxbox.org))
+
+#### Added: fileUpload field - inline preview in Form and Form-like widgets
+<!-- CXBOX-1305 -->
+
+The `"mode": "inline"` preview of a fileUpload field worked only in the [FilePreview](https://doc.cxbox.org/widget/type/filepreview/filepreview/) widget;
+in the other widgets the file opened in a popup. Now in Form and the Form-like widgets (Form, Info, AdditionalInfo,
+AdditionalList) the field shows the file right under itself,
+see [Inline preview in Form and Form-like widgets](https://doc.cxbox.org/widget/fields/field/fileUpload/fileUpload/#inlinepreview).
+
+* `minRows` of the field sets the height of the field with the file, 10 rows by default.
+* The eye of the field opens the file on the whole screen.
+* An image has a toolbar: rotate, zoom, reset and fullscreen. The new property `preview.hideImageControl` hides it
+  under the field; on the whole screen the toolbar is always shown.
+
+```json
+{
+  "label": "Custom Field",
+  "key": "document",
+  "type": "fileUpload",
+  "fileIdKey": "documentId",
+  "minRows": 15,
+  "preview": {
+    "enabled": true,
+    "mode": "inline",
+    "hideImageControl": false
+  }
+}
+```
+
+=== "After"
+    The file is shown under the field.  
+    ![CXBOX-1305-form-after.png](v3.0.3/CXBOX-1305-form-after.png)
+=== "Before"
+    The field shows only the file name, the file opens in a popup.  
+    ![CXBOX-1305-form-before.png](v3.0.3/CXBOX-1305-form-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Filter groups, customization of columns and Excel export of the popup widgets

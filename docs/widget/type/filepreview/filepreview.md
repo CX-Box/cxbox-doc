@@ -21,7 +21,9 @@ The file is shown at once, without a popup.
 !!! info
     Due to its fixed position, other widgets cannot be placed under FilePreview.
 
-    `"mode": "inline"` works only in FilePreview. In other widgets the file opens in a popup, as with `"mode": "popup"`.
+    In Form and the Form-like widgets `"mode": "inline"` shows the file right under the field, see
+    [fileUpload inline preview](/widget/fields/field/fileUpload/fileUpload/#inlinepreview).
+    In other widgets the file opens in a popup, as with `"mode": "popup"`.
 
 ###  <a id="Howtoaddbacis">How to add?</a>
 ??? Example

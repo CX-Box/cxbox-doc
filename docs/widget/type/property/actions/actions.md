@@ -58,7 +58,11 @@ Clicking **any** action — standard or custom — always makes the same 3 reque
 * `"Approve"` is the **text**
 * `ActionScope.RECORD` is the **scope**
 * the lambda is the **invoker**
-* `PostAction.refreshBc(...)` is the **postAction** the invoker attaches to its result. 
+* `PostAction.refreshBc(...)` is the **postAction** the invoker attaches to its result.
+
+This is what the button itself looks like, next to the standard actions:
+
+![example-action-button.png](example-action-button.png)
 
 ## Standard (CRUD) actions
 

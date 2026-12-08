@@ -156,7 +156,7 @@ nav:
         - Mass operation Delete: widget/type/property/massoperations/delete.md
      - Widget property Actions:
         - basic: widget/type/property/actions/actions.md
-        - Scope: widget/type/property/actions/scope/scope.md
+        - scope: widget/type/property/actions/scope/scope.md
         - preAction: widget/type/property/actions/preaction/preaction.md
         - postAction:
            - basic: widget/type/property/actions/postaction/postaction.md

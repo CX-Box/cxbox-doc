@@ -7,8 +7,10 @@ category) to the one they're working with, from a button rather than a dedicated
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
 !!! info
-    This is a rarer mechanism than the picklist field type (`"type": "pickList"` with `popupBcName`), which opens its
-    popup on its own when the user clicks the field — `openPickList` is for opening a popup from a button instead.
+    This is a rarer mechanism than the [picklist field type](/widget/fields/field/pickList/pickList/#basics)
+    (`"type": "pickList"` with `popupBcName`/`pickMap` — see that article's "How to add?" for both), which opens
+    its popup on its own when the user clicks the field — `openPickList` is for opening a popup from a button
+    instead.
 
 ## How to add?
 ??? Example

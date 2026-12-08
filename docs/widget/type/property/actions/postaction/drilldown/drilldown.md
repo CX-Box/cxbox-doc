@@ -1,8 +1,9 @@
 # drillDown
 
 Navigate the user to another screen or view once the invoker is done — e.g. open the result of a long-running
-lookup, or take the user straight to the record they just acted on. `DrillDownType.INNER` navigates in place;
-`drillDownWithFilter(...)` adds filter parameters built from the current record.
+lookup, or take the user straight to the record they just acted on. This is the same navigation mechanism as a
+field-level [drilldown](/features/element/drilldown/drilldown/), just triggered by an action instead of a field
+click — see that article for the URL formats (`DrillDownType`) and transition rules in detail.
 
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/postaction/waituntil/basic){:target="_blank"}
 
@@ -18,3 +19,26 @@ lookup, or take the user straight to the record they just acted on. `DrillDownTy
     ```
 
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/postaction/waituntil/basic){:target="_blank"}
+
+## <a id="drilldownwithfilter">drillDownWithFilter</a>
+
+The action version of [drilldown with fields filtration](/features/element/drilldown/drilldown/#to_view_with_fields_filtration):
+instead of a constant URL, it builds the target view's URL **with filter query parameters derived from the current
+record**, so the screen you land on is already filtered to what's relevant — e.g. clicking "Find CustomField" takes
+the user to a list pre-filtered to records matching the field they just entered, instead of landing on an
+unfiltered list they'd have to filter by hand.
+
+### How to add?
+??? Example
+
+    **Step1** Add `PostAction.drillDownWithFilter(drillDownType, url, fc -> fc.add(bc, dtoClass, fb -> fb...))` to
+    the invoker's result. `fb` offers one method per field type (`.input(...)`, `.dictionaryEnum(...)`,
+    `.multiValue(...)`, etc.) to turn a field's current value into a filter parameter on the target BC.
+
+    ```java
+       --8<--
+       {{ external_links.github_raw_doc }}/other/drilldown/option/forfilter/MyExample3424ForFilterService.java:findOut
+       --8<--
+    ```
+
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/other/drilldown/option/forfilter){:target="_blank"}

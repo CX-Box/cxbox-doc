@@ -21,14 +21,25 @@ charging a customer. The business logic only runs if the user confirms.
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
+### What can you customize?
+
+The whole dialog is yours to word the way the business process needs: the heading, the explanation, and both
+button labels (e.g. *"Approve this request?"* / *"The status will change to Approved and the assignee will be
+notified."* / **Approve** / **Not now**, instead of a generic "Are you sure?" / Ok / Cancel). The one thing that's
+never yours to change is the small **✕** in the dialog's corner — that's fixed frontend chrome, the same on every
+dialog in the application, so it stays consistent no matter which action opened it.
+
 ### How does it look?
 ![preaction-confirmation.png](preaction-confirmation.png)
 
 ### How to add?
 ??? Example
 
-    **Step1** Add `withPreAction(PreAction.confirm(...))` to the action — set your own `title`/`text`/`yesText`/
-    `noText`, or leave it out entirely for a generic "Confirm the action?" dialog.
+    **Step1** Add `withPreAction(PreAction.confirm(cf -> cf...))` to the action. Set `title`/`text`/`yesText`/
+    `noText` to word the dialog for this specific action, or leave any of them out (or call `cf.withoutTitle()` /
+    `cf.withoutText()`) to fall back to the generic *"Are you sure?"* / auto-generated text / *"Ok"* / *"Cancel"*.
+    There's no parameter for the dialog's ✕ close icon — it isn't exposed to `preAction` at all, only the frontend
+    component that renders every `Modal` controls it.
 
     ```java
        --8<--
@@ -39,20 +50,6 @@ charging a customer. The business logic only runs if the user confirms.
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
-### What can you customize?
-
-Everything shown inside the dialog is driven from the backend, via `PreAction.confirm(cf -> cf...)`:
-
-* `title` (or `cf.withoutTitle()` for none) — the dialog's heading. Default: *"Are you sure?"* (frontend i18n).
-* `text` (or `cf.withoutText()` for none) — the body message. Default: auto-generated, e.g. *"Confirm the action
-  'Approve'?"*.
-* `yesText` — the confirm button's label. Default: *"Ok"*.
-* `noText` — the cancel button's label. Default: *"Cancel"*.
-
-What you **can't** change per-action: the dialog's **✕ close icon** in the top-right corner. It's always there —
-it's the standard antd `Modal` chrome, and no `preAction` parameter controls it. Removing or relabeling it would
-mean changing the frontend component itself, not how a particular action declares its `preAction`.
-
 ## <a id="information">INFORMATION</a>
 
 Let the user know an operation has started and may take a moment — no question asked, the action just proceeds.
@@ -61,6 +58,13 @@ Useful for a bulk recalculation, an export, or anything that isn't instant and s
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
+### What can you customize?
+
+Just the heads-up message itself — e.g. *"Approving every pending request, this can take a few seconds"* instead
+of the generic *"The action is being performed"*. The dialog's heading and its **Ok** button are always the same
+everywhere in the app, whatever the action — there's nothing here to reword per action, so there's nothing to
+"get wrong" either: every INFORMATION dialog looks and behaves the same way, only the message changes.
+
 ### How does it look?
 ![preaction-information.png](preaction-information.png)
 
@@ -68,7 +72,8 @@ Useful for a bulk recalculation, an export, or anything that isn't instant and s
 ??? Example
 
     **Step1** Add `withPreAction(PreAction.info("..."))` — or `PreAction.info()` with no message for the default
-    "The action is being performed" text.
+    text. There's no `title`/`yesText`/`noText` builder for INFORMATION (unlike CONFIRMATION): the message is the
+    only thing `preAction` lets you set here.
 
     ```java
        --8<--
@@ -79,13 +84,6 @@ Useful for a bulk recalculation, an export, or anything that isn't instant and s
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
-### What can you customize?
-
-Only the message: `PreAction.info("...")`. Unlike CONFIRMATION, there's no `title`/`yesText`/`noText` builder for
-INFORMATION — the title is always blank and the button is always the generic *"Ok"* label (frontend i18n),
-regardless of what the action is. If you need a custom title or button text here too, that's only possible by
-changing the frontend — the INFORMATION type simply doesn't expose those as `preAction` parameters.
-
 ## <a id="error">ERROR</a>
 
 Tell the user up front that an action can't be performed right now, instead of letting them click it and find out
@@ -95,6 +93,13 @@ never runs; only the error message is shown.
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
+### What can you customize?
+
+Just the explanation of *why* — e.g. *"Approved requests cannot be removed"* instead of a generic failure message.
+Make that message count: compute it from the actual record/rule instead of a constant string, so the user
+immediately understands what to do differently. Same as INFORMATION, the heading and the **Ok** button are fixed
+app-wide — there's no per-action wording for those, only the explanation changes.
+
 ### How does it look?
 ![preaction-error.png](preaction-error.png)
 
@@ -102,7 +107,8 @@ never runs; only the error message is shown.
 ??? Example
 
     **Step1** Add `withPreAction(PreAction.error("..."))`. If whether the action is blocked depends on the record,
-    compute the message from the current data instead of a constant string.
+    compute the message from the current data instead of a constant string — same restriction as INFORMATION:
+    there's no `title`/button-label builder here, `preAction` only lets you set the message.
 
     ```java
        --8<--
@@ -113,11 +119,6 @@ never runs; only the error message is shown.
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
-### What can you customize?
-
-Only the message: `PreAction.error("...")` — the same restriction as INFORMATION. Title and button label are fixed
-(blank title, *"Ok"* button) and aren't configurable per-action from the backend.
-
 ## <a id="custom">CUSTOM</a>
 
 Show your own popup instead of the plain Yes/No dialog — e.g. let the user see or adjust a few fields before
@@ -127,14 +128,25 @@ confirming a mass operation, rather than just clicking "Yes". `confirmWithWidget
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
+### What can you customize?
+
+The body of the popup is entirely yours — it's not the fixed Yes/No dialog of the other 3 types at all, it's your
+own form (the `Name` field in the screenshot below is just an example; put whatever fields the business process
+needs the user to see or fill in before confirming). The heading and the two button labels can be worded per
+action too, same as CONFIRMATION (e.g. *"Approve the selected requests?"* / **Approve** / **Cancel**, instead of
+the form's own default title and the generic Save/Cancel). The one constant, same as every other `preAction` type:
+the popup's own **✕ close icon** — standard frontend chrome, not something you word per action.
+
 ### How does it look?
 ![preaction-custom.png](preaction-custom.png)
 
 ### How to add?
 ??? Example
 
-    **Step1** Add `withPreAction(PreAction.confirmWithWidget(widgetName, cfw -> ...))`, where `widgetName` is a
-    `*FormPopup.widget.json` on the same view and BC as the button.
+    **Step1** Add `withPreAction(PreAction.confirmWithWidget(widgetName, cfw -> cfw...))`, where `widgetName` is a
+    `*FormPopup.widget.json` on the same view and BC as the button. Set `title`/`yesText`/`noText` the same way as
+    `confirm(...)`, or leave `title` out (or call `cfw.withoutTitle()`) to fall back to the `title` already set on
+    the `FormPopup` widget itself.
 
     ```java
        --8<--
@@ -144,15 +156,3 @@ confirming a mass operation, rather than just clicking "Yes". `confirmWithWidget
 
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
-
-### What can you customize?
-
-Almost everything — unlike the other 3 types, CUSTOM doesn't show the generic Yes/No dialog at all. It opens your
-own `*FormPopup.widget.json`, so the body is literally whatever fields you put on that widget (the `Name` field in
-the example above). `confirmWithWidget(widget, cfw -> cfw.title(...).yesText(...).noText(...))` still lets you set:
-
-* `title` (or `cfw.withoutTitle()`) — default: the `title` already set on the `FormPopup` widget itself.
-* `yesText` / `noText` — the confirm/cancel button labels, same as CONFIRMATION.
-
-What's fixed, same as the other 3 types: the popup's own **✕ close icon** — always the standard frontend chrome,
-not something any `preAction` parameter controls.

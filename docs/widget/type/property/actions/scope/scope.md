@@ -18,10 +18,7 @@ list, or a bulk operation that applies to everything at once (e.g. "approve ever
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
 ### How does it look?
-=== "Before"
-    ![scope-bc-before.png](scope-bc-before.png)
-=== "After"
-    ![scope-bc-after.png](scope-bc-after.png)
+
 
 ### How to add?
 ??? Example
@@ -47,10 +44,6 @@ only makes sense for one specific record the user picked.
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
 ### How does it look?
-=== "Before"
-    ![scope-record-before.png](scope-record-before.png)
-=== "After"
-    ![scope-record-after.png](scope-record-after.png)
 
 ### How to add?
 ??? Example

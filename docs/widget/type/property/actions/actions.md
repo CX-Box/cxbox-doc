@@ -42,25 +42,21 @@ Clicking **any** action — standard or custom — always makes the same 3 reque
     We recommend always giving an action its own `text` with a string. If `text` is not specified, localized text
     will be used by default, see more [Localization](/features/locale/locale).
 
-#### Example
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
-
-```java
---8<--
-{{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:approve
---8<--
-```
-
-* `"approve"` is the **key**
-* `"Approve"` is the **text**
-* `ActionScope.RECORD` is the **scope**
-* the lambda is the **invoker**
-* `PostAction.refreshBc(...)` is the **postAction** the invoker attaches to its result.
-
-This is what the button itself looks like, next to the standard actions:
-
-![example-action-button.png](example-action-button.png)
+??? Example
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+    
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:approve
+    --8<--
+    ```
+    
+      * `"approve"` is the **key**
+      * `"Approve"` is the **text**
+      * `ActionScope.RECORD` is the **scope**
+      * the lambda is the **invoker**
+      * `PostAction.refreshBc(...)` is the **postAction** the invoker attaches to its result.
 
 ## Standard (CRUD) actions
 
@@ -96,10 +92,10 @@ that runs your logic and returns the result (and, if needed, a [postAction](/wid
 way `Save` would.
 
 ### How does it look?
-=== "Before"
-    ![customaction-before.png](customaction-before.png)
-=== "After"
-    ![customaction-after.png](customaction-after.png)
+
+<video controls preload="metadata" width="736" aria-label="Approve a request">
+  <source src="/widget/type/property/actions/approve.mp4" type="video/mp4">
+</video>
 
 ### How to add?
 ??? Example
@@ -139,8 +135,6 @@ add `.withAutoSaveBefore()` if the action should also save whatever fields the u
 return `PostAction.refreshBc(...)` (or another postAction) for what should visibly happen afterwards — none of that
 is automatic for a custom key. The demo's meeting screen shows exactly this, for the very same "save the record"
 scenario as the real `Save` button:
-
-[:fontawesome-brands-github: GitHub](https://github.com/CX-Box/cxbox-demo/blob/main/src/main/java/org/demo/service/cxbox/inner/MeetingWriteService.java#L180-L290){:target="_blank"}
 
 === "Standard: save"
     ```java
@@ -248,6 +242,7 @@ already-picked external record to the current BC (see
 [PickListPopup](/widget/type/picklistpopup/picklistpopup/)). A custom action has to build that link itself in its
 `invoker` — there is no shortcut for "attach that picked record" outside the reserved key.
 
+<!--
 ### Copy
 
 Unlike the other reserved keys, `copy` is not actually a shortcut for anything — it's a plain custom action in
@@ -258,7 +253,7 @@ own, you have to write the exact same `invoker` — load the source record, buil
 yourself. So there's nothing to "replicate as closely as possible" here: a `copy` action and a custom action with any
 other key behave identically once you've written the invoker.
 
-<!--
+
 #### <a id="Actionsgroups">Actions groups</a>
 `Actions groups` group subset of available actions into a single button with drop down
 

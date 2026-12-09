@@ -133,14 +133,12 @@ Title and **Ok** button label are fixed and not configurable per-action from the
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
-## <a id="custom">CUSTOM</a>
-
-Show your own popup instead of the plain Yes/No dialog — e.g. let the user see or adjust a few fields before
-confirming a mass operation, rather than just clicking "Yes". `confirmWithWidget(...)` is itself built on top of
-`CUSTOM`.
-
+## <a id="custom">confirmWithWidget</a>
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
+Show your own popup instead of the plain Yes/No dialog — e.g. let the user see or adjust a few fields before
+confirming a mass operation, rather than just clicking "Yes".  
 
 ### How does it look?
 ![preaction-custom.png](preaction-custom.png)

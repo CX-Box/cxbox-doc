@@ -7,8 +7,8 @@ action is a button on a [Form](/widget/type/form/form/) widget, in a widget's to
 
 There are 2 types of actions:
 
-* [**Standard (CRUD) actions**](#standard-crud-actions) — [`create`](#create)/[`save`](#save)/
-  [`cancel-create`](#cancel-create)/[`delete`](#delete)/[`associate`](#associate), reserved keys the frontend
+* [**Standard (CRUD) actions**](#standard-crud-actions) — [`create`](#standard-create)/[`save`](#standard-save)/
+  [`cancel-create`](#standard-cancel-create)/[`delete`](#standard-delete)/[`associate`](#standard-associate), reserved keys the frontend
   treats specially.
 * [**Custom actions**](#custom-actions) — any other key, with your own business logic.
 
@@ -34,9 +34,8 @@ Every action — standard or custom — is described by the same set of properti
   BC, download a file, navigate to another screen, show a message, etc. It is not declared up front together with the
   other properties — the invoker attaches it to its result at the moment the action runs.
 
-Clicking **any** action — standard or custom — always makes the same 3 requests: the action call itself, then
-`GET /api/v1/data` and `GET /api/v1/row-meta` to refresh the record, see
-[Custom-action](/basic/frontbackinteraction/#customactionapi). There is no action that runs purely on the frontend.
+Custom actions invoke the [custom-action API](/basic/frontbackinteraction/#customactionapi). Standard actions use
+the request and UI flow for their reserved key, as shown below.
 
 !!! tips
     We recommend always giving an action its own `text` with a string. If `text` is not specified, localized text
@@ -70,13 +69,83 @@ The framework reserves 6 keys (`ActionType`), 5 of which the frontend treats spe
 | `delete` | `.delete(...)` | *Delete* / :material-delete-outline: | a record is selected | [Form](/widget/type/form/form/#standart_delete), [CardList](/widget/type/cardlist/cardlist/#actions), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_delete), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_delete), [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#standart_delete), [AssocTreePopup](/widget/type/assoctreepopup/assoctreepopup/#standart_delete) |
 | `associate` | `.associate(...)` | *Add* / :material-plus: | the BC has a parent record | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#Howtoaddbacis) |
 
-In business terms, each of these means one specific thing to the user, regardless of the application:
+### Create { #standard-create }
 
-* [**create**](#create) — adds a new, empty record for the user to fill in.
-* [**save**](#save) — stores whatever the user just entered or changed.
-* [**cancel-create**](#cancel-create) — discards a record that was never saved.
-* [**delete**](#delete) — removes an existing record.
-* [**associate**](#associate) — attaches an already-existing record (picked from a popup) to the current one.
+Click **Add** to start a new record. In the inline form, the widget loads field metadata for the draft and opens
+empty fields for input. The user can then choose **Save** to store the record or **Cancel** to discard the draft.
+
+```java
+.create(crt -> crt.text("Add"))
+```
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"}
+
+<video controls preload="metadata" width="730" aria-label="Create a draft with Add">
+  <source src="/widget/type/property/actions/crud-create.mp4" type="video/mp4">
+</video>
+
+### Save { #standard-save }
+
+Enter a value in the form and click **Save**. The widget validates the changes and submits them. On success, it
+applies the returned data to the record and clears its unsaved changes. The same button saves edits to an existing
+record.
+
+```java
+.save(sv -> sv.text("Save"))
+```
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"}
+
+<video controls preload="metadata" width="730" aria-label="Save a record after entering a field value">
+  <source src="/widget/type/property/actions/crud-save.mp4" type="video/mp4">
+</video>
+
+### Cancel-create { #standard-cancel-create }
+
+Click **Cancel** while creating a record to discard the draft and its unsaved field values. The widget exits
+creation mode and returns to the previous record or the empty form. A service can use `onCancel` for additional
+cleanup or navigation.
+
+```java
+.cancelCreate(ccr -> ccr.text("Cancel"))
+```
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"}
+
+<video controls preload="metadata" width="730" aria-label="Cancel a draft and clear unsaved input">
+  <source src="/widget/type/property/actions/crud-cancel-create.mp4" type="video/mp4">
+</video>
+
+### Delete { #standard-delete }
+
+Click **Delete** on a saved record to remove it. The standard action invokes `deleteEntity`; after the server
+confirms the deletion, the widget removes the record and clears the selection or selects another row.
+
+```java
+.delete(dlt -> dlt.text("Delete"))
+```
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"}
+
+<video controls preload="metadata" width="730" aria-label="Delete a saved record from the form">
+  <source src="/widget/type/property/actions/crud-delete.mp4" type="video/mp4">
+</video>
+
+### Associate { #standard-associate }
+
+Click **Add** to open the association picker. Select existing records and click **Save** in the popup. The widget
+passes the selected IDs to `doAssociate` and displays the resulting links. The sample labels its picker button
+**Popup Assoc** and displays each association as a row in the list.
+
+```java
+.associate(ast -> ast.text("Popup Assoc"))
+```
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3053/view/myexample3053list){:target="_blank"}
+
+<video controls preload="metadata" width="1066" aria-label="Pick an existing record and save its association">
+  <source src="/widget/type/property/actions/crud-associate.mp4" type="video/mp4">
+</video>
 
 ## Custom actions
 
@@ -116,8 +185,7 @@ separately in [waitUntil and drillDownAndWaitUntil](/widget/type/property/action
 
 ## <a id="customvsfrontend">Custom action on a CRUD operation vs. a plain custom action</a>
 
-Both are declared exactly the same way — `.action(key, text).scope(...).invoker(...)` — and both always call the
-backend (there is no "frontend-only" action, see [Anatomy of an action](#anatomy-of-an-action)). The only thing that
+Both can be declared with `.action(key, text).scope(...).invoker(...)`. The property that
 makes a difference is the **key**: the frontend recognizes exactly 5 reserved strings (`create`, `save`,
 `cancel-create`, `delete`, `associate`) and wires them into its create/edit flow for free; any other key — including
 `copy`, which looks reserved but isn't actually handled specially (see the note under [Standard (CRUD)
@@ -162,17 +230,15 @@ only the real `Save` button reliably clears the "you have unsaved changes" state
 
 ### Create
 
-**Standard**: adds a brand-new, *empty* row directly in the UI, with no backend call at all, and puts it into edit
-mode so the user can fill it in; the row only reaches the backend once `save` is clicked.
+**Standard**: the inline flow starts a draft in the UI and requests its field metadata. Clicking **Save** submits
+the record to the backend.
 
-**Custom**: not fully possible. Every action, custom or not, calls the backend first (see
-[Anatomy of an action](#anatomy-of-an-action)) — a custom action's `invoker` runs *after* that call, so the closest
-it can get is to create a real, already-persisted record (e.g. with sensible defaults) and
+**Custom**: the `invoker` runs on the backend when the button is clicked. It can create a record with defaults and
 `PostAction.refreshBc(...)` to show it, or `PostAction.drillDown(...)` to a form for it:
 
 === "Standard: create"
     ```java
-    .create(crt -> crt.text("Add")) // empty client-side row, no backend call yet
+    .create(crt -> crt.text("Add")) // starts a draft for the user to fill in
     ```
 
 === "Custom: createApproved"

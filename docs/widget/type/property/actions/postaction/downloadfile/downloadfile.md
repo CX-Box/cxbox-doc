@@ -10,6 +10,16 @@ content yourself.
 
 Nothing changes on the screen itself — the browser's own download starts, the same as downloading any other file.
 
+## How does it look?
+
+Click **Export** to generate and download `requests.csv` from File storage.
+
+<video controls preload="metadata" width="736" aria-label="Generate and download the requests CSV from File storage">
+  <source src="/widget/type/property/actions/postaction/downloadfile/download-file.mp4" type="video/mp4">
+</video>
+
+The same form also has a **Download logo** action for the [external URL example](../downloadfilebyurl/downloadfilebyurl.md).
+
 ## How to add?
 ??? Example
 

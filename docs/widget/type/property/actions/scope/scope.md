@@ -19,6 +19,9 @@ list, or a bulk operation that applies to everything at once (e.g. "approve ever
 
 ### How does it look?
 
+<video controls preload="metadata" width="1096" aria-label="Approve all requests without selecting individual rows">
+  <source src="/widget/type/property/actions/scope/scope-bc.mp4" type="video/mp4">
+</video>
 
 ### How to add?
 ??? Example
@@ -45,6 +48,10 @@ only makes sense for one specific record the user picked.
 
 ### How does it look?
 
+<video controls preload="metadata" width="736" aria-label="Approve the request open in the form">
+  <source src="/widget/type/property/actions/approve.mp4" type="video/mp4">
+</video>
+
 ### How to add?
 ??? Example
 
@@ -66,6 +73,14 @@ The user ticks several records (checkboxes in a list) and runs the action on all
 reviewing records one by one would be tedious but a bulk action for *everything* ([BC](#bc)) would be too broad —
 e.g. "approve these 3 requests I just reviewed together, leave the rest pending". A few rows can fail while the
 rest still succeed.
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"}
+
+### How does it look?
+
+<video controls preload="metadata" width="1096" aria-label="Approve two selected requests in a mass action">
+  <source src="/widget/type/property/actions/scope/scope-mass.mp4" type="video/mp4">
+</video>
 
 Mass operations are described in detail here:
 

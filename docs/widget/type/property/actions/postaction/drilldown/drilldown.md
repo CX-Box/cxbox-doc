@@ -14,7 +14,16 @@ lookup, or take the user straight to the record they just acted on. This is the 
 field-level [drilldown](/features/element/drilldown/drilldown/), just triggered by an action instead of a field
 click — see that article for the URL formats (`DrillDownType`) and transition rules in detail.
 
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/postaction/waituntil/basic){:target="_blank"}
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample32359/view/myexample3235fourthlevelbutton){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/navigation/tab/typestandard/MyExample3235Service.java){:target="_blank"}
+
+### How does it look?
+
+Click **Go to view hidden 2 level** to open the view configured in the action's URL.
+
+<video controls preload="metadata" width="1096" aria-label="Navigate to a configured view with drillDown">
+  <source src="/widget/type/property/actions/postaction/drilldown/drilldown-fixed.mp4" type="video/mp4">
+</video>
 
 ### How to add?
 ??? Example
@@ -23,11 +32,11 @@ click — see that article for the URL formats (`DrillDownType`) and transition 
 
     ```java
        --8<--
-       {{ external_links.github_raw_doc }}/feature/postaction/waituntil/basic/MyExample3233Service.java:getActions
+       {{ external_links.github_raw_doc }}/navigation/tab/typestandard/MyExample3235Service.java:getActions
        --8<--
     ```
 
-    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/postaction/waituntil/basic){:target="_blank"}
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/navigation/tab/typestandard/MyExample3235Service.java){:target="_blank"}
 
 ## <a id="drilldownwithfilter">drillDownWithFilter</a>
 

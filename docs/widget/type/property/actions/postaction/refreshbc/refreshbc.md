@@ -18,10 +18,10 @@ record, it reloads too, as if the user had re-selected it.
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
 ### How does it look?
-=== "Before"
-    ![refreshbc-before.png](refreshbc-before.png)
-=== "After"
-    ![refreshbc-after.png](refreshbc-after.png)
+
+<video controls preload="metadata" width="736" aria-label="Reload the request after approval">
+  <source src="/widget/type/property/actions/approve.mp4" type="video/mp4">
+</video>
 
 The `Approve` button sets the status and, since its own `invoker` only returns the updated record for the one row it
 touched, adds `refreshBc` so the screen is guaranteed to be in sync.
@@ -47,6 +47,18 @@ parent and all of the parent's children, dropping the parent's cursor too), just
 when a child action changes something the *parent* record itself shows — e.g. a child-record action that updates
 a computed total or status that lives on the parent, which the child's own `refreshBc` wouldn't touch.
 
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3160/view/myexample3160form10){:target="_blank"}
+
+### How does it look?
+
+Click **refresh Parent bc** on the child form to change the selected parent record's field. The parent list reloads
+and displays the new value. The live sample names the parent directly with `refreshBc(parent)`.
+`refreshParentBc(child)` produces the same post-action by resolving the parent from the child BC.
+
+<video controls preload="metadata" width="1020" aria-label="Refresh the parent list after an action on the child form">
+  <source src="/widget/type/property/actions/postaction/refreshbc/refresh-parent-bc.mp4" type="video/mp4">
+</video>
+
 ### How to add?
 ??? Example
 
@@ -57,6 +69,6 @@ a computed total or status that lives on the parent, which the child's own `refr
     .invoker((bc, dto) -> {
         // ... update something that affects the parent record ...
         return new ActionResultDTO<>(entityToDto(bc, entity))
-                .setAction(PostAction.refreshParentBc(PlatformMyExample6111Controller.myExampleBc6111Assignee));
+                .setAction(PostAction.refreshParentBc(CxboxMyExample3160Controller.myexample3162));
     })
     ```

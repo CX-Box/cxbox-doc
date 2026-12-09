@@ -25,5 +25,6 @@ has finished: reload data, show a message, take the user somewhere else, or hand
   a file that already lives somewhere else, by its URL, instead of through File storage.
 * [**openPickList**](/widget/type/property/actions/postaction/openpicklist/openpicklist/) — let the user pick an
   existing record from a popup already declared on the same view, e.g. to assign someone to a request.
-* [**postDelete**](/widget/type/property/actions/postaction/postdelete/postdelete/) — the cleanup the framework attaches
-  automatically after `delete`/`cancel-create` — not something you call yourself.
+* [**postDelete**](/widget/type/property/actions/postaction/postdelete/postdelete/) — the record no longer exists:
+  the frontend resets the cursor and leaves the record's page or reloads the list. The framework returns it after
+  `cancel-create`; use it yourself when you override `onCancel` and want to keep that behavior.

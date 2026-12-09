@@ -263,7 +263,8 @@ without a trace" — whatever appears on screen already exists.
 ### Cancel-create
 
 **Standard**: discards the draft row the reserved `create` made, without ever having persisted it (for an inner BC,
-via the `onCancel` hook instead of a real delete).
+via the `onCancel` hook instead of a real delete). The result is `PostAction.postDelete()` — see
+[postDelete](/widget/type/property/actions/postaction/postdelete/postdelete/).
 
 **Custom**: not meaningful. `cancel-create` only makes sense for the draft row that the reserved `create` produces —
 once you are not using that reserved key, there is no unsaved draft to discard. A custom action that "undoes" a
@@ -275,14 +276,14 @@ stored in the first place.
 
 ### Delete
 
-**Standard**: calls `deleteEntity`, removes the row from the client, and the framework itself attaches
-`PostAction.postDelete()` for the frontend's generic cleanup.
+**Standard**: calls `deleteEntity`, which deletes the entity and returns an empty `ActionResultDTO` — no postAction
+is attached (`PostAction.postDelete()` belongs to [Cancel-create](#cancel-create), not to Delete).
 
 **Custom**: this is the one that *can* be reproduced almost exactly — call the repository yourself and refresh:
 
 === "Standard: delete"
     ```java
-    .delete(dlt -> dlt.text("Delete")) // deleteEntity + automatic PostAction.postDelete()
+    .delete(dlt -> dlt.text("Delete")) // calls deleteEntity
     ```
 
 === "Custom: archive"

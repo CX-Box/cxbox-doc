@@ -1,6 +1,6 @@
 # scope
 
-`scope` decides which record(s) an action's business logic runs against when the user clicks it: nothing in
+**scope** decides which record(s) an action's business logic runs against when the user clicks it: nothing in
 particular, exactly one record, or several at once. There are 3 values:
 
 * [**BC**](#bc) — a toolbar-level button, not tied to any record — e.g. "approve every pending request at once".

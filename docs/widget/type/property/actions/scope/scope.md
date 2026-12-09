@@ -1,0 +1,91 @@
+# scope
+
+**scope** decides which record(s) an action's business logic runs against when the user clicks it: nothing in
+particular, exactly one record, or several at once. There are 3 values:
+
+* [**BC**](#bc) — a toolbar-level button, not tied to any record — e.g. "approve every pending request at once".
+* [**RECORD**](#record) — acts on exactly one record the user selected — e.g. "approve this one request".
+* [**MASS**](#mass) — acts on several records the user picked together — e.g. "approve these 3 requests I just
+  reviewed, leave the rest pending".
+
+## <a id="bc">BC</a>
+
+The action isn't tied to any particular record — it's a toolbar-level button, available even when nothing is
+selected. Use it for actions that don't act on "this one row": adding a new record (`Create`), refreshing the whole
+list, or a bulk operation that applies to everything at once (e.g. "approve every pending request").
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
+### How does it look?
+
+<video controls preload="metadata" width="1096" aria-label="Approve all requests without selecting individual rows">
+  <source src="/widget/type/property/actions/scope/scope-bc.mp4" type="video/mp4">
+</video>
+
+### How to add?
+??? Example
+
+    **Step1** Add an action with `scope(ActionScope.BC)` — it is shown regardless of whether a row is selected.
+
+    ```java
+       --8<--
+       {{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:approveAll
+       --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
+## <a id="record">RECORD</a>
+
+The action needs exactly one selected record — the `invoker` receives that record. This is the default, and the
+usual case for a business action: "approve *this* request", "send an email about *this* meeting" — something that
+only makes sense for one specific record the user picked.
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
+### How does it look?
+
+<video controls preload="metadata" width="736" aria-label="Approve the request open in the form">
+  <source src="/widget/type/property/actions/approve.mp4" type="video/mp4">
+</video>
+
+### How to add?
+??? Example
+
+    **Step1** Add an action with `scope(ActionScope.RECORD)` (or leave `scope` out — it's the default) and an
+    `invoker` that works with the selected record.
+
+    ```java
+       --8<--
+       {{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:approve
+       --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
+## <a id="mass">MASS</a>
+
+The user ticks several records (checkboxes in a list) and runs the action on all of them at once. Use it when
+reviewing records one by one would be tedious but a bulk action for *everything* ([BC](#bc)) would be too broad —
+e.g. "approve these 3 requests I just reviewed together, leave the rest pending". A few rows can fail while the
+rest still succeed.
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"}
+
+### How does it look?
+
+<video controls preload="metadata" width="1096" aria-label="Approve two selected requests in a mass action">
+  <source src="/widget/type/property/actions/scope/scope-mass.mp4" type="video/mp4">
+</video>
+
+Mass operations are described in detail here:
+
+* [Mass operations — overview](/widget/type/property/massoperations/massoperations/)
+* [Without confirmation](/widget/type/property/massoperations/withoutconfirm/)
+* [With confirmation](/widget/type/property/massoperations/withconfirm/)
+* [Signing and encrypting](/widget/type/property/massoperations/sign/)
+* [Delete](/widget/type/property/massoperations/delete/)

@@ -150,7 +150,7 @@ and the columns of the [table mode](#tablemode).
 **options.layout** - no use in this type.
 
 ## <a id="actions">Actions</a>
-`Actions` show available actions as separate buttons above the calendar see more [Actions](/features/element/actions/actions).
+`Actions` show available actions as separate buttons above the calendar see more [Actions](/widget/type/property/actions/actions).
 
 A click on an event selects the record. The actions of the record are in the three-dot menu that appears when the mouse is over the event.
 

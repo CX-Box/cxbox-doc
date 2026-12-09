@@ -34,3 +34,15 @@ article did not describe how the field requests data from its source. It is desc
 * the dropdown is requeried with the current value each time it is opened (on focus), available since v2.0.9;
 * clicking the field opens the dropdown and requests data right away, with no minimum number of characters required,
   and requests while typing are sent with a short debounce delay instead of on every keystroke, available since v2.0.12.
+
+#### Added: Description of Actions — anatomy, standard and custom actions, preAction/postAction
+<!-- CXBOX-502 -->
+
+We have described the [Actions](https://doc.cxbox.org/widget/type/property/actions/actions/) element in full: the
+properties every action has (text, icon, availability, scope, preAction, invoker, postAction), the standard CRUD
+actions (`create`/`save`/`cancel-create`/`delete`/`copy`/`associate`) and how custom actions are declared, the
+difference between attaching custom business logic to a standard CRUD action and declaring a fully custom action
+(and how to make a custom action behave like a CRUD one), the `scope` values (`BC`/`RECORD`/`MASS`), every
+`preAction` value (`CONFIRMATION`/`INFORMATION`/`ERROR`/`CUSTOM`) and every `postAction` value (`refreshBc`,
+`showMessage`, `drillDown`, `exportToExcel`, `downloadFile`, `downloadFileByUrl`, `openPickList`,
+`delayedRefreshBC`, `postDelete`, plus `waitUntil`/`drillDownAndWaitUntil`, described in their own article).

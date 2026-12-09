@@ -213,7 +213,7 @@ Fields Configuration. The fields array defines the fields of the event (see [opt
 **options.layout** - no use in this type.
 
 ## <a id="actions">Actions</a>
-`Actions` show available actions as separate buttons see more [Actions](/features/element/actions/actions).
+`Actions` show available actions as separate buttons see more [Actions](/widget/type/property/actions/actions).
 
 #### Create
 `Create` button enables you to create a new record. There are the methods to create a record:

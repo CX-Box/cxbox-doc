@@ -154,6 +154,21 @@ nav:
         - Mass operation With confirmation: widget/type/property/massoperations/withconfirm.md
         - Mass operation Signing and encrypting: widget/type/property/massoperations/sign.md
         - Mass operation Delete: widget/type/property/massoperations/delete.md
+     - Widget property Actions:
+        - basic: widget/type/property/actions/actions.md
+        - scope: widget/type/property/actions/scope/scope.md
+        - preAction: widget/type/property/actions/preaction/preaction.md
+        - postAction:
+           - basic: widget/type/property/actions/postaction/postaction.md
+           - refreshBc/refreshParentBc: widget/type/property/actions/postaction/refreshbc/refreshbc.md
+           - showMessage: widget/type/property/actions/postaction/showmessage/showmessage.md
+           - drillDown/drillDownWithFilter: widget/type/property/actions/postaction/drilldown/drilldown.md
+           - waitUntil and drillDownAndWaitUntil: widget/type/property/actions/postaction/drilldownandwaituntil/ddandwaituntil.md
+           - exportToExcel: widget/type/property/actions/postaction/exporttoexcel/exporttoexcel.md
+           - downloadFile: widget/type/property/actions/postaction/downloadfile/downloadfile.md
+           - downloadFileByUrl: widget/type/property/actions/postaction/downloadfilebyurl/downloadfilebyurl.md
+           - openPickList: widget/type/property/actions/postaction/openpicklist/openpicklist.md
+           - postDelete: widget/type/property/actions/postaction/postdelete/postdelete.md
   - About CXBOX work:
       - Frontend - Backend Interaction: basic/frontbackinteraction.md
   - Navigation:
@@ -182,10 +197,6 @@ nav:
       - Controller: environment/controller/controller.md
       - Repository: environment/jparepository/jparepository.md
   - Features:
-      - Actions:
-          - basic: features/element/actions/actions.md
-          - postAction:
-              - waitUntil and drillDownAndWaitUntil: features/element/actions/postaction/drilldownandwaituntil/ddandwaituntil.md
       - Authorization:
         - Basic Authorization: features/element/authorization/basic/basicauthorization.md
         - Keycloak Authorization: features/element/authorization/keycloak/keycloakauthorization.md
@@ -315,6 +326,7 @@ plugins:
         'advancedCustomization_filtration.md': 'advancedCustomization/element/filtration/filtration.md'
         'advancedCustomization_validation.md': 'advancedCustomization/element/validation/validation.md'
         'form.md': 'widget/type/form/form.md'
+        'features/element/actions/postaction/drilldownandwaituntil/ddandwaituntil.md': 'widget/type/property/actions/postaction/drilldownandwaituntil/ddandwaituntil.md'
         'info.md': 'widget/type/info/info.md'
         'list.md': 'widget/type/list/list.md'
         'tree.md': 'widget/type/tree/tree.md'

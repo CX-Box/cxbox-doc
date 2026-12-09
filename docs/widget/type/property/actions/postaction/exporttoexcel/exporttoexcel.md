@@ -7,6 +7,27 @@ should only be available after some other condition, or as part of a bigger acti
 
 See [Excel export](/widget/type/property/export/excel/excel/) for the full widget-level configuration.
 
+## How does it look?
+
+Click **Custom export to excel** and confirm the export. The browser downloads an `.xlsx` workbook for the widget
+that launched the action.
+
+### List
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/MyExample6500PostActionExportToExcel/view/myexample6500PostActionExportToExcelList){:target="_blank"}
+
+<video controls preload="metadata" width="1096" aria-label="Export a List widget to Excel with a custom action">
+  <source src="/widget/type/property/actions/postaction/exporttoexcel/export-excel-list.mp4" type="video/mp4">
+</video>
+
+### Tree
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/MyExample6500PostActionExportToExcel/view/myexample6500PostActionExportToExcelTree){:target="_blank"}
+
+<video controls preload="metadata" width="1096" aria-label="Export a Tree widget to Excel with a custom action">
+  <source src="/widget/type/property/actions/postaction/exporttoexcel/export-excel-tree.mp4" type="video/mp4">
+</video>
+
 ## How to add?
 ??? Example
 

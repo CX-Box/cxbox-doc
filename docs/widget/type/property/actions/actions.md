@@ -118,7 +118,7 @@ cleanup or navigation.
 
 ### Delete { #standard-delete }
 
-Click **Delete** on a saved record to remove it. The standard action invokes `deleteEntity`; after the server
+Click **Delete** on a saved record to remove it. The standard action invokes `deleteEntity`. When the server
 confirms the deletion, the widget removes the record and clears the selection or selects another row.
 
 ```java

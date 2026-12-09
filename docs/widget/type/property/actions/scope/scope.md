@@ -69,13 +69,12 @@ only makes sense for one specific record the user picked.
 
 ## <a id="mass">MASS</a>
 
-The user ticks several records (checkboxes in a list) and runs the action on all of them at once, with a
-`massInvoker` instead of a plain `invoker`. Use it when reviewing records one by one would be tedious but a bulk
-action for *everything* ([BC](#bc)) would be too broad — e.g. "approve these 3 requests I just reviewed together,
-leave the rest pending". A few rows can fail while the rest still succeed (`MassActionResultDTO`).
+The user ticks several records (checkboxes in a list) and runs the action on all of them at once. Use it when
+reviewing records one by one would be tedious but a bulk action for *everything* ([BC](#bc)) would be too broad —
+e.g. "approve these 3 requests I just reviewed together, leave the rest pending". A few rows can fail while the
+rest still succeed.
 
-For common mass operations (change a value on every selected row, with or without a confirmation, delete, sign/encrypt)
-cxbox already has a ready-made mechanism. See:
+Mass operations are described in detail here:
 
 * [Mass operations — overview](/widget/type/property/massoperations/massoperations/)
 * [Without confirmation](/widget/type/property/massoperations/withoutconfirm/)

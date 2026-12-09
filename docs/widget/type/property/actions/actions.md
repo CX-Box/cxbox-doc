@@ -7,9 +7,9 @@ action is a button on a [Form](/widget/type/form/form/) widget, in a widget's to
 
 There are 2 types of actions:
 
-* [**Standard (CRUD) actions**](#standard-crud-actions) — `create`/`save`/`cancel-create`/`delete`/`associate`,
-  reserved keys the frontend treats specially (plus `copy`, a reserved key with no actual special handling —
-  see the note in that section).
+* [**Standard (CRUD) actions**](#standard-crud-actions) — [`create`](#create)/[`save`](#save)/
+  [`cancel-create`](#cancel-create)/[`delete`](#delete)/[`associate`](#associate), reserved keys the frontend
+  treats specially.
 * [**Custom actions**](#custom-actions) — any other key, with your own business logic.
 
 ## Basic
@@ -68,41 +68,19 @@ The framework reserves 6 keys (`ActionType`), 5 of which the frontend treats spe
 
 | Key (reserved) | Builder shortcut | Default text / icon | Shown when | Works in |
 |---|---|---|---|---|
-| `create` | `.create(...)` | *Add* / plus | the BC has a parent record or is top-level| [Form](/widget/type/form/form/#standart_create), [List](/widget/type/list/list/#actions), [Tree](/widget/type/tree/tree/#actions), [GroupingHierarchy](/widget/type/groupinghierarchy/groupinghierarchy/#actions), [CardList](/widget/type/cardlist/cardlist/#actions), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_create), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_create) |
-| `save` | `.save(...)` | *Save* / save | a record is selected | [Form](/widget/type/form/form/#standart_save), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_save), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_save) |
-| `cancel-create` | `.cancelCreate(...)` | *Cancel* / close | a new (unsaved) record is being created | [Form](/widget/type/form/form/#standart_cancel_create), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_cancel_create), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_cancel_create) |
-| `delete` | `.delete(...)` | *Delete* / delete | a record is selected | [Form](/widget/type/form/form/#standart_delete), [CardList](/widget/type/cardlist/cardlist/#actions), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_delete), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_delete), [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#standart_delete), [AssocTreePopup](/widget/type/assoctreepopup/assoctreepopup/#standart_delete) |
-| `associate` | `.associate(...)` | *Add* / plus | the BC has a parent record | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#Howtoaddbacis) |
+| `create` | `.create(...)` | *Add* / :material-plus: | the BC has a parent record or is top-level| [Form](/widget/type/form/form/#standart_create), [List](/widget/type/list/list/#actions), [Tree](/widget/type/tree/tree/#actions), [GroupingHierarchy](/widget/type/groupinghierarchy/groupinghierarchy/#actions), [CardList](/widget/type/cardlist/cardlist/#actions), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_create), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_create) |
+| `save` | `.save(...)` | *Save* / :material-content-save-outline: | a record is selected | [Form](/widget/type/form/form/#standart_save), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_save), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_save) |
+| `cancel-create` | `.cancelCreate(...)` | *Cancel* / :material-close: | a new (unsaved) record is being created | [Form](/widget/type/form/form/#standart_cancel_create), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_cancel_create), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_cancel_create) |
+| `delete` | `.delete(...)` | *Delete* / :material-delete-outline: | a record is selected | [Form](/widget/type/form/form/#standart_delete), [CardList](/widget/type/cardlist/cardlist/#actions), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_delete), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_delete), [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#standart_delete), [AssocTreePopup](/widget/type/assoctreepopup/assoctreepopup/#standart_delete) |
+| `associate` | `.associate(...)` | *Add* / :material-plus: | the BC has a parent record | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#Howtoaddbacis) |
 
 In business terms, each of these means one specific thing to the user, regardless of the application:
 
-* **create** — adds a new, empty record for the user to fill in.
-* **save** — stores whatever the user just entered or changed.
-* **cancel-create** — discards a record that was never saved.
-* **delete** — removes an existing record.
-* **associate** — attaches an already-existing record (picked from a popup) to the current one.
-
-### How does it look?
-=== "Before"
-    ![standardaction-before.png](standardaction-before.png)
-=== "After"
-    ![standardaction-after.png](standardaction-after.png)
-
-Clicking `Add` (`create`) adds a new record with the default status; `Save` then stores it.
-
-### How to add?
-??? Example
-
-    **Step1** Call the matching builder method in `getActions()` — here, `create`/`save`/`cancelCreate`/`delete`.
-
-    ```java
-       --8<--
-       {{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:standardActions
-       --8<--
-    ```
-
-    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
-    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+* [**create**](#create) — adds a new, empty record for the user to fill in.
+* [**save**](#save) — stores whatever the user just entered or changed.
+* [**cancel-create**](#cancel-create) — discards a record that was never saved.
+* [**delete**](#delete) — removes an existing record.
+* [**associate**](#associate) — attaches an already-existing record (picked from a popup) to the current one.
 
 ## Custom actions
 

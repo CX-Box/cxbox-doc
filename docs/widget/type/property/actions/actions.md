@@ -13,9 +13,7 @@ There are 2 types of actions:
 * [**Custom actions**](#custom-actions) — any other key, with your own business logic.
 
 ## Basic
-
-Unlike most widget elements, actions are not declared in `*.widget.json` — they are declared **in the BC's
-`Service`** (`getActions()`). Every action — standard or custom — is described by the same set of properties:
+Every action — standard or custom — is described by the same set of properties:
 
 * **key** (`type`) — the action's identifier. A handful of keys are *reserved* for the standard CRUD actions
   (see [Standard (CRUD) actions](#standard-crud-actions)); any other string is a fully
@@ -83,15 +81,6 @@ In business terms, each of these means one specific thing to the user, regardles
 * **cancel-create** — discards a record that was never saved.
 * **delete** — removes an existing record.
 * **associate** — attaches an already-existing record (picked from a popup) to the current one.
-
-!!! info "`copy` is reserved but not actually wired up"
-    `ActionType.COPY` (`.action(act -> act.action(ActionType.COPY.getType(), "Copy")...)`, default text *Copy*,
-    copy icon, shown when a record is selected) exists in the enum, but — unlike the 5 keys above — it has no
-    backend gateway handling (no `doCopyEntity`, nothing like it in `CrudmaGateway`/`*CrudmaService`) and isn't in
-    the frontend's reserved operation list (`OperationTypeCrud`: `create`/`save`/`delete`/`associate`/`cancel-create`/
-    `file-upload` — no `copy`). Nothing in cxbox-demo or cxbox-code-samples uses it either. In practice, declaring
-    `copy` gets you the default icon/text/availability and nothing else — duplicating the record's fields is
-    entirely up to your own `invoker`, exactly as if you had declared a plain [custom action](#custom-actions).
 
 ### How does it look?
 === "Before"

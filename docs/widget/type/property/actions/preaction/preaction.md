@@ -115,7 +115,7 @@ to do differently — same as INFORMATION, the heading and the **Ok** button are
 |---|---|---|
 | `message` | *"The action cannot be performed"* | The error message explaining why the action is blocked |
 
-Title and **Ok** button label are fixed, same as INFORMATION.
+Title and **Ok** button label are fixed and not configurable per-action from the backend.
 
 ### How to add?
 ??? Example
@@ -159,7 +159,7 @@ with the heading and both button labels worded per action too (*"Approve the sel
 | `noText` | *"Cancel"* (frontend i18n) | Cancel button label |
 | Widget fields | (the `FormPopup`'s own fields) | Whatever the user sees and fills in before confirming |
 
-The **✕ close icon** is not configurable — fixed frontend chrome.
+The **✕ close icon** is not configurable.
 
 ### How to add?
 ??? Example

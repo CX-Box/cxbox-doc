@@ -1,18 +1,23 @@
 # refreshBc/refreshParentBc
 
-Reload the BC's data after the invoker changed something the frontend wouldn't otherwise know about — a custom
+Reload a BC's data after the invoker changed something the frontend wouldn't otherwise know about — a custom
 action rarely returns the full picture of what changed, so telling the frontend to refetch is the simplest way to
-make sure the screen matches the database. `refreshParentBc(bc)` does the same for the parent BC instead.
+make sure the screen matches the database. Two variants:
 
-Either way, the refresh cascades down: it reloads the data of the BC you named **and of its own child BCs**, and it
+* [**refreshBc**](#refreshbc) — reload the BC you name.
+* [**refreshParentBc**](#refreshparentbc) — reload that BC's **parent** instead, when the change actually affects
+  the parent record (e.g. a computed total on the parent that depends on this child's data).
+
+Either way, the refresh cascades down: it reloads the data of the target BC **and of its own child BCs**, and it
 drops the current selection (cursor) on that BC — so if a child widget was showing data for the previously selected
-record, it reloads too, as if the user had re-selected it. `refreshParentBc(bc)` is exactly `refreshBc` called on
-`bc`'s parent — it cascades the same way, just starting one level up.
+record, it reloads too, as if the user had re-selected it.
+
+## <a id="refreshbc">refreshBc</a>
 
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
-## How does it look?
+### How does it look?
 === "Before"
     ![refreshbc-before.png](refreshbc-before.png)
 === "After"
@@ -21,7 +26,7 @@ record, it reloads too, as if the user had re-selected it. `refreshParentBc(bc)`
 The `Approve` button sets the status and, since its own `invoker` only returns the updated record for the one row it
 touched, adds `refreshBc` so the screen is guaranteed to be in sync.
 
-## How to add?
+### How to add?
 ??? Example
 
     **Step1** Add `PostAction.refreshBc(bc)` to the invoker's result.
@@ -34,3 +39,24 @@ touched, adds `refreshBc` so the screen is guaranteed to be in sync.
 
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
+## <a id="refreshparentbc">refreshParentBc</a>
+
+`refreshParentBc(bc)` is exactly `refreshBc` called on `bc`'s parent — it cascades the same way (reloading the
+parent and all of the parent's children, dropping the parent's cursor too), just starting one level up. Use it
+when a child action changes something the *parent* record itself shows — e.g. a child-record action that updates
+a computed total or status that lives on the parent, which the child's own `refreshBc` wouldn't touch.
+
+### How to add?
+??? Example
+
+    **Step1** Add `PostAction.refreshParentBc(bc)` to a child BC's invoker's result, naming the child BC — the
+    framework resolves its registered parent and refreshes that instead.
+
+    ```java
+    .invoker((bc, dto) -> {
+        // ... update something that affects the parent record ...
+        return new ActionResultDTO<>(entityToDto(bc, entity))
+                .setAction(PostAction.refreshParentBc(PlatformMyExample6111Controller.myExampleBc6111Assignee));
+    })
+    ```

@@ -46,6 +46,17 @@ record**, so the screen you land on is already filtered to what's relevant — e
 the user to a list pre-filtered to records matching the field they just entered, instead of landing on an
 unfiltered list they'd have to filter by hand.
 
+### How does it look?
+
+Enter a value in **Custom Field Number** and click **Filter**. The action passes the value to the target view and
+the result list displays the matching row.
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/MyExample4300/view/MyExample4300PostAction){:target="_blank"}
+
+<video controls preload="metadata" width="1086" aria-label="Apply a field value as a drillDownWithFilter result filter">
+  <source src="/widget/type/property/actions/postaction/drilldown/drilldown-filtered.mp4" type="video/mp4">
+</video>
+
 ### How to add?
 ??? Example
 

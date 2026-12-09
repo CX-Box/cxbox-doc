@@ -74,8 +74,6 @@ The user ticks several records (checkboxes in a list) and runs the action on all
 action for *everything* ([BC](#bc)) would be too broad — e.g. "approve these 3 requests I just reviewed together,
 leave the rest pending". A few rows can fail while the rest still succeed (`MassActionResultDTO`).
 
-### <a id="mass-standard">Mass operations</a>
-
 For common mass operations (change a value on every selected row, with or without a confirmation, delete, sign/encrypt)
 cxbox already has a ready-made mechanism. See:
 
@@ -84,32 +82,3 @@ cxbox already has a ready-made mechanism. See:
 * [With confirmation](/widget/type/property/massoperations/withconfirm/)
 * [Signing and encrypting](/widget/type/property/massoperations/sign/)
 * [Delete](/widget/type/property/massoperations/delete/)
-
-### <a id="mass-custom">Custom mass operation</a>
-
-When the standard mechanism doesn't fit, declare the action yourself with `scope(ActionScope.MASS)` and a
-`massInvoker` — it receives the set of selected ids instead of one record, and returns a `MassActionResultDTO` so
-individual rows can fail independently while the rest still succeed.
-
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
-
-#### How does it look?
-=== "Before"
-    ![scope-mass-before.png](scope-mass-before.png)
-=== "After"
-    ![scope-mass-after.png](scope-mass-after.png)
-
-#### How to add?
-??? Example
-
-    **Step1** Add an action with `scope(ActionScope.MASS)` and a `massInvoker`.
-
-    ```java
-       --8<--
-       {{ external_links.github_raw_doc }}/feature/actions/custom/MyExample6111Service.java:approveSelected
-       --8<--
-    ```
-
-    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
-    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}

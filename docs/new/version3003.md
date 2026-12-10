@@ -37,7 +37,7 @@ Now the RichText editor gets a red border on a validation error, like every othe
     ![CXBOX-1479-before.png](v3.0.3/CXBOX-1479-before.png)
 
 #### Fixed: Tree – a saved row keeps its place
-<!-- CXBOX-1463 -->
+<!-- CXBOX-1462 -->
 In a Tree widget, after a row was edited and saved (Save from the row menu, or Save of the inline form), the row jumped to the start of its level (or to the end, if options.tree.insertPosition is end). After a page refresh (F5) it was back in its original place.
 
 Now a saved row stays where it was, as in a List widget. insertPosition still applies only to newly created rows and to rows moved to another parent.
@@ -51,6 +51,32 @@ Cause: after Save the UI removed the row from the tree and inserted it again as 
     ![CXBOX-1462-4-after-after-save.png](v3.0.3/CXBOX-1462-4-after-after-save.png)
 === "Before"
     ![CXBOX-1462-2-before-after-save.png](v3.0.3/CXBOX-1462-2-before-after-save.png)
+
+
+#### Fixed: List, Tree, AssocListPopup, AssocTreePopup, PickTreePopup - three-dot button after the menu is closed
+<!-- CXBOX-1463 -->
+
+In table widgets, a row has a three-dot button ("...") with the row actions menu. The button is shown while the pointer is over the row.
+
+Before: the user opened the menu with the three-dot button and then clicked a cell of the same row. The menu closed and the button disappeared. While the pointer stayed in that row, the button did not come back. It appeared only after the pointer left the row and entered it again.
+
+After: the menu closes the same way, but the button comes back as soon as the pointer moves in the row.
+
+The fix works for the widgets that show the row actions menu:
+
+* [List](https://doc.cxbox.org/widget/type/list/list/)
+* [Tree](https://doc.cxbox.org/widget/type/tree/tree/)
+* [AssocListPopup](https://doc.cxbox.org/widget/type/assoclistpopup/assoclistpopup/)
+* [AssocTreePopup](https://doc.cxbox.org/widget/type/assoctreepopup/assoctreepopup/)
+* [PickTreePopup](https://doc.cxbox.org/widget/type/picktreepopup/picktreepopup/)
+
+[PickListPopup](https://doc.cxbox.org/widget/type/picklistpopup/picklistpopup/) uses the same table, but a click in its row selects the record and closes the popup. The situation described above does not arise there.
+
+=== "After"
+![CXBOX-1463-AssocTreePopup-after.png](v3.0.3/CXBOX-1463-AssocTreePopup-after.png)
+=== "Before"
+![CXBOX-1463-AssocTreePopup-before.png](v3.0.3/CXBOX-1463-AssocTreePopup-before.png)
+
 
 ### CXBOX [documentation](https://doc.cxbox.org/)
 #### Added: Description of suggestionPickList - search behavior

@@ -10,6 +10,7 @@
 
 #### Fixed: List, Tree - column title with a value of the record
 <!-- CXBOX-1464 -->
+
 Before - a column title with `${...}` showed the template in the window of the columns ("Additional columns", "Change") and in the Excel export, while the header of the table showed the value of the record.
 
 After - the window of the columns and the Excel export show the same title as the header. See [Calculated field title](/widget/type/list/list/#calculatedfieldtitle).
@@ -36,12 +37,12 @@ Now the RichText editor gets a red border on a validation error, like every othe
 
 #### Fixed: Tree – a saved row keeps its place
 <!-- CXBOX-1462 -->
+
 In a Tree widget, after a row was edited and saved (Save from the row menu, or Save of the inline form), the row jumped to the start of its level (or to the end, if options.tree.insertPosition is end). After a page refresh (F5) it was back in its original place.
 
 Now a saved row stays where it was, as in a List widget. insertPosition still applies only to newly created rows and to rows moved to another parent.
 
 Cause: after Save the UI removed the row from the tree and inserted it again as a new one, ignoring its previous position. Now, if the row stays under the same parent, it is put back at its previous index.
-
 
 ![CXBOX-1462-1-before-initial.png](v3.0.3/CXBOX-1462-1-before-initial.png)
 
@@ -49,7 +50,6 @@ Cause: after Save the UI removed the row from the tree and inserted it again as 
     ![CXBOX-1462-4-after-after-save.png](v3.0.3/CXBOX-1462-4-after-after-save.png)
 === "Before"
     ![CXBOX-1462-2-before-after-save.png](v3.0.3/CXBOX-1462-2-before-after-save.png)
-
 
 #### Fixed: List, Tree, AssocListPopup, AssocTreePopup, PickTreePopup - three-dot button after the menu is closed
 <!-- CXBOX-1463 -->

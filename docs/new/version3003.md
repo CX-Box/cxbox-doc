@@ -19,8 +19,6 @@ After - the window of the columns and the Excel export show the same title as th
 === "Before"
     ![CXBOX-1464-before.png](v3.0.3/CXBOX-1464-before.png)
 
-### CXBOX ([Demo](https://demo.cxbox.org))
-
 #### Fixed: RichText - the red frame of a field with a validation error
 <!-- CXBOX-1479 -->
 
@@ -79,6 +77,7 @@ The fix works for the widgets that show the row actions menu:
 
 
 ### CXBOX [documentation](https://doc.cxbox.org/)
+
 #### Added: Description of suggestionPickList - search behavior
 <!-- CXBOX-604 -->
 

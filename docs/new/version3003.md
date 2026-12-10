@@ -11,12 +11,10 @@
 #### Fixed: RichText - the red frame of a field with a validation error
 <!-- CXBOX-1479 -->
 
-A [RichText](https://doc.cxbox.org/widget/fields/field/richtext/) field with a validation error — an empty
-mandatory field after Save, for example — kept its usual grey frame, so only the message under the field told
-the user that something was wrong. The red frame of a wrong value was declared for `input` elements, and the
-RichText editor is a `div`, so no rule matched it. Now the editor takes the error color of the border like every
-other field type, both in a Form widget and in the other widgets, where the field shows its error in a popup.
-Read-only RichText is not affected.
+A [RichText](https://doc.cxbox.org/widget/fields/field/richtext/) field with a validation error, such as an empty mandatory field after Save, was not highlighted with a red border. 
+Only the message under the field showed that something was wrong.
+
+Now the RichText editor gets a red border on a validation error, like every other field type.
 
 === "After"
     The frame around the editor is red, as for the other field types.  

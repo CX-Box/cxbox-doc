@@ -4,7 +4,20 @@
 
 * [cxbox/core 5.0.3 git](https://github.com/CX-Box/cxbox/tree/cxbox-5.0.3), [release notes](https://github.com/CX-Box/cxbox/releases/tag/cxbox-5.0.3), [maven](https://central.sonatype.com/artifact/org.cxbox/cxbox-starter-parent/5.0.3)
 
-## **Key updates December 2026**
+## **Key updates February 2027**
+
+### CXBOX ([Demo](https://demo.cxbox.org))
+
+#### Fixed: List, Tree - column title with a value of the record
+<!-- CXBOX-1464 -->
+Before - a column title with `${...}` showed the template in the window of the columns ("Additional columns", "Change") and in the Excel export, while the header of the table showed the value of the record.
+
+After - the window of the columns and the Excel export show the same title as the header. See [Calculated field title](/widget/type/list/list/#calculatedfieldtitle).
+
+=== "After"
+  ![CXBOX-1464-after.png](v3.0.3/CXBOX-1464-after.png)
+=== "Before"
+  ![CXBOX-1464-before.png](v3.0.3/CXBOX-1464-before.png)
 
 ### CXBOX [documentation](https://doc.cxbox.org/)
 

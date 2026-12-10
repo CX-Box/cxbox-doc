@@ -36,10 +36,8 @@ Now the RichText editor gets a red border on a validation error, like every othe
     Only the message under the field was red, the frame stayed grey.  
     ![CXBOX-1479-before.png](v3.0.3/CXBOX-1479-before.png)
 
-### CXBOX ([Demo](https://demo.cxbox.org))
-
 #### Fixed: Tree – a saved row keeps its place
-
+<!-- CXBOX-1463 -->
 In a Tree widget, after a row was edited and saved (Save from the row menu, or Save of the inline form), the row jumped to the start of its level (or to the end, if options.tree.insertPosition is end). After a page refresh (F5) it was back in its original place.
 
 Now a saved row stays where it was, as in a List widget. insertPosition still applies only to newly created rows and to rows moved to another parent.
@@ -55,12 +53,20 @@ Cause: after Save the UI removed the row from the tree and inserted it again as 
     ![CXBOX-1462-2-before-after-save.png](v3.0.3/CXBOX-1462-2-before-after-save.png)
 
 ### CXBOX [documentation](https://doc.cxbox.org/)
+#### Added: Description of suggestionPickList - search behavior
+<!-- CXBOX-604 -->
+
+The [suggestionPickList](https://doc.cxbox.org/widget/fields/field/suggestionpicklist/suggestionpicklist/#basic)
+article did not describe how the field requests data from its source. It is described now:
+
+* the dropdown is requeried with the current value each time it is opened (on focus), available since v2.0.9;
+* clicking the field opens the dropdown and requests data right away, with no minimum number of characters required,
+  and requests while typing are sent with a short debounce delay instead of on every keystroke, available since v2.0.12.
 
 #### Added: Filter groups, customization of columns and Excel export of the popup widgets
 <!-- CXBOX-760 -->
 
-The articles of the popup widgets said `not applicable` for the properties that the popups do support since
-[v2.0.11](/new/version2011/). They are described now, for the business component **of the popup** in every case:
+Added description: Filter groups, customization of columns and Excel export of the popup widgets
 
 * [AssocListPopup](https://doc.cxbox.org/widget/type/assoclistpopup/assoclistpopup/#customizationcolumns) and
   [PickListPopup](https://doc.cxbox.org/widget/type/picklistpopup/picklistpopup/#customizationcolumns) —
@@ -72,13 +78,3 @@ The articles of the popup widgets said `not applicable` for the properties that 
 
 The windows of these properties (the gear menu, the select of the filter groups, "Filter group setting",
 the export menu) are shown above the popup.
-
-#### Added: Description of suggestionPickList - search behavior
-<!-- CXBOX-604 -->
-
-The [suggestionPickList](https://doc.cxbox.org/widget/fields/field/suggestionpicklist/suggestionpicklist/#basic)
-article did not describe how the field requests data from its source. It is described now:
-
-* the dropdown is requeried with the current value each time it is opened (on focus), available since v2.0.9;
-* clicking the field opens the dropdown and requests data right away, with no minimum number of characters required,
-  and requests while typing are sent with a short debounce delay instead of on every keystroke, available since v2.0.12.

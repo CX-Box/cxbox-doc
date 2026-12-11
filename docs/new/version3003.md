@@ -75,6 +75,32 @@ The fix works for the widgets that show the row actions menu:
 === "Before"
     ![CXBOX-1463-AssocTreePopup-before.png](v3.0.3/CXBOX-1463-AssocTreePopup-before.png)
 
+#### Fixed: AssocListPopup, PickListPopup and notifications - spinner while the next page loads
+<!-- CXBOX-1272 -->
+
+When the user changed the page of an AssocListPopup, a PickListPopup or the notifications window, the table kept
+showing the rows of the previous page without any sign of loading until the next page came. The popups showed no
+spinner, unlike the List widget, and their pagination stayed clickable, so the user could request one more page while
+the previous one was still loading.
+
+Now the popups behave like the List widget: while the next page is loading, the table is grayed out and shows the
+spinner. The pagination in the footer of AssocListPopup and of the notifications window is grayed out and takes no
+clicks until the page comes. In PickListPopup the pagination is inside the table, so the spinner covers it too.
+
+=== "After"
+    AssocListPopup: the table shows the spinner and the pagination is locked while the second page loads  
+    ![CXBOX-1272-assoc-after.png](v3.0.3/CXBOX-1272-assoc-after.png)  
+    PickListPopup  
+    ![CXBOX-1272-picklist-after.png](v3.0.3/CXBOX-1272-picklist-after.png)  
+    Notifications  
+    ![CXBOX-1272-notifications-after.png](v3.0.3/CXBOX-1272-notifications-after.png)
+=== "Before"
+    AssocListPopup: the second page is active, but the table still shows the first page and gives no sign of loading  
+    ![CXBOX-1272-assoc-before.png](v3.0.3/CXBOX-1272-assoc-before.png)  
+    PickListPopup  
+    ![CXBOX-1272-picklist-before.png](v3.0.3/CXBOX-1272-picklist-before.png)  
+    Notifications  
+    ![CXBOX-1272-notifications-before.png](v3.0.3/CXBOX-1272-notifications-before.png)
 
 ### CXBOX [documentation](https://doc.cxbox.org/)
 

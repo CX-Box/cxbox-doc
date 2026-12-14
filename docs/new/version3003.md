@@ -83,6 +83,22 @@ Before - when several widgets of a view show one business component, the click o
 
 After - `drillDownKey` is taken from the field of the clicked widget, see [Link from a record field: drillDownKey](/features/element/drilldown/drilldown/#drilldownkey).
 
+#### Fixed: MultipleSelect - the checkbox of an option is aligned with its label
+<!-- CXBOX-909 -->
+
+In the drop-down list of a [MultipleSelect](https://doc.cxbox.org/widget/fields/field/multipleselect/multipleselect/) field every option has a checkbox and a label.
+
+Before - the checkbox stood about 3.5 px higher than the label, so the options looked uneven, especially the selected ones with a bold label. The checkbox is an inline block without its own text, so it was placed on the text baseline, and its centre came out above the centre of the label.
+
+After - the checkbox is centred vertically against the label (`vertical-align: middle`) in every option of the drop-down list.
+
+=== "After"
+    The checkbox and the label of every option are on one line.  
+    ![CXBOX-909-after.png](v3.0.3/CXBOX-909-after.png)
+=== "Before"
+    The checkbox is higher than the label.  
+    ![CXBOX-909-before.png](v3.0.3/CXBOX-909-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

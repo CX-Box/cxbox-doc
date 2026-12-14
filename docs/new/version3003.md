@@ -83,6 +83,30 @@ Before - when several widgets of a view show one business component, the click o
 
 After - `drillDownKey` is taken from the field of the clicked widget, see [Link from a record field: drillDownKey](/features/element/drilldown/drilldown/#drilldownkey).
 
+#### Fixed: Tree - rows of the previous parent record
+<!-- CXBOX-1455 -->
+
+Before - after another parent record was selected, a [Tree](/widget/type/tree/tree/) whose records depend on the parent record kept the rows of the previous parent record next to the rows of the new one.
+
+After - the tree shows only the rows of the selected parent record, as a [List](/widget/type/list/list/) does. As on any reload of the tree, its branches are collapsed.
+
+Cause - the load of the root of the tree after a change of the parent record did not reset the tree, and the new first level was added to the old one.
+
+=== "After"
+    After the user selects Root 5, the tree shows only the five rows of Root 5, the branch of Root 3 is gone.  
+    <video controls width="800">
+    <source src="/new/v3.0.3/CXBOX-1455-after.mp4" type="video/mp4">
+    </video>
+=== "Before"
+    After the user selects Root 5, the tree keeps the rows and the expanded branch of Root 3 and shows the rows of Root 5 next to them.  
+    <video controls width="800">
+    <source src="/new/v3.0.3/CXBOX-1455-before.mp4" type="video/mp4">
+    </video>
+
+The same holds for `PostAction.refreshBC`: the whole tree is loaded again and its nodes are collapsed, see [Node refresh](/widget/type/tree/tree/#noderefresh). Before, the expanded nodes kept their old child rows.
+
+A new load of the tree also cancels its requests that have not come back yet. Before, after two quick sorts the answer to the first one could come last and add its rows to the tree.
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

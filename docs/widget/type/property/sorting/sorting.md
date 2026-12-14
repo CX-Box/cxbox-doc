@@ -69,6 +69,7 @@ The sorting of the grouping columns is always kept, the sorting of the column ch
 
 * If the user has not set a sorting option, the default sorting is applied if it is defined.
 * If the user has applied a sorting option, it will be preserved when navigating via drill-down or between screens.
+* The order of text values depends on the database: Oracle and PostgreSQL can sort the same records differently, see [Sorting of text values: Oracle and PostgreSQL](#db_collation).
 
 ### <a id="on_field">On the field</a>
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/InputSort){:target="_blank"} ·
@@ -165,6 +166,43 @@ Default sorting sets the sort order of records when the widget is opened. It is 
       BC;PAGE_LIMIT;SORT;FILTER;ID
       dateSorting;1000;_sort.0.desc=customField;'""';
       ```
+
+## <a id="db_collation">Sorting of text values: Oracle and PostgreSQL</a>
+For the business components that read the records from the database, the sorting is done by the database itself:
+CXBOX adds `ORDER BY` with the sorted fields to the SQL query and does not compare the values by itself.
+Numbers and dates are sorted in the same way in every database. The order of **text** values (letter case, digits and letters,
+spaces and punctuation, national letters) is defined by the *collation* of the database, so **the same records can be
+shown in a different order in Oracle and in PostgreSQL**. This is not an error of the application: CXBOX does not set the collation.
+
+Example. The text field `customField` of the records `1 row`, `2 row`, `A1 row`, `A2 row`, `Abc row`, `Acb row`
+is sorted in ascending order (`order by custom_field, id desc`):
+
+| PostgreSQL | Oracle |
+|------------|--------|
+| 1 row      | Abc row |
+| 2 row      | Acb row |
+| A1 row     | A1 row |
+| A2 row     | A2 row |
+| Abc row    | 1 row |
+| Acb row    | 2 row |
+
+In this example PostgreSQL puts the digits before the letters, and Oracle puts the letters before the digits.
+The result depends on the database settings, so it can be different in your environment, too.
+
+Where the order is defined:
+
+* **PostgreSQL** - the collation of the database (set when the database is created, `LC_COLLATE`) or of the column (`COLLATE`).
+  For example, the collation `C` compares the values by the byte codes of the characters, and `en_US.UTF-8` or `ru_RU.UTF-8` uses the rules of the language.
+* **Oracle** - the parameter `NLS_SORT` of the session or of the database. It is taken from `NLS_LANGUAGE` if it is not set explicitly.
+  The value `BINARY` compares the values by the codes of the characters, other values (for example `RUSSIAN`, `GENERIC_M`) use the rules of the language.
+  `NLS_SORT` is used by `ORDER BY`; `NLS_COMP` is about the comparison operators and does not change `ORDER BY`.
+
+!!! info
+    If the order of the records must be the same in all environments, use the same collation of the text columns in all databases.
+    This is a setting of the database, not of CXBOX.
+
+A business component with a data source other than the database (for example, an AnySource DAO) sorts the records
+in its own code, see [Charts](#charts).
 
 ## <a id="charts">Charts</a>
 Charts show the sorting only in the table mode. When the data of the chart come from an AnySource DAO, the DAO sorts the records itself.

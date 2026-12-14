@@ -139,3 +139,9 @@ the export menu) are shown above the popup.
 <!-- CXBOX-996 -->
 
 Added description of how to filter a multifield column that contains a `radio` field backed by an enum, using the `filterBy` parameter: [Multifield — Filtering, fields with a list of values](https://doc.cxbox.org/widget/fields/field/multifield/multifield/#filtering-list).
+
+#### Added: Sorting - text values in Oracle and PostgreSQL
+<!-- CXBOX-1293 -->
+The [Sorting](https://doc.cxbox.org/widget/type/property/sorting/sorting/#db_collation) article now describes why text values can be sorted in a different order in Oracle and in PostgreSQL.
+The sorting is done by the database (`ORDER BY`), so the order of letters, digits, letter case and national letters depends on the collation of the database:
+the collation of the database or of the column in PostgreSQL, `NLS_SORT` in Oracle. CXBOX does not set the collation. The article has an example and the settings that define the order.

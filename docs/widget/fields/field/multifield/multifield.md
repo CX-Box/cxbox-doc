@@ -145,6 +145,63 @@ Filter not working with field type hint. `see more` [hint](/widget/fields/field/
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample360){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multifield/filtration){:target="_blank"}
 
+### <a id="filterby">Filtering by enum values (`filterBy`)</a>
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample361){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multifield/filtrationenum){:target="_blank"}
+
+The filter of a multifield column is a text field: the typed text is sent to the backend as is (`.equals`).
+When the multifield contains a [radio](/widget/fields/field/radio/radio) field that is backed by an enum in the DTO,
+only the full value of the enum (for example, `High`) filters the list. Any other text, for example the beginning
+of the value (`Hi`), is not a value of the enum, so it does not filter the list and all the records are shown again.
+
+To filter by the values of the enum, use the `filterBy` parameter of the multifield. It contains the key of another
+column of the same widget, and the multifield column uses the filter of this column.
+For a `radio` column it is a list of checkboxes with the values of the enum, and the user chooses the values
+instead of typing them. The filter is applied to the field from `filterBy` (`customFieldRadio.equalsOneOf=["High","Low"]`).
+
+=== "List widget"
+    ![img_filtr_enum.png](img_filtr_enum.png)
+=== "Info widget"
+    _not applicable_
+=== "Form widget"
+    _not applicable_
+
+### How to add?
+??? Example
+    === "List widget"
+
+        **Step 1** Add **@SearchParameter** with `EnumValueProvider` to the enum field of the corresponding **DataResponseDTO**
+        and to the field with the key of the multifield, both with the name of the enum field.
+        ```java
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/multifield/filtrationenum/MyExample361DTO.java:searchParameter
+        --8<--
+        ```
+
+        **Step 2** Add **fields.enableFilter** and **fields.setEnumFilterValues** for the field with the key
+        of the multifield to the corresponding **FieldMetaBuilder**. The popup of the filter takes the values from them.
+        ```java
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/multifield/filtrationenum/MyExample361Meta.java:buildIndependentMeta
+        --8<--
+        ```
+
+        **Step 3** Add `filterBy` with the key of the `radio` column to the multifield in **_.widget.json_**.
+        The `radio` column has to be in the `fields` of the same widget. If it should not be shown as a separate column,
+        add `"hidden": true` to it.
+        ```json
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/multifield/filtrationenum/myexample361list.widget.json
+        --8<--
+        ```
+    === "Info widget"
+        _not applicable_
+    === "Form widget"
+        _not applicable_
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample361){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multifield/filtrationenum){:target="_blank"}
+
 ## Drilldown
 _not applicable_
 

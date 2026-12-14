@@ -163,7 +163,7 @@ The filter is a text field: the typed text is sent to the backend as is (`.equal
 === "Form widget"
     _not applicable_
 
-Filter not working with field type hint. `see more` [hint](/widget/fields/field/hint/hint)
+Fields of type hint can be filtered as well: the filtering is case-insensitive and retrieves records containing the specified value at any position. `see more` [hint](/widget/fields/field/hint/hint/#filtering)
 
 #### How to add?
 ??? Example

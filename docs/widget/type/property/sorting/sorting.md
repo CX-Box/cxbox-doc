@@ -187,14 +187,18 @@ is sorted in ascending order (`order by custom_field, id desc`):
 | Acb row    | 2 row |
 
 In this example PostgreSQL puts the digits before the letters, and Oracle puts the letters before the digits.
+The Oracle column was produced with `NLS_SORT=RUSSIAN` (it is set automatically when `NLS_LANGUAGE=RUSSIAN`).
+In Oracle with the default `NLS_LANGUAGE=AMERICAN` (`NLS_SORT=BINARY`) the same query returns the order of the PostgreSQL column.
 The result depends on the database settings, so it can be different in your environment, too.
 
 Where the order is defined:
 
 * **PostgreSQL** - the collation of the database (set when the database is created, `LC_COLLATE`) or of the column (`COLLATE`).
   For example, the collation `C` compares the values by the byte codes of the characters, and `en_US.UTF-8` or `ru_RU.UTF-8` uses the rules of the language.
-* **Oracle** - the parameter `NLS_SORT` of the session or of the database. It is taken from `NLS_LANGUAGE` if it is not set explicitly.
+* **Oracle** - the parameter `NLS_SORT` of the session or of the database. If it is not set explicitly, it is taken from `NLS_LANGUAGE`
+  (`AMERICAN` gives `BINARY`, `RUSSIAN` gives `RUSSIAN`).
   The value `BINARY` compares the values by the codes of the characters, other values (for example `RUSSIAN`, `GENERIC_M`) use the rules of the language.
+  For the six values of the example: `BINARY` and `GENERIC_M` give `1 row, 2 row, A1 row, A2 row, Abc row, Acb row`, `RUSSIAN` gives `Abc row, Acb row, A1 row, A2 row, 1 row, 2 row`.
   `NLS_SORT` is used by `ORDER BY`; `NLS_COMP` is about the comparison operators and does not change `ORDER BY`.
 
 !!! info

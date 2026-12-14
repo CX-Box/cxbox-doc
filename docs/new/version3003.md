@@ -110,3 +110,8 @@ Added description: Filter groups, customization of columns and Excel export of t
 
 The windows of these properties (the gear menu, the select of the filter groups, "Filter group setting",
 the export menu) are shown above the popup.
+
+#### Added: Multifield - filtering by enum values (filterBy)
+<!-- CXBOX-996 -->
+
+Added description of how to filter a multifield column that contains a `radio` field backed by an enum, using the `filterBy` parameter: [Multifield — Filtering by enum values](https://doc.cxbox.org/widget/fields/field/multifield/multifield/#filterby).

@@ -83,6 +83,24 @@ Before - when several widgets of a view show one business component, the click o
 
 After - `drillDownKey` is taken from the field of the clicked widget, see [Link from a record field: drillDownKey](/features/element/drilldown/drilldown/#drilldownkey).
 
+#### Fixed: Column customization - newly added fields appear with a saved order
+<!-- CXBOX-665 -->
+
+Before - when a user had a saved order of the columns (after dragging a column or changing the columns in the window "Change"), a field added to the widget later was not shown in the table. The table, the window of the columns and the Excel export of List and Tree took only the fields listed in the saved order and dropped all the others. Dragging columns did not help either: the new order was built from the same incomplete list.
+
+After - the columns of the saved order keep their places and the fields that are not in the saved order are shown after them, in the order of the widget metadata. The new column can be dragged like any other, and the new order is saved with it. Fields that the user moved to "Additional" stay hidden, fields that are no longer in the widget are ignored. List, Tree and the Excel export use the same calculation.
+
+=== "After"
+    The saved order Radio, Percent, Input is kept, the new field Custom Field Text is shown after it and can be dragged to another place.
+    <video controls width="800">
+    <source src="/new/v3.0.3/CXBOX-665-after.mp4" type="video/mp4">
+    </video>
+=== "Before"
+    The same saved order: Custom Field Text is not shown and cannot be dragged.
+    <video controls width="800">
+    <source src="/new/v3.0.3/CXBOX-665-before.mp4" type="video/mp4">
+    </video>
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

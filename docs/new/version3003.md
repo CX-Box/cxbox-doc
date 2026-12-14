@@ -138,4 +138,4 @@ the export menu) are shown above the popup.
 #### Added: Multifield - filtering by enum values (filterBy)
 <!-- CXBOX-996 -->
 
-Added description of how to filter a multifield column that contains a `radio` field backed by an enum, using the `filterBy` parameter: [Multifield — Filtering by enum values](https://doc.cxbox.org/widget/fields/field/multifield/multifield/#filterby).
+Added description of how to filter a multifield column that contains a `radio` field backed by an enum, using the `filterBy` parameter: [Multifield — Filtering, fields with a list of values](https://doc.cxbox.org/widget/fields/field/multifield/multifield/#filtering-list).

@@ -83,81 +83,27 @@ All fields in a logical block are readonly.
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample360){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multifield/filtration){:target="_blank"}
 
-`Filtering` allows you to search data based on criteria. Search by =
-### How does it look?
- 
-=== "List widget"
-    ![img_filtr_list.png](img_filtr_list.png)
-=== "Info widget"
-    _not applicable_
-=== "Form widget"
-    _not applicable_
+`Filtering` allows you to search data based on criteria. The filter of a multifield column depends on the type of the fields in the block:
 
-Filter not working with field type hint. `see more` [hint](/widget/fields/field/hint/hint)
+1. **Fields with a list of values** (enumeration): [dictionary](/widget/fields/field/dictionary/dictionary), [multipleSelect](/widget/fields/field/multipleSelect/multipleSelect), [radio](/widget/fields/field/radio/radio) - the user chooses the values from checkboxes. See [Fields with a list of values](#filtering-list).
+2. **All other fields** (for example, `input`, `text`) - the user types the text of the filter. See [All other fields](#filtering-other).
 
-### How to add?
-??? Example
-    === "List widget"
-
-        **Step 1** Add **@SearchParameter** to corresponding **DataResponseDTO**. (Advanced customization [SearchParameter](/advancedCustomization/element/searchparameter/searchparameter))
-        ```java
-        --8<--
-        {{ external_links.github_raw_doc }}/fields/multifield/filtration/MyExample360DTO.java
-        --8<--
-        ```
- 
-        **Step 2**  Add **fields.enableFilter** to corresponding **FieldMetaBuilder**.
-        ```java
-        --8<--
-        {{ external_links.github_raw_doc }}/fields/multifield/filtration/MyExample360Meta.java
-        --8<--
-        ```
- 
-        **Step 3**  Add field for block filter in parameter `key`. 
-        
-        For example, for filtering on field  "customFieldAdditionalMulti" -  "key" = "customFieldAdditionalMulti"
-        
-        ```json
-        {
-          "title": "Custom multifield",
-          "key": "customFieldAdditionalMulti",
-          "type": "multifield",
-          "style": "list",
-          "fields": [
-            {
-              "title": "Custom Field Multi",
-              "key": "customFieldMulti",
-              "type": "input"
-            },
-            {
-              "title": "New Custom Field Multi",
-              "key": "customFieldAdditionalMulti",
-              "type": "input"
-            }
-          ]
-        }
-        ```
-    === "Info widget"
-        _not applicable_
-    === "Form widget"
-        _not applicable_
-
-    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample360){:target="_blank"} ·
-    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multifield/filtration){:target="_blank"}
-
-### <a id="filterby">Filtering by enum values (`filterBy`)</a>
+### <a id="filtering-list">Fields with a list of values</a>
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample361){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multifield/filtrationenum){:target="_blank"}
 
 The filter of a multifield column is a text field: the typed text is sent to the backend as is (`.equals`).
-When the multifield contains a [radio](/widget/fields/field/radio/radio) field that is backed by an enum in the DTO,
-only the full value of the enum (for example, `High`) filters the list. Any other text, for example the beginning
-of the value (`Hi`), is not a value of the enum, so it does not filter the list and all the records are shown again.
+When the multifield contains a field with a list of values, for example a [radio](/widget/fields/field/radio/radio) field
+that is backed by an enum in the DTO, only the full value of the enum (for example, `High`) filters the list.
+Any other text, for example the beginning of the value (`Hi`), is not a value of the enum, so it does not filter the list
+and all the records are shown again.
 
-To filter by the values of the enum, use the `filterBy` parameter of the multifield. It contains the key of another
+To filter by the values of the list, use the `filterBy` parameter of the multifield. It contains the key of another
 column of the same widget, and the multifield column uses the filter of this column.
-For a `radio` column it is a list of checkboxes with the values of the enum, and the user chooses the values
+For a `radio`, `dictionary` or `multipleSelect` column it is a list of checkboxes with the values, and the user chooses the values
 instead of typing them. The filter is applied to the field from `filterBy` (`customFieldRadio.equalsOneOf=["High","Low"]`).
+
+#### How does it look?
 
 === "List widget"
     ![img_filtr_enum.png](img_filtr_enum.png)
@@ -166,7 +112,7 @@ instead of typing them. The filter is applied to the field from `filterBy` (`cus
 === "Form widget"
     _not applicable_
 
-### How to add?
+#### How to add?
 ??? Example
     === "List widget"
 
@@ -201,6 +147,73 @@ instead of typing them. The filter is applied to the field from `filterBy` (`cus
 
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample361){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multifield/filtrationenum){:target="_blank"}
+
+### <a id="filtering-other">All other fields</a>
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample360){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multifield/filtration){:target="_blank"}
+
+The filter is a text field: the typed text is sent to the backend as is (`.equals`).
+
+#### How does it look?
+
+=== "List widget"
+    ![img_filtr_list.png](img_filtr_list.png)
+=== "Info widget"
+    _not applicable_
+=== "Form widget"
+    _not applicable_
+
+Filter not working with field type hint. `see more` [hint](/widget/fields/field/hint/hint)
+
+#### How to add?
+??? Example
+    === "List widget"
+
+        **Step 1** Add **@SearchParameter** to corresponding **DataResponseDTO**. (Advanced customization [SearchParameter](/advancedCustomization/element/searchparameter/searchparameter))
+        ```java
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/multifield/filtration/MyExample360DTO.java
+        --8<--
+        ```
+
+        **Step 2**  Add **fields.enableFilter** to corresponding **FieldMetaBuilder**.
+        ```java
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/multifield/filtration/MyExample360Meta.java
+        --8<--
+        ```
+
+        **Step 3**  Add field for block filter in parameter `key`.
+
+        For example, for filtering on field  "customFieldAdditionalMulti" -  "key" = "customFieldAdditionalMulti"
+
+        ```json
+        {
+          "title": "Custom multifield",
+          "key": "customFieldAdditionalMulti",
+          "type": "multifield",
+          "style": "list",
+          "fields": [
+            {
+              "title": "Custom Field Multi",
+              "key": "customFieldMulti",
+              "type": "input"
+            },
+            {
+              "title": "New Custom Field Multi",
+              "key": "customFieldAdditionalMulti",
+              "type": "input"
+            }
+          ]
+        }
+        ```
+    === "Info widget"
+        _not applicable_
+    === "Form widget"
+        _not applicable_
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample360){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multifield/filtration){:target="_blank"}
 
 ## Drilldown
 _not applicable_

@@ -59,7 +59,7 @@ the request and UI flow for their reserved key, as shown below.
 
 ## Standard (CRUD) actions
 
-The framework reserves 5 keys (`ActionType`) that the frontend treats specially (the sixth, `copy`, is deprecated, see the note below the table):
+The framework reserves 5 keys (`ActionType`) that the frontend treats specially:
 
 | Key (reserved) | Builder shortcut | Default text / icon | Shown when | Works in |
 |---|---|---|---|---|
@@ -68,12 +68,6 @@ The framework reserves 5 keys (`ActionType`) that the frontend treats specially 
 | `cancel-create` | `.cancelCreate(...)` | *Cancel* / :material-close: | a new (unsaved) record is being created | [Form](/widget/type/form/form/#standart_cancel_create), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_cancel_create), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_cancel_create) |
 | `delete` | `.delete(...)` | *Delete* / :material-delete-outline: | a record is selected | [Form](/widget/type/form/form/#standart_delete), [CardList](/widget/type/cardlist/cardlist/#actions), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_delete), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_delete), [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#standart_delete), [AssocTreePopup](/widget/type/assoctreepopup/assoctreepopup/#standart_delete) |
 | `associate` | `.associate(...)` | *Add* / :material-plus: | the BC has a parent record | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#Howtoaddbacis) |
-
-!!! warning "Deprecated: `ActionType.COPY`"
-    The sixth reserved key, `copy` (`ActionType.COPY`), is deprecated since core 5.0.5 and is not in the table above.
-    The frontend does not handle it specially: it is a plain custom action with a default text, icon and availability
-    (a record is selected), and nothing copies the record for you. Declare a custom action with your own key and write
-    the `invoker` yourself, see [Custom action vs. a plain custom action](#customvsfrontend).
 
 ### Create { #standard-create }
 
@@ -225,9 +219,8 @@ separately in [waitUntil and drillDownAndWaitUntil](/widget/type/property/action
 
 Both can be declared with `.action(key, text).scope(...).invoker(...)`. The property that
 makes a difference is the **key**: the frontend recognizes exactly 5 reserved strings (`create`, `save`,
-`cancel-create`, `delete`, `associate`) and wires them into its create/edit flow for free; any other key — including
-`copy` (`ActionType.COPY`, deprecated since core 5.0.5), which looks reserved but isn't actually handled specially (see the note under [Standard (CRUD)
-actions](#standard-crud-actions)) — is a plain button that only does what its `invoker` and `preAction`/`postAction`
+`cancel-create`, `delete`, `associate`) and wires them into its create/edit flow for free; any other key
+is a plain button that only does what its `invoker` and `preAction`/`postAction`
 tell it to. Below is, for each reserved action, what the standard button does automatically, how to get a custom action as close to it as possible, and what
 you genuinely cannot reproduce with a custom key.
 
@@ -347,24 +340,3 @@ already-picked external record to the current BC (see
 [PickListPopup](/widget/type/picklistpopup/picklistpopup/)). A custom action has to build that link itself in its
 `invoker` — there is no shortcut for "attach that picked record" outside the reserved key.
 
-<!--
-### Copy
-
-Unlike the other reserved keys, `copy` is not actually a shortcut for anything — it's a plain custom action in
-disguise. Declaring an action with the `copy` key gets you a default icon, text ("Copy") and availability check
-(shown when a record is selected) for free, but no duplication behavior: nothing in the frontend or the backend
-gateway copies the record's fields for you. Whether you use `ActionType.COPY.getType()` as the key or invent your
-own, you have to write the exact same `invoker` — load the source record, build a new one from its fields, save it —
-yourself. So there's nothing to "replicate as closely as possible" here: a `copy` action and a custom action with any
-other key behave identically once you've written the invoker.
-
-
-#### <a id="Actionsgroups">Actions groups</a>
-`Actions groups` group subset of available actions into a single button with drop down
-
-
-##### How does it look?
-=== "Form widget"
-##### How to add?
-??? Example
--->

@@ -123,6 +123,15 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+#### Fixed: Demo on Oracle - the Sales graph of a client (`clientSales`) is shown
+<!-- CXBOX-1291 -->
+
+After: the view `clientSales` of the Demo (`/screen/client/view/clientSales`) opens and shows the graph of sales on Oracle, as well as on PostgreSQL. The graph is the same as before: the selected client with all its direct and indirect sellers and buyers, and the total sum of sales on every edge.
+
+Before: on Oracle the request of the graph failed with `ORA-00905: missing keyword`, and the Sales graph was not shown.
+
+Cause: the graph was found by one native recursive SQL query `WITH RECURSIVE ...` in `ClientSalesGraphRepository`. This syntax is not supported by Oracle (it has `WITH ...` without the keyword `RECURSIVE` and a separate `CYCLE` clause), so the same query cannot work on both databases. Now the repository query is a plain `SELECT ... GROUP BY` without recursion (it returns the sum of sales for every pair seller - buyer), and the clients of the graph are found in Java in `ClientSalesGraphDAO` (walk over the sales from the selected client to all its sellers and buyers, the sales of a client to itself are ignored as before). If you copied this query to your project and use Oracle, do the same: avoid the database specific recursive SQL, or write a separate query for every supported database.
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

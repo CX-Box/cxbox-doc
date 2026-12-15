@@ -689,6 +689,23 @@ All queries always start with sorting by grouping columns, followed by user-spec
 ##### How does it look?
  ![sorting.gif](sorting.gif)
  
+##### Order of the groups with defaultGroupingHierarchy
+The groups of one level are shown in the order of the backend, they are not sorted by the text of the value:
+
+* the groups listed in [defaultGroupingHierarchy()](/environment/meta/buildindependentmeta/defaultgh/defaultgh) go in the order of the `.add(...)` calls, also when it is not alphabetical;
+* a group that is not listed but has records goes after the last listed group of the same parent that precedes it in the response of the backend; when there is none, it goes first;
+* the descending sorting of a grouping column reverses this order;
+* sorting by the other columns works by the text of the value and orders the records inside the groups.
+
+!!! warning
+    The order of the listed groups works with cxbox core **5.0.5 and later**. With the older core the order of the `.add(...)` calls is not kept (the values are stored in a `HashSet`), so the listed groups can be shown in a random order.
+
+For example, `Level 1 Middle` is listed before `Level 1 High`, and `Level 1 Low` is not listed and has a record:
+
+![default_groups_order.png](default_groups_order.png)
+
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/additional/groupinghierarchyemptygroupsorder){:target="_blank"}
+
 #### Collapse all button
 Added a button with the ability to collapse all
 ##### How does it look?

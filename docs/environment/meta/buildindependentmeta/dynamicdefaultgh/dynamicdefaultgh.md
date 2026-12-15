@@ -48,6 +48,9 @@ Parameters:
 !!! info
     The collectors are combined with explicit `add(...)`/`addWithCfg(...)` calls: inside `subTreeMapper` you can build the next level explicitly, and vice versa.
 
+!!! warning "Order of the groups"
+    The groups are shown in the order of the external source (cxbox core 5.0.5 and later). Use ordered collections (`LinkedHashMap`, `LinkedHashSet`, `List`) and sort the query (`ORDER BY`, `Sort.by(...)`). `HashMap`, `Map.of`, `Set.of` and a query without sorting give no defined order, and the order of the groups can change between requests or restarts.
+
 !!! warning
     Values that are not in the external source are not shown in the default hierarchy. They appear only when the backend returns data with these values.
 
@@ -85,16 +88,18 @@ Example Hierarchy Structure:
 
 ### Level 2
 
-Grouping by two fields. The external source is a `Map`: level 1 value → set of level 2 values.
+Grouping by two fields. The external source is an ordered `Map`: level 1 value → set of level 2 values. The groups are shown in the order of the entries.
 
 ```java
-Map<CustomFieldDictionaryEnum, Set<CustomFieldDictionaryLevelTwoEnum>> external = Map.of(
-        CustomFieldDictionaryEnum.LEVEL_1_HIGH, Set.of(
+Map<CustomFieldDictionaryEnum, Set<CustomFieldDictionaryLevelTwoEnum>> external = new LinkedHashMap<>();
+external.put(
+        CustomFieldDictionaryEnum.LEVEL_1_HIGH,
+        new LinkedHashSet<>(List.of(
                 CustomFieldDictionaryLevelTwoEnum.LEVEL_2_HIGH,
                 CustomFieldDictionaryLevelTwoEnum.LEVEL_2_MIDDLE
-        ),
-        CustomFieldDictionaryEnum.LEVEL_1_MIDDLE, new HashSet<>()
+        ))
 );
+external.put(CustomFieldDictionaryEnum.LEVEL_1_MIDDLE, new LinkedHashSet<>());
 fields.defaultGroupingHierarchy(
         MyExampleDTO_.customFieldDictionary,
         MyExampleDTO_.customFieldDictionaryLevelTwo,
@@ -134,7 +139,7 @@ Example Hierarchy Structure:
 
 `Step 3` In `buildIndependentMeta` of the corresponding **FieldMetaBuilder** read the settings and collect them to the hierarchy:
 
-* group the rows by the level 1 value;
+* read the rows in a defined order (`findAll(Sort.by("id"))`) and group them by the level 1 value into a `LinkedHashMap`;
 * `toHierarchyWithCfg` creates level 1: the value is the map key, `defaultExpanded` comes from the settings;
 * `subTreeMapper` collects level 2 values of the group with `toHierarchy`.
 

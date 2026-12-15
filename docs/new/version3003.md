@@ -123,6 +123,33 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+#### Fixed: GroupingHierarchy - order of the groups with defaultGroupingHierarchy
+<!-- CXBOX-653 -->
+
+Before - the frontend added the empty groups of [defaultGroupingHierarchy()](https://doc.cxbox.org/environment/meta/buildindependentmeta/defaultgh/defaultgh/) to the groups of the records and sorted all of them by the text of the value. The order of the `.add(...)` calls was lost: with `Middle` added before `High` the widget showed `High` first.
+
+After - the groups of one level go in the order of the backend: the listed groups in the order of the `.add(...)` calls, a group with records that is not listed after the last listed group of the same parent that precedes it in the response (first, when there is none). The descending sorting of a grouping column reverses this order, the other sorters order the records inside the groups. See [Order of the groups](https://doc.cxbox.org/widget/type/groupinghierarchy/groupinghierarchy/#order-of-the-groups-with-defaultgroupinghierarchy).
+
+The order of the listed groups works with cxbox core 5.0.5 and later (see Core below): with the older core it is random. The groups with records follow the order of the backend sorting and not the text of the value, so in projects where the two differed the order of the groups changes. A dynamic hierarchy (`Hierarchy.toHierarchy...`) is shown in the order of its source: use ordered collections (`LinkedHashMap`, `LinkedHashSet`, `List`) and sort the query, see [Dynamic default hierarchy](https://doc.cxbox.org/environment/meta/buildindependentmeta/dynamicdefaultgh/dynamicdefaultgh/).
+
+=== "After"
+    `Level 1 Middle` is listed before `Level 1 High`, `Level 1 Low` is not listed and has a record: the groups go Low, Middle, High.  
+    ![CXBOX-653-after.png](v3.0.3/CXBOX-653-after.png)
+=== "Before"
+    The same groups are sorted by the text: Low, High, Middle.  
+    ![CXBOX-653-before.png](v3.0.3/CXBOX-653-before.png)
+
+### CXBOX 5.0.5 ([Core](https://github.com/CX-Box/cxbox/tree/cxbox-5.0.5))
+
+#### Fixed: defaultGroupingHierarchy - order of the groups is kept
+<!-- CXBOX-653 -->
+
+Before - `Hierarchy` kept the values of `.add(...)` in a `HashSet`, so the order of the groups in the row meta depended on the hash codes of the values (for enums - on every start of the JVM) and not on the order of the calls.
+
+After - `Hierarchy` keeps the order of `.add(...)` (also for nested levels and for `Hierarchy.toHierarchy(...)`): the row meta lists the groups in this order, and the widget shows the groups of [defaultGroupingHierarchy()](https://doc.cxbox.org/environment/meta/buildindependentmeta/defaultgh/defaultgh/) in it.
+
+Check the sources of dynamic hierarchies: `HashMap`, `Map.of`, `Set.of` or a query without `ORDER BY` give no defined order. Before, the frontend hid it by sorting the groups by text, now the order of the source is shown. The UI of release 3.0.3 and core 5.0.5 go together: the new UI with an older core shows the listed groups in a random order.
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

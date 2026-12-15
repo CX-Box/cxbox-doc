@@ -107,6 +107,22 @@ The same holds for `PostAction.refreshBC`: the whole tree is loaded again and it
 
 A new load of the tree also cancels its requests that have not come back yet. Before, after two quick sorts the answer to the first one could come last and add its rows to the tree.
 
+#### Fixed: Tree - false "Tree widget cannot be used simultaneously" error for Info on the same business component
+<!-- CXBOX-1454 -->
+
+A [Tree](https://doc.cxbox.org/widget/type/tree/tree/) can share a business component only with widgets that show one record. Before, only [Form](https://doc.cxbox.org/widget/type/form/form/) was allowed.
+
+Before - [Info](https://doc.cxbox.org/widget/type/info/info/), [AdditionalInfo](https://doc.cxbox.org/widget/type/additionalinfo/additionalinfo/) and [FormPopup](https://doc.cxbox.org/widget/type/formpopup/formpopup/) on the same business component as a Tree were treated as a conflict: the console showed the error `Tree widget cannot be used simultaneously with ...`, and the tree could be reset.
+
+After - these widgets work with a Tree of the same business component, with no error and no reset. List and other widgets that show many records are still not allowed next to a Tree, and the error is still logged for them.
+
+=== "After"
+    The Tree and the Info widgets of one business component are on the view, the console has no error.  
+    ![CXBOX-1454-after.png](v3.0.3/CXBOX-1454-after.png)
+=== "Before"
+    The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
+    ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

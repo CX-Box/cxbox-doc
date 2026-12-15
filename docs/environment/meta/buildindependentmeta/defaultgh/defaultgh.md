@@ -2,6 +2,9 @@
  
 `defaultGroupingHierarchy()` -  This method sets default hierarchy for "GroupingHierarchy" widget, that will always be shown (even, when widget has no data from backend).  
 
+!!! warning "Order of the groups"
+    The groups are shown in the order of the `.add(...)` calls. It works with cxbox core **5.0.5 and later**: before, the core kept the values in a `HashSet`, so the order of the listed groups was not defined. The UI of release [3.0.3](/new/version3003/) must be used with this core version too: with the older core the order of the listed groups is random.
+
 **Methods for Levels 1-4**
 For levels 1 through 4, the methods ensure compatibility between the reference books (enums/dictionaries) and the list of fields DTO.
 These methods validate that each level’s field corresponds to a defined reference book.

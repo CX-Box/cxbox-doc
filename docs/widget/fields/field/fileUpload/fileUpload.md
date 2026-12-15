@@ -485,3 +485,29 @@ You can choose which file types are allowed for upload.
 
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample107){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/fileupload/types){:target="_blank"}
+
+### Limiting the file size
+Available since [v3.0.3](/new/version3003/)
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6700){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/fileupload/maxsize){:target="_blank"}
+
+You can limit the size of the file that is uploaded through the field. When the user adds a bigger file, the file is not sent to the server, and the upload list shows it as skipped with the size limit. If the limit is not set, the size is not limited.
+
+#### How does it look?
+The picture will be added from the autotest of the sample.
+
+#### How to add?
+??? Example
+    Add **fields.setFileMaxSize** to corresponding **FieldMetaBuilder** with the maximum size of the file in bytes.
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/fields/fileupload/maxsize/MyExample6700Meta.java:buildIndependentMeta
+    --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6700){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/fileupload/maxsize){:target="_blank"}
+
+!!! note
+    The limit is checked by the UI only. It does not replace the limits of the server (`spring.servlet.multipart.max-file-size`, `max-request-size`) and of a proxy in front of it (for example, `client_max_body_size` of nginx): a file over them is refused by the server or the proxy (HTTP 413 of nginx) even if the field has no limit or a bigger one.

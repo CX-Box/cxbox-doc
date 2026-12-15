@@ -123,6 +123,30 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+#### Added: FileUpload - max file size of a field
+<!-- CXBOX-342 -->
+
+A `fileUpload` field can have a limit of the file size: see [Limiting the file size](https://doc.cxbox.org/widget/fields/field/fileUpload/fileUpload/#limiting-the-file-size).
+In the demo, the file of the Meeting documents is limited to 10 MB.
+
+Before, a file of any size was sent to the server, and a big file was refused only there, as a bare HTTP error (for example, 413 of a proxy).
+Now, when the field has a limit and the user adds a bigger file, the file is not sent: the upload list shows the file as skipped with the text
+`Skipped. The file size limit of 10 MB has been exceeded`, and the field keeps its value. The size is shown in a readable form (`10 MB`).
+The drag-and-drop zone of the Upload operation also shows the limit in its hint (`Supports files up to 10 MB`).
+
+### CXBOX 5.0.5 ([Core](https://github.com/CX-Box/cxbox/tree/cxbox-5.0.5))
+
+#### Added: fileUpload - `fields.setFileMaxSize` limits the size of the uploaded file
+<!-- CXBOX-342 -->
+New method `fields.setFileMaxSize(DtoField, Long)` of `FieldMetaBuilder` sets the maximum size of the file (in bytes) of a `fileUpload` field.
+The value goes to the UI in the row meta of the field as `fileMaxSize`. If it is not set, the size is not limited. The limit is checked by the UI only,
+it does not replace the limits of the server (`spring.servlet.multipart.max-file-size`, `max-request-size`) and of a proxy in front of it
+(`client_max_body_size` of nginx). Description: [Limiting the file size](https://doc.cxbox.org/widget/fields/field/fileUpload/fileUpload/#limiting-the-file-size).
+
+```java
+fields.setFileMaxSize(MyExampleDTO_.file, 10 * 1024 * 1024L);
+```
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

@@ -710,3 +710,47 @@ See [snapshotKey](/widget/fields/property/snapshotkey/snapshotkey) for all featu
 
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample5900/view/myexample5900list){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/property/snapshotkey){:target="_blank"}
+
+### <a id="useGrouping">useGrouping</a>
+Available since [v3.0.3](/new/version3003/)
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/DigitsNumber){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/number/additionalproperties/digits/grouping){:target="_blank"}
+
+The number, money and percent fields show the groups of three digits separated by spaces (1 234 567).
+`useGrouping: false` shows the number without the spaces (1234567). The default (not set or `true`) keeps the grouping.
+#### How does it look?
+=== "List widget"
+    ![img_usegrouping_list.png](img_usegrouping_list.png)
+=== "Info widget"
+    ![img_usegrouping_info.png](img_usegrouping_info.png)
+=== "Form widget"
+    ![img_usegrouping_form.png](img_usegrouping_form.png)
+
+#### How to add?
+??? Example
+    === "List widget"
+        Add **useGrouping** to **_.widget.json_**.
+        ```json
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/number/additionalproperties/digits/grouping/digitsnumbergroupinglist.widget.json
+        --8<--
+        ```
+  
+    === "Info widget"
+        Add **useGrouping** to **_.widget.json_**.
+        ```json
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/number/additionalproperties/digits/grouping/digitsnumbergroupinginfo.widget.json
+        --8<--
+        ```
+    === "Form widget"
+        Add **useGrouping** to **_.widget.json_**.
+        ```json
+        --8<--
+        {{ external_links.github_raw_doc }}/fields/number/additionalproperties/digits/grouping/digitsnumbergroupingform.widget.json
+        --8<--
+        ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/DigitsNumber){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/number/additionalproperties/digits/grouping){:target="_blank"}

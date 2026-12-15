@@ -21,7 +21,7 @@ The root cause was two separate issues:
    The new `basicCredentials` helper (`ui/src/auth/basicCredentials.ts`) remembers the header of the successful login and adds it to every subsequent request until logout. `noSsoSession.signOut` now clears the remembered header.
 
 2. **Backend:** `UserService.createUserDetails` did not set the `password` and `username` fields of `CxboxUserDetails`, so Spring Security could not compare the password of the request with the stored one.
-   `AuthBasicConfigProperties` now has a `password` property (env `AUTH_BASIC_PASSWORD`, default `vanilla`), and `UserService` populates `username`/`password` only when `app.auth-basic.enabled=true`.
+   `AuthBasicConfigProperties` now has a `password` property (env `AUTH_BASIC_PASSWORD`, no default value: with `app.auth-basic.enabled=true` the application does not start until it is set), and `UserService` populates `username`/`password` only when `app.auth-basic.enabled=true`.
 
 === "After"
     All requests after login carry the `Authorization: Basic` header and receive 200.  

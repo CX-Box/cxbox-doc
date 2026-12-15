@@ -384,7 +384,7 @@ The title of a column can show a value of the record: the key of a field in `${.
 
 
 ## Actions
-`Actions` show available actions as separate buttons see more [Actions](/features/element/actions/actions).
+`Actions` show available actions as separate buttons see more [Actions](/widget/type/property/actions/actions).
 
 As for Tree widget, there are several actions. They are configured exactly like the actions of a [List widget](/widget/type/list/list): the same `create`, `edit`, `save`, `cancel-create`, `delete` actions and the same three ways of creating and editing a record — inline, inline-form and with view.
 

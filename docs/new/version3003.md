@@ -155,3 +155,15 @@ the export menu) are shown above the popup.
 <!-- CXBOX-996 -->
 
 Added description of how to filter a multifield column that contains a `radio` field backed by an enum, using the `filterBy` parameter: [Multifield — Filtering, fields with a list of values](https://doc.cxbox.org/widget/fields/field/multifield/multifield/#filtering-list).
+
+#### Added: Description of Actions — anatomy, standard and custom actions, preAction/postAction
+<!-- CXBOX-502 -->
+
+We have described the [Actions](https://doc.cxbox.org/widget/type/property/actions/actions/) element in full: the
+properties every action has (text, icon, availability, scope, preAction, invoker, postAction), the standard CRUD
+actions (`create`/`save`/`cancel-create`/`delete`/`copy`/`associate`) and how custom actions are declared, the
+difference between attaching custom business logic to a standard CRUD action and declaring a fully custom action
+(and how to make a custom action behave like a CRUD one), the `scope` values (`BC`/`RECORD`/`MASS`), every
+`preAction` value (`CONFIRMATION`/`INFORMATION`/`ERROR`/`CUSTOM`) and every `postAction` value (`refreshBc`,
+`showMessage`, `drillDown`, `exportToExcel`, `downloadFile`, `downloadFileByUrl`, `openPickList`,
+`delayedRefreshBC`, `postDelete`, plus `waitUntil`/`drillDownAndWaitUntil`, described in their own article).

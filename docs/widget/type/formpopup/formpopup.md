@@ -252,7 +252,7 @@ _not applicable_
  
 ## Actions
 `Actions` show available actions as separate buttons
-see [Actions](/features/element/actions/actions)
+see [Actions](/widget/type/property/actions/actions)
 
 ## Additional properties
 ### Widget size
@@ -344,7 +344,7 @@ There are types of:
  
 ## Actions
 `Actions` show available actions as separate buttons
-see [Actions](/features/element/actions/actions)
+see [Actions](/widget/type/property/actions/actions)
 -->
 
 ## Additional properties

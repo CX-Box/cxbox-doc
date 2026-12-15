@@ -278,7 +278,7 @@ The title of a column can show a value of the record: the key of a field in `${.
 
 
 ## Actions
-`Actions` show available actions as separate buttons see more [Actions](/features/element/actions/actions).
+`Actions` show available actions as separate buttons see more [Actions](/widget/type/property/actions/actions).
 
 As for List widget, there are several actions. 
 #### Create 

@@ -229,7 +229,7 @@ When the task status is "Closed", the "Add Files" button is hidden and the drag-
     --8<--
     ```
 
-    see more [Actions](/features/element/actions/actions)
+    see more [Actions](/widget/type/property/actions/actions)
 
 ## <a id="upload_errors">Upload errors</a>
 Available since [v3.0.2](/new/version3002/)

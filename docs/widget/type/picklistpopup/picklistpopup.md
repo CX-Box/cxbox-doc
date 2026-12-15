@@ -315,14 +315,55 @@ _not applicable_
 
 There are three methods to edit a record:
 
-* [Inline](#editline): not applicable
+* [Inline](#editline): You can edit a row directly by the pencil of the row.
 
 * [Inline-form](#editwithwidger): You can edit data using a form widget without leaving your current view.
 
 * With view: not applicable
 
 ##### <a id="editline">Inline</a>
-_not applicable_: a click on a row of the popup picks the value. A row is edited through the [inline-form](#editwithwidger) or right after it is created.
+Available since [v3.0.3](/new/version3003/)
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3092/view/myexample3092listinlineedit){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/picklist/actions/edit){:target="_blank"}
+
+A click on a row of the popup picks the value, so a row cannot be edited by a click, as in a [List](/widget/type/list/list/#editline).
+The pencil at the end of a row turns the cells of the row into inputs. The changes are stored by the `Save` action of the popup.
+The cross at the place of the pencil drops the changes of the row. The pencil of another row stores the changes of the edited one first, as in a List.
+
+###### How does it look?
+![edit_inline.gif](edit_inline.gif)
+
+###### How to add?
+??? Example
+
+    **Step1** Add action *save* to corresponding **VersionAwareResponseService**.
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/picklist/actions/edit/picklistpopup/picklist/MyEntity3092PickPickService.java:getActions
+    --8<--
+    ```
+
+    **Step2** Add **fields.setEnabled** for the editable fields to `buildRowDependentMeta` of corresponding **FieldMetaBuilder**.
+
+    ```java
+    fields.setEnabled(MyEntity3092PickPickDTO_.customField);
+    ```
+
+    **Step3** Add `options`.`edit`.`style` = `inline` and button `save` to corresponding **.widget.json** of the popup.
+    The pencil is shown only for this style, the default popup keeps the click on a row as the pick of the value.
+
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/picklist/actions/edit/picklistpopup/picklist/inline/myentity3092picklistpopupinlineedit.widget.json
+    --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3092/view/myexample3092listinlineedit){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/picklist/actions/edit){:target="_blank"}
+
+!!! info
+    `options.edit.style = "inline"` is not used together with `options.edit.widget` (the [inline-form](#editwithwidger)), and not with `readOnly`.
 
 ##### <a id="editwithwidger">Inline-form</a>
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3092/view/myexample3092listinlineform){:target="_blank"} ·

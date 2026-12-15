@@ -123,6 +123,26 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+### CXBOX ([Core Ui](https://github.com/CX-Box/cxbox-ui/releases/tag/2.8.2))
+
+#### Fixed: Business component operations are blocked after leaving a form with validation errors
+<!-- CXBOX-294 -->
+
+Before - a form with an empty required field was saved, the validation errors were shown, and the user left the view by the menu or the tabs.
+The validation errors of the business component stayed in the store. After that any operation of the same business component on another view,
+for example a create button with a drilldown to the form, did nothing: the application only showed the notification "Required fields are missing", and no request was sent.
+The record could be created only after the page was reloaded.
+
+After - when the view is changed, the validation errors are dropped together with the unsaved changes of the fields, so the button works at once.
+Switching between the tabs of the same view does not drop them, as before.
+
+=== "After"
+    The create button is clicked after the form with errors was left: the record is created and the form opens.  
+    ![CXBOX-294-after.png](v3.0.3/CXBOX-294-after.png)
+=== "Before"
+    The same click: nothing happens, the notification "Required fields are missing" is shown.  
+    ![CXBOX-294-before.png](v3.0.3/CXBOX-294-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

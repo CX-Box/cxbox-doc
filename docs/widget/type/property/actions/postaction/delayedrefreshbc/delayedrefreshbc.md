@@ -16,7 +16,9 @@ The two parameters are:
   is a better choice.
 
 !!! warning
-    `delayedRefreshBC` is deprecated in `@cxbox-ui/core` and commented out of the frontend's
+    `PostAction.delayedRefreshBC` is deprecated in core since 5.0.5 (`@Deprecated`), do not use it in new code.
+
+    `delayedRefreshBC` is also deprecated in `@cxbox-ui/core` and commented out of the frontend's
     `OperationPostInvokeType` enum. The core library's default epic has no `case` for it, so out of the box the
     frontend silently ignores it. The sample works because the status is changed by an `@Async` backend method that
     happens to finish within the delay window — when the user next reloads the form they see the new status. If you

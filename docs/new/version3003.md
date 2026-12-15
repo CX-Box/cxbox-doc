@@ -161,9 +161,9 @@ Added description of how to filter a multifield column that contains a `radio` f
 
 We have described the [Actions](https://doc.cxbox.org/widget/type/property/actions/actions/) element in full: the
 properties every action has (text, icon, availability, scope, preAction, invoker, postAction), the standard CRUD
-actions (`create`/`save`/`cancel-create`/`delete`/`copy`/`associate`) and how custom actions are declared, the
+actions (`create`/`save`/`cancel-create`/`delete`/`associate`) and how custom actions are declared, the
 difference between attaching custom business logic to a standard CRUD action and declaring a fully custom action
 (and how to make a custom action behave like a CRUD one), the `scope` values (`BC`/`RECORD`/`MASS`), every
-`preAction` value (`CONFIRMATION`/`INFORMATION`/`ERROR`/`CUSTOM`) and every `postAction` value (`refreshBc`,
-`showMessage`, `drillDown`, `exportToExcel`, `downloadFile`, `downloadFileByUrl`, `openPickList`,
+`preAction` value (`CONFIRMATION`/`INFORMATION`/`ERROR`/`confirmWithWidget`) and every `postAction` value (`refreshBc`,
+`showMessage`, `drillDown`, `exportToExcel`, `downloadFile`, `downloadFileByUrl`,
 `delayedRefreshBC`, `postDelete`, plus `waitUntil`/`drillDownAndWaitUntil`, described in their own article).

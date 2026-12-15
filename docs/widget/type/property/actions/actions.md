@@ -59,7 +59,7 @@ the request and UI flow for their reserved key, as shown below.
 
 ## Standard (CRUD) actions
 
-The framework reserves 6 keys (`ActionType`), 5 of which the frontend treats specially:
+The framework reserves 5 keys (`ActionType`) that the frontend treats specially:
 
 | Key (reserved) | Builder shortcut | Default text / icon | Shown when | Works in |
 |---|---|---|---|---|
@@ -71,14 +71,20 @@ The framework reserves 6 keys (`ActionType`), 5 of which the frontend treats spe
 
 ### Create { #standard-create }
 
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
 Click **Add** to start a new record. In the inline form, the widget loads field metadata for the draft and opens
 empty fields for input. The user can then choose **Save** to store the record or **Cancel** to discard the draft.
 
-```java
-.create(crt -> crt.text("Add"))
-```
+### How to add?
+??? Example
 
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"}
+    ```java
+    .create(crt -> crt.text("Add"))
+    ```
+
+### How does it look?
 
 <video controls preload="metadata" width="730" aria-label="Create a draft with Add">
   <source src="/widget/type/property/actions/crud-create.mp4" type="video/mp4">
@@ -86,15 +92,21 @@ empty fields for input. The user can then choose **Save** to store the record or
 
 ### Save { #standard-save }
 
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
 Enter a value in the form and click **Save**. The widget validates the changes and submits them. On success, it
 applies the returned data to the record and clears its unsaved changes. The same button saves edits to an existing
 record.
 
-```java
-.save(sv -> sv.text("Save"))
-```
+### How to add?
+??? Example
 
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"}
+    ```java
+    .save(sv -> sv.text("Save"))
+    ```
+
+### How does it look?
 
 <video controls preload="metadata" width="730" aria-label="Save a record after entering a field value">
   <source src="/widget/type/property/actions/crud-save.mp4" type="video/mp4">
@@ -102,15 +114,21 @@ record.
 
 ### Cancel-create { #standard-cancel-create }
 
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
 Click **Cancel** while creating a record to discard the draft and its unsaved field values. The widget exits
 creation mode and returns to the previous record or the empty form. A service can use `onCancel` for additional
 cleanup or navigation.
 
-```java
-.cancelCreate(ccr -> ccr.text("Cancel"))
-```
+### How to add?
+??? Example
 
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"}
+    ```java
+    .cancelCreate(ccr -> ccr.text("Cancel"))
+    ```
+
+### How does it look?
 
 <video controls preload="metadata" width="730" aria-label="Cancel a draft and clear unsaved input">
   <source src="/widget/type/property/actions/crud-cancel-create.mp4" type="video/mp4">
@@ -118,14 +136,20 @@ cleanup or navigation.
 
 ### Delete { #standard-delete }
 
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
 Click **Delete** on a saved record to remove it. The standard action invokes `deleteEntity`. When the server
 confirms the deletion, the widget removes the record and clears the selection or selects another row.
 
-```java
-.delete(dlt -> dlt.text("Delete"))
-```
+### How to add?
+??? Example
 
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3300){:target="_blank"}
+    ```java
+    .delete(dlt -> dlt.text("Delete"))
+    ```
+
+### How does it look?
 
 <video controls preload="metadata" width="730" aria-label="Delete a saved record from the form">
   <source src="/widget/type/property/actions/crud-delete.mp4" type="video/mp4">
@@ -133,15 +157,21 @@ confirms the deletion, the widget removes the record and clears the selection or
 
 ### Associate { #standard-associate }
 
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3053/view/myexample3053list){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
+
 Click **Add** to open the association picker. Select existing records and click **Save** in the popup. The widget
 passes the selected IDs to `doAssociate` and displays the resulting links. The sample labels its picker button
 **Popup Assoc** and displays each association as a row in the list.
 
-```java
-.associate(ast -> ast.text("Popup Assoc"))
-```
+### How to add?
+??? Example
 
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3053/view/myexample3053list){:target="_blank"}
+    ```java
+    .associate(ast -> ast.text("Popup Assoc"))
+    ```
+
+### How does it look?
 
 <video controls preload="metadata" width="1066" aria-label="Pick an existing record and save its association">
   <source src="/widget/type/property/actions/crud-associate.mp4" type="video/mp4">
@@ -149,7 +179,7 @@ passes the selected IDs to `doAssociate` and displays the resulting links. The s
 
 ## Custom actions
 
-Any key that isn't one of the 6 reserved above is a **custom action** — a button with your own business logic and no
+Any key that isn't one of the 5 reserved above is a **custom action** — a button with your own business logic and no
 special frontend wiring. Declare it with `.action(...)`: a key, a button text, a [scope](/widget/type/property/actions/scope/scope/), and an `invoker`
 that runs your logic and returns the result (and, if needed, a [postAction](/widget/type/property/actions/postaction/postaction/)).
 
@@ -159,12 +189,6 @@ that runs your logic and returns the result (and, if needed, a [postAction](/wid
 `approve` is a plain custom action next to the standard `create`/`save`/`cancel-create`/`delete`: its `invoker` sets
 `status` to `APPROVED` and the result tells the frontend to refresh the record ([postAction](/widget/type/property/actions/postaction/postaction/)), the same
 way `Save` would.
-
-### How does it look?
-
-<video controls preload="metadata" width="736" aria-label="Approve a request">
-  <source src="/widget/type/property/actions/approve.mp4" type="video/mp4">
-</video>
 
 ### How to add?
 ??? Example
@@ -183,13 +207,20 @@ way `Save` would.
 A custom action that goes through a longer backend call, shows a progress popup, and navigates away is covered
 separately in [waitUntil and drillDownAndWaitUntil](/widget/type/property/actions/postaction/drilldownandwaituntil/ddandwaituntil/).
 
+<div class="result" markdown>
+
+<video controls preload="metadata" width="736" aria-label="Approve a request">
+  <source src="/widget/type/property/actions/approve.mp4" type="video/mp4">
+</video>
+
+</div>
+
 ## <a id="customvsfrontend">Custom action on a CRUD operation vs. a plain custom action</a>
 
 Both can be declared with `.action(key, text).scope(...).invoker(...)`. The property that
 makes a difference is the **key**: the frontend recognizes exactly 5 reserved strings (`create`, `save`,
-`cancel-create`, `delete`, `associate`) and wires them into its create/edit flow for free; any other key — including
-`copy`, which looks reserved but isn't actually handled specially (see the note under [Standard (CRUD)
-actions](#standard-crud-actions)) — is a plain button that only does what its `invoker` and `preAction`/`postAction`
+`cancel-create`, `delete`, `associate`) and wires them into its create/edit flow for free; any other key
+is a plain button that only does what its `invoker` and `preAction`/`postAction`
 tell it to. Below is, for each reserved action, what the standard button does automatically, how to get a custom action as close to it as possible, and what
 you genuinely cannot reproduce with a custom key.
 
@@ -309,24 +340,3 @@ already-picked external record to the current BC (see
 [PickListPopup](/widget/type/picklistpopup/picklistpopup/)). A custom action has to build that link itself in its
 `invoker` — there is no shortcut for "attach that picked record" outside the reserved key.
 
-<!--
-### Copy
-
-Unlike the other reserved keys, `copy` is not actually a shortcut for anything — it's a plain custom action in
-disguise. Declaring an action with the `copy` key gets you a default icon, text ("Copy") and availability check
-(shown when a record is selected) for free, but no duplication behavior: nothing in the frontend or the backend
-gateway copies the record's fields for you. Whether you use `ActionType.COPY.getType()` as the key or invent your
-own, you have to write the exact same `invoker` — load the source record, build a new one from its fields, save it —
-yourself. So there's nothing to "replicate as closely as possible" here: a `copy` action and a custom action with any
-other key behave identically once you've written the invoker.
-
-
-#### <a id="Actionsgroups">Actions groups</a>
-`Actions groups` group subset of available actions into a single button with drop down
-
-
-##### How does it look?
-=== "Form widget"
-##### How to add?
-??? Example
--->

@@ -59,7 +59,7 @@ the request and UI flow for their reserved key, as shown below.
 
 ## Standard (CRUD) actions
 
-The framework reserves 6 keys (`ActionType`), 5 of which the frontend treats specially:
+The framework reserves 5 keys (`ActionType`) that the frontend treats specially (the sixth, `copy`, is deprecated, see the note below the table):
 
 | Key (reserved) | Builder shortcut | Default text / icon | Shown when | Works in |
 |---|---|---|---|---|
@@ -68,6 +68,12 @@ The framework reserves 6 keys (`ActionType`), 5 of which the frontend treats spe
 | `cancel-create` | `.cancelCreate(...)` | *Cancel* / :material-close: | a new (unsaved) record is being created | [Form](/widget/type/form/form/#standart_cancel_create), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_cancel_create), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_cancel_create) |
 | `delete` | `.delete(...)` | *Delete* / :material-delete-outline: | a record is selected | [Form](/widget/type/form/form/#standart_delete), [CardList](/widget/type/cardlist/cardlist/#actions), [PickListPopup](/widget/type/picklistpopup/picklistpopup/#standart_delete), [PickTreePopup](/widget/type/picktreepopup/picktreepopup/#standart_delete), [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#standart_delete), [AssocTreePopup](/widget/type/assoctreepopup/assoctreepopup/#standart_delete) |
 | `associate` | `.associate(...)` | *Add* / :material-plus: | the BC has a parent record | [AssocListPopup](/widget/type/assoclistpopup/assoclistpopup/#Howtoaddbacis) |
+
+!!! warning "Deprecated: `ActionType.COPY`"
+    The sixth reserved key, `copy` (`ActionType.COPY`), is deprecated since core 5.0.5 and is not in the table above.
+    The frontend does not handle it specially: it is a plain custom action with a default text, icon and availability
+    (a record is selected), and nothing copies the record for you. Declare a custom action with your own key and write
+    the `invoker` yourself, see [Custom action vs. a plain custom action](#customvsfrontend).
 
 ### Create { #standard-create }
 
@@ -188,7 +194,7 @@ separately in [waitUntil and drillDownAndWaitUntil](/widget/type/property/action
 Both can be declared with `.action(key, text).scope(...).invoker(...)`. The property that
 makes a difference is the **key**: the frontend recognizes exactly 5 reserved strings (`create`, `save`,
 `cancel-create`, `delete`, `associate`) and wires them into its create/edit flow for free; any other key — including
-`copy`, which looks reserved but isn't actually handled specially (see the note under [Standard (CRUD)
+`copy` (`ActionType.COPY`, deprecated since core 5.0.5), which looks reserved but isn't actually handled specially (see the note under [Standard (CRUD)
 actions](#standard-crud-actions)) — is a plain button that only does what its `invoker` and `preAction`/`postAction`
 tell it to. Below is, for each reserved action, what the standard button does automatically, how to get a custom action as close to it as possible, and what
 you genuinely cannot reproduce with a custom key.

@@ -123,6 +123,32 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+#### Added: PickListPopup - inline edit of a row by the pencil
+<!-- CXBOX-777 -->
+
+A row of a [PickListPopup](https://doc.cxbox.org/widget/type/picklistpopup/picklistpopup/#editline) could be edited only
+by the inline-form: a click on a row picks the value, so the click could not start the inline edit as it does in a List.
+
+Now the popup shows the pencil at the end of every row when `options.edit.style` of its **.widget.json** is `inline`
+(without `options.edit.widget`). The pencil turns the cells of the row into inputs, the `save` action of the popup stores the changes,
+the cross at the place of the pencil drops them. A click on the row itself still picks the value. Popups without `options.edit.style = "inline"`
+do not change.
+
+```json
+"options": {
+  "edit": {
+    "style": "inline"
+  },
+  "actionGroups": {
+    "include": ["save"]
+  }
+}
+```
+
+<video controls width="800">
+<source src="/new/v3.0.3/CXBOX-777-after.mp4" type="video/mp4">
+</video>
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

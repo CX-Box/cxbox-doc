@@ -167,8 +167,6 @@ nav:
            - exportToExcel: widget/type/property/actions/postaction/exporttoexcel/exporttoexcel.md
            - downloadFile: widget/type/property/actions/postaction/downloadfile/downloadfile.md
            - downloadFileByUrl: widget/type/property/actions/postaction/downloadfilebyurl/downloadfilebyurl.md
-           - openPickList: widget/type/property/actions/postaction/openpicklist/openpicklist.md
-           - postDelete: widget/type/property/actions/postaction/postdelete/postdelete.md
   - About CXBOX work:
       - Frontend - Backend Interaction: basic/frontbackinteraction.md
   - Navigation:

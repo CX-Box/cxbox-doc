@@ -10,18 +10,12 @@ particular, exactly one record, or several at once. There are 3 values:
 
 ## <a id="bc">BC</a>
 
-The action isn't tied to any particular record — it's a toolbar-level button, available even when nothing is
-selected. Use it for actions that don't act on "this one row": adding a new record (`Create`), refreshing the whole
-list, or a bulk operation that applies to everything at once (e.g. "approve every pending request").
-
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
-### How does it look?
-
-<video controls preload="metadata" width="1096" aria-label="Approve all requests without selecting individual rows">
-  <source src="/widget/type/property/actions/scope/scope-bc.mp4" type="video/mp4">
-</video>
+The action isn't tied to any particular record — it's a toolbar-level button, available even when nothing is
+selected. Use it for actions that don't act on "this one row": adding a new record (`Create`), refreshing the whole
+list, or a bulk operation that applies to everything at once (e.g. "approve every pending request").
 
 ### How to add?
 ??? Example
@@ -37,20 +31,20 @@ list, or a bulk operation that applies to everything at once (e.g. "approve ever
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
-## <a id="record">RECORD</a>
+### How does it look?
 
-The action needs exactly one selected record — the `invoker` receives that record. This is the default, and the
-usual case for a business action: "approve *this* request", "send an email about *this* meeting" — something that
-only makes sense for one specific record the user picked.
+<video controls preload="metadata" width="1096" aria-label="Approve all requests without selecting individual rows">
+  <source src="/widget/type/property/actions/scope/scope-bc.mp4" type="video/mp4">
+</video>
+
+## <a id="record">RECORD</a>
 
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
-### How does it look?
-
-<video controls preload="metadata" width="736" aria-label="Approve the request open in the form">
-  <source src="/widget/type/property/actions/approve.mp4" type="video/mp4">
-</video>
+The action needs exactly one selected record — the `invoker` receives that record. This is the default, and the
+usual case for a business action: "approve *this* request", "send an email about *this* meeting" — something that
+only makes sense for one specific record the user picked.
 
 ### How to add?
 ??? Example
@@ -67,14 +61,20 @@ only makes sense for one specific record the user picked.
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111form){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/actions/custom){:target="_blank"}
 
+### How does it look?
+
+<video controls preload="metadata" width="736" aria-label="Approve the request open in the form">
+  <source src="/widget/type/property/actions/approve.mp4" type="video/mp4">
+</video>
+
 ## <a id="mass">MASS</a>
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"}
 
 The user ticks several records (checkboxes in a list) and runs the action on all of them at once. Use it when
 reviewing records one by one would be tedious but a bulk action for *everything* ([BC](#bc)) would be too broad —
 e.g. "approve these 3 requests I just reviewed together, leave the rest pending". A few rows can fail while the
 rest still succeed.
-
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6111/view/myexample6111list){:target="_blank"}
 
 ### How does it look?
 

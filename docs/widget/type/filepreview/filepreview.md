@@ -21,7 +21,7 @@ The file is shown at once, without a popup.
 !!! info
     Due to its fixed position, other widgets cannot be placed under FilePreview.
 
-    `"mode": "inline"` works only in FilePreview. In other widgets the file opens in a popup, as with `"mode": "popup"`.
+    In FilePreview `"mode": "inline"` shows the file on the whole widget: the field itself is not shown.
 
 ###  <a id="Howtoaddbacis">How to add?</a>
 ??? Example

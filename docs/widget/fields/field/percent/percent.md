@@ -709,3 +709,10 @@ See [snapshotKey](/widget/fields/property/snapshotkey/snapshotkey) for all featu
 
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample5900/view/myexample5900list){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/property/snapshotkey){:target="_blank"}
+
+### <a id="useGrouping">useGrouping</a>
+Available since [v3.0.3](/new/version3003/)
+
+The percent field shows the groups of three digits separated by spaces (1 234 567). `useGrouping: false` shows the
+number without the spaces (1234567). The default (not set or `true`) keeps the grouping.
+See [useGrouping](/widget/fields/field/number/number/#usegrouping) for the option and its samples.

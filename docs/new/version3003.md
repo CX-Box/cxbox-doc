@@ -75,6 +75,19 @@ The fix works for the widgets that show the row actions menu:
 === "Before"
     ![CXBOX-1463-AssocTreePopup-before.png](v3.0.3/CXBOX-1463-AssocTreePopup-before.png)
 
+#### Added: Number, money, percent - useGrouping option to turn off digit grouping
+<!-- CXBOX-1025 -->
+
+The number, money and percent fields show the groups of three digits separated by spaces (1 234 567).
+The new `useGrouping` option of a field in **_.widget.json_** turns the grouping off: with `"useGrouping": false`
+the number is shown without the spaces (1234567). The default (not set or `true`) keeps the grouping.
+See [useGrouping](https://doc.cxbox.org/widget/fields/field/number/number/#usegrouping).
+
+=== "After"
+    ![CXBOX-1025-after.png](v3.0.3/CXBOX-1025-after.png)
+=== "Before"
+    ![CXBOX-1025-before.png](v3.0.3/CXBOX-1025-before.png)
+
 
 #### Fixed: drillDownKey of the clicked widget
 <!-- CXBOX-1459 -->

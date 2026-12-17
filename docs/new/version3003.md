@@ -123,6 +123,38 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+#### Fixed: Drilldown - tooltip buttons and a field of a form block with drillDownKey
+<!-- CXBOX-297 -->
+
+Before - clicking a field opened the URL from `drillDownKey`, but the tooltip actions **Open link in new tab** and **Copy link address** had no URL when `rowMeta` supplied none. Fields in Form blocks ignored `drillDownKey` and opened the URL from `rowMeta`. The application silently ignored misspelled settings such as `drilldown` instead of `drillDown`.
+
+After - the tooltip actions use the same URL as a click. Fields in Form blocks use the URL from the record first. If the record field is empty, the field opens the URL from `rowMeta` only when the widget field explicitly sets `"drillDown": true`. The browser console now warns about incorrect capitalization of drilldown settings. See [Link from a record field: drillDownKey](https://doc.cxbox.org/features/element/drilldown/drilldown/#drilldownkey).
+
+=== "After"
+    A Form field in a block with `drillDownKey`: the click opens the view of the link from the record field, "Opened by drillDownKey".  
+    ![CXBOX-297-after.png](v3.0.3/CXBOX-297-after.png)
+=== "Before"
+    The same click opens the view of the link from rowMeta, "Opened by drill-down from meta".  
+    ![CXBOX-297-before.png](v3.0.3/CXBOX-297-before.png)
+
+#### Added: Drilldown - drillDownKey without drillDown, link type from the record
+<!-- CXBOX-1050 -->
+
+Previously, a widget field with `drillDownKey` required `"drillDown": true` to display a link. You can now omit `drillDown` to show a link only when the record provides a URL. An empty value (`null` or `""`) then displays plain text, even if `rowMeta` provides a URL.
+
+Set `"drillDown": true` explicitly to use the URL from `rowMeta` when the record field is empty. Set `"drillDown": false` to disable links for all records. See [Link availability: drillDown and drillDownKey](https://doc.cxbox.org/features/element/drilldown/drilldown/#drilldownkey_availability).
+
+To control how each record's URL opens, set `drillDownTypeKey` to the name of the record field containing the link type. If the setting is omitted or the value is empty or unknown, the URL from the record uses the type from `rowMeta`, even when `drillDown` is omitted. A URL from `rowMeta` always keeps its own type. If no valid type is available, the link opens inside the application. See [Link type from a record field: drillDownTypeKey](https://doc.cxbox.org/features/element/drilldown/drilldown/#drilldownkey_typekey).
+
+Field links retain the URL scheme supplied by the record or `rowMeta`. Applications should validate URLs before returning them.
+
+=== "After"
+    The column "drillDownKey without drillDown" is a link in the records with a value of the link field, the record without it shows plain text; the column with `"drillDown": false` is never a link.  
+    ![CXBOX-1050-after.png](v3.0.3/CXBOX-1050-after.png)
+=== "Before"
+    The column "drillDownKey without drillDown" is plain text in every record: a field was a link only with `"drillDown": "true"`.  
+    ![CXBOX-1050-before.png](v3.0.3/CXBOX-1050-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

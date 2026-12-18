@@ -123,6 +123,43 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+#### Fixed: Dictionary - icon of a value that is missing from the field meta `values`
+<!-- CXBOX-640 -->
+
+A record can still contain a value that users can no longer select. Previously, Dictionary looked up icons only in
+`values`. When the saved value was missing from that list, the field showed its text without the icon. In a read-only
+cell with `"mode": "icon"`, the cell appeared empty.
+
+Dictionary now uses the icon from `allValues` for that saved value in both read and edit modes. The default mode shows
+the icon next to the text. With `"mode": "icon"`, the field shows only the icon.
+
+In edit mode, a hidden, disabled option lets the field display the saved value. The dropdown and search still offer
+only entries from `values`. No configuration changes are required.
+
+**Read mode**
+
+=== "After"
+    The paper clip appears next to `Reference` in the list and on its own in the first row of **List icon mode**.
+
+    ![CXBOX-640-read-after.png](v3.0.3/CXBOX-640-read-after.png)
+
+=== "Before"
+    The list shows `Reference` without its icon. The corresponding cell in **List icon mode** is empty.
+
+    ![CXBOX-640-read-before.png](v3.0.3/CXBOX-640-read-before.png)
+
+**Edit mode**
+
+=== "After"
+    Both the editable row and the form show the paper clip next to `Reference`.
+
+    ![CXBOX-640-edit-after.png](v3.0.3/CXBOX-640-edit-after.png)
+
+=== "Before"
+    Both fields show `Reference` without its icon.
+
+    ![CXBOX-640-edit-before.png](v3.0.3/CXBOX-640-edit-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

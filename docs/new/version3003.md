@@ -123,6 +123,27 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+#### Fixed: Multivalue, AssocListPopup - switching rows in the popup does not save the parent form
+<!-- CXBOX-1482 -->
+
+When the multivalue field of a form had unsaved changes (for example one value was removed) and its
+[AssocListPopup](https://doc.cxbox.org/widget/type/assoclistpopup/assoclistpopup/) was open, moving the
+selection to another row of the popup saved the parent form as well: the autosave of the row switch sent
+a save of every business component with pending changes, the parent and the popup together, and the
+unsaved changes of the parent were committed without the user pressing Save.
+
+Now switching rows inside the popup saves only the business component of the popup, and the pending
+changes of the parent form stay unsaved until the user saves them.
+
+A click on the Primary checkbox of the popup no longer selects the row either: the checkbox stops the
+click from reaching the row, so the row stays unselected and its row meta is not requested.
+
+Cause: the autosave middleware treated a row switch in the popup as a row switch in any widget and saved
+all pending business components. It now checks the popup first: a row switch inside the popup business
+component saves only it, and only when it has pending changes of its own. The Primary checkbox of the
+popup also passed the click on to the row: the row was selected by the click on the checkbox and its row
+meta was requested. The checkbox now stops the click.
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

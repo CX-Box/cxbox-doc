@@ -8,6 +8,18 @@
 
 ### CXBOX ([Demo](https://demo.cxbox.org))
 
+#### Added: Column2D and Line2D - value axis visibility
+<!-- CXBOX-1484 -->
+
+[Column2D](/widget/type/column2d/column2d/#valueaxis) and [Line2D](/widget/type/line2d/line2d/#valueaxis)
+can hide the axis line (`yLine`), grid (`yGrid`) and numbers (`yLabel`) separately.
+Set a key to `null` in `options.chart2D` to hide that part. Omitted keys show it.
+In [DualAxes2D](/widget/type/dualaxes2d/dualaxes2d/#axis) set these options on the two chart widgets.
+
+Values on bars have a stronger outline for contrast on light backgrounds.
+
+![Values on horizontal bars](v3.0.3/CXBOX-1484.png)
+
 #### Fixed: List, Tree - column title with a value of the record
 <!-- CXBOX-1464 -->
 

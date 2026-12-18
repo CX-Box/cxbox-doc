@@ -26,6 +26,7 @@ Options of `options.chart2D`:
 | `groupFieldKey`         | no       | Field key that splits the bars of a category. One bar per value, the values are shown in the legend. See [Groups](#groups).    |
 | `stack`                 | no       | `true` puts the bars of a category one on top of the other. See [Stack](#stack).                                               |
 | `yMin`, `yMax`, `yStep` | no       | Scale and step of the Y axis. See [Axis scale and step](#axis).                                                                |
+| `yLine`, `yGrid`, `yLabel` | no | Show or hide the axis line, grid and numbers separately. See [Value axis](#valueaxis). |
 | `xMin`, `xMax`, `xStep` | no       | Scale and step of the X axis. Only for a numeric X field. See [Axis scale and step](#axis).                                    |
 | `descriptionFieldKey`   | no       | Field keys shown in the tooltip instead of the X value. See [Tooltip](#tooltip).                                               |
 | `mode`                  | no       | Direction in which the bars grow: `BT` (default, bottom-top), `TB`, `LR`, `RL`. See [Mode](#mode).                             |
@@ -407,6 +408,43 @@ For a text X field they are ignored, and the widget writes a message to the brow
     ```json
     --8<--
     {{ external_links.github_raw_doc }}/widgets/column2d/axes/myexample4255column2d.widget.json
+    --8<--
+    ```
+
+#### <a id="valueaxis">Value axis</a>
+Available since [v3.0.3](/new/version3003/)
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample4255){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/column2d/axes){:target="_blank"}
+
+Set an option to `null` to hide that part of the value axis. Omit the option to show it.
+
+| Option | What `null` hides |
+|--------|-------------------|
+| `yLine` | The axis line |
+| `yGrid` | The grid lines |
+| `yLabel` | The numbers on the scale |
+
+The value axis follows the bars. It is vertical in `BT` and `TB` and horizontal in `LR` and `RL`.
+The category names, axis title and scale stay the same.
+[Labels on the bars](#labelposition) work independently of `yLabel`.
+
+###### How does it look?
+=== "BT · No axis line"
+    ![Bars growing up without an axis line](value_axis_bt.png)
+=== "TB · No grid"
+    ![Bars growing down without a grid](value_axis_tb.png)
+=== "LR · Values on bars only"
+    ![Horizontal bars with values and no numeric scale](value_axis_lr.png)
+=== "RL · Grid without numbers"
+    ![Bars growing to the left with grid lines and no tick labels](value_axis_rl.png)
+
+###### How to add?
+??? Example
+    **Step1** Set **yLine**, **yGrid** and **yLabel** to `null` in **options.chart2D** to show the values only on the bars.
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/column2d/axes/myexample4255column2dlr.widget.json
     --8<--
     ```
 

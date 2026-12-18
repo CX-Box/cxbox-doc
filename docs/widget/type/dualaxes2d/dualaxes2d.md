@@ -238,7 +238,15 @@ _not applicable_
 Each Y axis takes `yMin`, `yMax`, `yStep` and the title from its chart widget. Without them the range is taken from the data.
 
 When both chart widgets have the same `yValueFieldKey`, the charts use one common Y scale:
-the right axis is hidden, and the options of the axis are taken from the first widget (and from the second one when the first has none).
+each scale setting comes from the first widget that specifies it.
+
+Available since [v3.0.3](/new/version3003/)
+
+Set `yLine`, `yGrid` or `yLabel` to `null` in **options.chart2D** of either
+[Column2D](/widget/type/column2d/column2d/#valueaxis) or [Line2D](/widget/type/line2d/line2d/#valueaxis)
+to hide its axis line, grid or numbers. Omit an option to show that part.
+On separate scales each widget controls its own side. On a shared scale each part appears once.
+Set the same option to `null` in both widgets to hide it on the shared scale.
 
 ###### How does it look?
 ![axis.png](axis.png)
@@ -246,6 +254,7 @@ the right axis is hidden, and the options of the axis are taken from the first w
 ###### How to add?
 ??? Example
     **Step1** Add **yMin**, **yMax**, **yStep** to **options.chart2D** of the chart widgets.
+    Set **yLine** and **yGrid** to `null` on the second widget to keep only the numbers on the right.
     ```json
     --8<--
     {{ external_links.github_raw_doc }}/widgets/dualaxes2d/axis/myexample4283column2d.widget.json

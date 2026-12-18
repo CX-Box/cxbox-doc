@@ -123,6 +123,15 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+#### Added: DualAxes2D - shared Y scale
+<!-- CXBOX-1492 -->
+
+Set `options.dual2D.syncYAxes` to `true` to compare two fields in the same units on a
+[shared Y scale](/widget/type/dualaxes2d/dualaxes2d/#syncyaxes).
+In the sales example, a month with below-average sales has a bar that ends below the average line.
+
+![Sales and monthly average](v3.0.3/CXBOX-1492.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

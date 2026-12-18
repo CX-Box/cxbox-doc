@@ -1,7 +1,7 @@
 # DualAxes2D
 
 `DualAxes2D` widget draws two 2D charts in one area: a [Column2D](/widget/type/column2d/column2d) chart and a [Line2D](/widget/type/line2d/line2d) chart
-(or two charts of the same type) share the X axis, and each chart has its own Y axis.
+(or two charts of the same type) share the X axis, and can use separate Y scales or a [shared Y scale](#syncyaxes).
 For example, the columns show the sum of the sales per month, and the line shows the number of the sales. The user can switch the chart to a table.
 
 ## Basics
@@ -11,9 +11,9 @@ For example, the columns show the sum of the sales per month, and the line shows
 ### How does it look?
 ![dualaxes2d.png](dualaxes2d.png)
 
-`DualAxes2D` has no chart settings of its own: it takes them from two chart widgets listed in `options.dual2D.widgets`.
+`DualAxes2D` combines the two chart widgets listed in `options.dual2D.widgets`.
 
-* The first widget is drawn with the left Y axis, the second one with the right Y axis.
+* With separate scales, the first widget uses the left Y axis and the second widget uses the right Y axis.
 * The widgets must have the type `Column2D` or `Line2D`.
 * The widgets must have the same business component as the `DualAxes2D` widget and the same `xValueFieldKey`.
 * The widgets must be added to the same view: the `DualAxes2D` widget finds them among the widgets of the view.
@@ -32,7 +32,8 @@ Options of `options.dual2D`:
 
 | Option    | Required | Description                                                                                                  |
 |-----------|----------|--------------------------------------------------------------------------------------------------------------|
-| `widgets` | yes      | Names of two widgets with the type `Column2D` or `Line2D`. The first one uses the left Y axis, the second one the right Y axis. |
+| `widgets` | yes      | Names of two widgets with the type `Column2D` or `Line2D`. Their order determines the left and right Y axes. |
+| `syncYAxes` | no | Use one Y scale for different fields in the same units. See [Shared Y scale](#syncyaxes). |
 | `maxRows` | no       | Height of the chart in rows of a standard form. See [Chart height](#chartheight).                            |
 
 ###  <a id="Howtoaddbacis">How to add?</a>
@@ -254,6 +255,38 @@ the right axis is hidden, and the options of the axis are taken from the first w
     ```json
     --8<--
     {{ external_links.github_raw_doc }}/widgets/dualaxes2d/axis/myexample4283line2d.widget.json
+    --8<--
+    ```
+
+#### <a id="syncyaxes">Shared Y scale</a>
+Available since [v3.0.3](/new/version3003/)
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample4290){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/dualaxes2d/syncyaxes){:target="_blank"}
+
+Use `syncYAxes: true` when both charts measure the same quantity. For example, monthly sales and their average
+are both in dollars. The average line at 7,083 lies above the April bar (7,000) and below the May bar (9,000).
+
+* With different `yValueFieldKey` values, the two scales are independent by default. Keep them separate for different units, such as dollars and the number of sales.
+* With the same `yValueFieldKey`, the charts always share a scale, even when `syncYAxes` is `false`.
+* A shared scale uses both data sets. For each of `yMin`, `yMax` and `yStep`, the first widget takes precedence. If it omits a setting, the second widget can supply it.
+
+###### How does it look?
+![Monthly sales and their average on the same scale](shared_scale.png)
+
+###### How to add?
+??? Example
+    **Step1** Return the monthly sales and the same monthly average in each record.
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/dualaxes2d/syncyaxes/MyExample4290Dao.java:getStats
+    --8<--
+    ```
+
+    **Step2** Set **syncYAxes** to `true` in **options.dual2D**. The column widget uses `sum` and the line widget uses `average`.
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/dualaxes2d/syncyaxes/myexample4290dualaxes2d.widget.json
     --8<--
     ```
 

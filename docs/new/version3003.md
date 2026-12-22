@@ -123,6 +123,23 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
+#### Fixed: User menu - switching roles after sign-in
+<!-- CXBOX-416 -->
+
+To reproduce the original issue, use a Demo build from before the CXBOX-341 workaround.
+
+1. Sign in with an account that has at least two roles.
+2. Click the profile icon in the upper-right corner to choose another role.
+
+In the affected build, opening the menu tried to reorder a read-only role list and triggered a page error. The user could not see the available roles or switch to another one. The role list is now sorted by display name before the menu opens.
+
+=== "After"
+    The profile menu opens and lists the available roles by name. Choosing another role opens its start page.
+    ![CXBOX-416-after.png](v3.0.3/CXBOX-416-after.png)
+=== "Before"
+    Clicking the profile icon triggers an error before the list of roles appears.
+    ![CXBOX-416-before.png](v3.0.3/CXBOX-416-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

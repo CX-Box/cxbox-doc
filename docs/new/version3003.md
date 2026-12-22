@@ -167,3 +167,8 @@ difference between attaching custom business logic to a standard CRUD action and
 `preAction` value (`CONFIRMATION`/`INFORMATION`/`ERROR`/`confirmWithWidget`) and every `postAction` value (`refreshBc`,
 `showMessage`, `drillDown`, `exportToExcel`, `downloadFile`, `downloadFileByUrl`,
 `delayedRefreshBC`, `postDelete`, plus `waitUntil`/`drillDownAndWaitUntil`, described in their own article).
+
+#### Added: List widget - row editing styles
+<!-- CXBOX-490 -->
+
+The [Widget List article](https://doc.cxbox.org/widget/type/list/list/#roweditingstyles) now describes single-click row editing, row highlighting, and how `inline`, `inlineForm`, and `none` interact with `widget` in `options.edit` and `options.create`.

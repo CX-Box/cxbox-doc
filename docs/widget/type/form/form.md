@@ -359,6 +359,19 @@ For example, you have three fields with widths of 12, 8, and 10 characters, resp
         [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3004/view/myexample3004emptyonlybuttonsform){:target="_blank"} ·
         [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/form/fieldslayoute/myexample3004emptyonlybuttonsform.widget.json){:target="_blank"}
  
+### <a id="anysource-multiple-forms">Several forms for one AnySource record</a>
+
+Use several Form widgets when one form's field layout cannot place the groups and actions where you need them. In this example, **Customer details** and **Product details** are side by side, with **Order actions** underneath. All three widgets have the same `bc`, so the fields and actions refer to the same selected record from the external source.
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample8310/view/myexample8310split){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/form/anysourcelayout){:target="_blank"}
+
+1. Add two Form widgets for the field groups. Set the same `bc` on each widget and exclude the shared actions through `options.actionGroups.exclude`.
+2. Add a third Form with the same `bc`, an empty `fields` array and an empty layout. Use `options.actionGroups.include` to place **Add**, **Save**, **Delete**, and **Cancel** there. To put the field groups side by side, use the same `position` and set `gridWidth` to 12 on each form. Give the actions widget a later `position` and a `gridWidth` of 24.
+3. Run validation in the BC service. When **Save** is clicked, the example reports a short customer name on **Customer details** and a short product name on **Product details**. Once both values are valid, **Save** persists the changes to the same record.
+
+The three editable fields **Customer**, **City**, and **Product** have `forceActive`. Changing **Customer** or **City** updates **Shipment label**, and changing **Product** updates **Product summary** before Save. The same updates occur when all three fields are in one form and when each is in its own form. Try the [one-form layout]({{ external_links.code_samples }}/ui/#/screen/myexample8310/view/myexample8310combined) and the [three-form layout]({{ external_links.code_samples }}/ui/#/screen/myexample8310/view/myexample8310separate).
+
 ## Standard Actions
 `Actions` show available actions as separate buttons see more [Actions](/widget/type/property/actions/actions).
 

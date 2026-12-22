@@ -167,3 +167,8 @@ difference between attaching custom business logic to a standard CRUD action and
 `preAction` value (`CONFIRMATION`/`INFORMATION`/`ERROR`/`confirmWithWidget`) and every `postAction` value (`refreshBc`,
 `showMessage`, `drillDown`, `exportToExcel`, `downloadFile`, `downloadFileByUrl`,
 `delayedRefreshBC`, `postDelete`, plus `waitUntil`/`drillDownAndWaitUntil`, described in their own article).
+
+#### Added: Form layout example for one AnySource record
+<!-- CXBOX-310 -->
+
+The [Form article](https://doc.cxbox.org/widget/type/form/form/#anysource-multiple-forms) shows how to edit one AnySource record in two forms and place the actions in a third widget. The example includes field validation across both forms and compares `forceActive` behavior when three fields are grouped in one form or distributed across three forms.

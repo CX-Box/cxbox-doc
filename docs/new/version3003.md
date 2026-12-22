@@ -6,6 +6,22 @@
 
 ## **Key updates December 2026**
 
+### CXBOX ([Demo](https://demo.cxbox.org))
+
+#### Fixed: User menu - role sorting during sign-in and role switching
+<!-- CXBOX-416 -->
+
+Sign-in and role switching now sort a copy of the roles returned by the API before passing them to `loginDone`. The user menu renders the stored order. The sorting still uses the display name, and the selected role and its default view come from the sign-in response.
+
+The original migration error occurred when the user menu tried to sort a frozen Redux array in place. The interim implementation in CXBOX-341 copied the roles in the menu. The new implementation establishes the order before the roles reach Redux.
+
+=== "After"
+    The user menu displays the roles on the local Demo build with the change.
+    ![CXBOX-416-after.png](v3.0.3/CXBOX-416-after.png)
+=== "Before"
+    The original in-place sort from before CXBOX-341 is reproduced on the local Demo. Opening the menu throws an error on the frozen array.
+    ![CXBOX-416-before.png](v3.0.3/CXBOX-416-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Filter groups, customization of columns and Excel export of the popup widgets

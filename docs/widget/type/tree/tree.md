@@ -246,22 +246,21 @@ see more  [Business component](/environment/businesscomponent/businesscomponent/
 
 ## <a id="Showcondition">Show condition</a>
 
-[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3261){:target="_blank"} ·
-[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/tree/base){:target="_blank"}
-
 * `no show condition - recommended`: widget always visible
+
+  [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3261){:target="_blank"} ·
+  [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/tree/base){:target="_blank"}
+
+* `show condition by current entity`: condition can include boolean expression depending on current entity fields. Field updates will trigger condition recalculation only on save or if field is force active
 
   [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3269){:target="_blank"} ·
   [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/tree/showcondition/bycurrententity){:target="_blank"}
 
-* `show condition by current entity`: condition can include boolean expression depending on current entity fields. Field updates will trigger condition recalculation only on save or if field is force active
+* `show condition by parent entity`: condition can include boolean expression depending on parent entity. Parent field updates will trigger condition recalculation only on save or if field is force active shown on same view
 
-<!--
   [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3269/view/myexample3276showcond){:target="_blank"} ·
   [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/tree/showcondition/byparententity){:target="_blank"}
- 
-* `show condition by parent entity`: condition can include boolean expression depending on parent entity. Parent field updates will trigger condition recalculation only on save or if field is force active shown on same view
--->
+
 !!! tips
     It is recommended not to use `Show condition` when possible, because wide usage of this feature makes application hard to support.
 
@@ -272,11 +271,8 @@ see more  [Business component](/environment/businesscomponent/businesscomponent/
     <video controls width="800">
     <source src="/widget/type/tree/show_cond_current.mp4" type="video/mp4">
     </video>
-
-<!--
 === "show condition by parent entity"
     ![show_cond.gif](show_cond.gif)
--->
 
 #### <a id="howtoadd">How to add?</a>
 ??? Example
@@ -291,7 +287,7 @@ see more  [Business component](/environment/businesscomponent/businesscomponent/
         {{ external_links.github_raw_doc }}/widgets/tree/showcondition/bycurrententity/myexample32692.widget.json
         --8<--
         ```
-<!--
+
     === "show condition by parent entity"
         **Step1** Add **showCondition** to **_.widget.json_**. see more [showCondition](/widget/type/property/showcondition/showcondition)
         ```json
@@ -299,7 +295,6 @@ see more  [Business component](/environment/businesscomponent/businesscomponent/
         {{ external_links.github_raw_doc }}/widgets/tree/showcondition/byparententity/myexample3277child.widget.json
         --8<--
         ```
--->
 
 ## <a id="fields">Fields</a>
 Fields Configuration. The fields array defines the individual fields present within the form.
@@ -314,7 +309,7 @@ Fields Configuration. The fields array defines the individual fields present wit
 
 * **"title"**
 
-  Description:  Field Title.
+  Description:  Field Title. It can show a value of the record, see [Calculated field title](#calculatedfieldtitle).
   
   Type: String(optional).
   
@@ -350,12 +345,46 @@ Fields Configuration. The fields array defines the individual fields present wit
              --8<--
           ```
 
+### <a id="calculatedfieldtitle">Calculated field title</a>
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6166/view/myexample6166tree){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/tree/fieldtitle){:target="_blank"}
+
+The title of a column can show a value of the record: the key of a field in `${...}`, e.g. `${customFieldTitle}`. The header of the table and the window of the columns ("Additional columns", "Change") show the value of the current record.
+
+#### How does it look?
+![fieldtitle.png](fieldtitle.png)
+
+#### How to add?
+??? Example
+    **Step 1** Add a field with the text of the title to the corresponding **DataResponseDTO**.
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/tree/fieldtitle/MyExample6166DTO.java:customFieldTitle
+    --8<--
+    ```
+    Fill it in the constructor of the DTO.
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/tree/fieldtitle/MyExample6166DTO.java:customFieldTitleValue
+    --8<--
+    ```
+
+    **Step 2** Add `${customFieldTitle}` to the **title** of the field in **_.widget.json_**.
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/widgets/tree/fieldtitle/widget/myexample6166tree.widget.json
+    --8<--
+    ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample6166/view/myexample6166tree){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/tree/fieldtitle){:target="_blank"}
+
 ## <a id="Fieldslayout">Options layout</a>
 **options.layout** - no use in this type.
 
 
 ## Actions
-`Actions` show available actions as separate buttons see more [Actions](/features/element/actions/actions).
+`Actions` show available actions as separate buttons see more [Actions](/widget/type/property/actions/actions).
 
 As for Tree widget, there are several actions. They are configured exactly like the actions of a [List widget](/widget/type/list/list): the same `create`, `edit`, `save`, `cancel-create`, `delete` actions and the same three ways of creating and editing a record — inline, inline-form and with view.
 
@@ -524,6 +553,8 @@ There are three methods to create a record:
 
 * [With view](#editwithview): You can edit a record by navigating to a view.
 
+After **Save** the row keeps its place among the rows of its node. `insertPosition` places only created rows and rows moved to another parent.
+
 ##### <a id="editline">Inline edit </a>
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3265/view/myexample3273tree){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/tree/actions/edit/basic){:target="_blank"}
@@ -643,7 +674,7 @@ The difference from a [List widget](/widget/type/list/list) is **what is refresh
 
 !!! info
     Sibling records and parent records are **not** refreshed automatically.
-    PostAction.refreshBC` is not supported for a Tree widget in this release: the root page is loaded again, but the expanded nodes and their already loaded child records stay as they are. If an action changes other records, reload the view.
+    If an action changes other records, return `PostAction.refreshBC`: the whole tree is loaded again, as a List widget reloads its page, and all nodes are collapsed.
 
 
 **Requests**

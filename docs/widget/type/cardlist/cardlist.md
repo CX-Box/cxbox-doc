@@ -260,7 +260,7 @@ Other fields are not shown on the card. They can be used in the create and edit 
 _not applicable_
 
 ## <a id="actions">Actions</a>
-`Actions` show available actions as separate buttons see more [Actions](/features/element/actions/actions).
+`Actions` show available actions as separate buttons see more [Actions](/widget/type/property/actions/actions).
 
 Record actions are shown as icons on the card. The widget actions (for example **Add**) are shown above the cards.
 

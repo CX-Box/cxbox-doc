@@ -360,7 +360,7 @@ For example, you have three fields with widths of 12, 8, and 10 characters, resp
         [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/form/fieldslayoute/myexample3004emptyonlybuttonsform.widget.json){:target="_blank"}
  
 ## Standard Actions
-`Actions` show available actions as separate buttons see more [Actions](/features/element/actions/actions).
+`Actions` show available actions as separate buttons see more [Actions](/widget/type/property/actions/actions).
 
 **Standard Actions**:
 

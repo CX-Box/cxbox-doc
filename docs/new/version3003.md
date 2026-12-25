@@ -176,6 +176,22 @@ only entries from `values`. No configuration changes are required.
 
     ![CXBOX-640-edit-before.png](v3.0.3/CXBOX-640-edit-before.png)
 
+#### Fixed: Customization of columns - the counter and the title of the lists do not overlap
+<!-- CXBOX-1134 -->
+
+The window of the columns (the item **Change** of the gear menu of a table widget, "Additional columns") shows two lists: the columns of the table ("Main") and the columns moved out of it ("Additional"). The header of every list shows the counter of the columns and the title of the list.
+
+Before - the title of the list was drawn over the counter: the title was positioned at the right edge of the header on its own, without regard to the counter, so with a long title (for example in Russian) the counter of the columns was covered and could not be read.
+
+After - the counter and the title stand side by side in one line and do not cover each other in any language. A title that does not fit the width is cut with an ellipsis and shows the full name in the tooltip of the browser.
+
+=== "After"
+    The counter and the title of both lists are side by side, nothing is covered.  
+    ![CXBOX-1134-after.png](v3.0.3/CXBOX-1134-after.png)
+=== "Before"
+    The title of the right list is drawn over its counter, "0 columns" cannot be read.  
+    ![CXBOX-1134-before.png](v3.0.3/CXBOX-1134-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

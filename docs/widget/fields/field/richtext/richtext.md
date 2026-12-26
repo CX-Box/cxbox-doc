@@ -338,6 +338,10 @@ The filter searches the stored value with formatting marks: `metal type` does no
 
 The value is checked as it is stored, with formatting marks. In the samples the value can contain no more than 50 characters: "A **short** note." counts 17 characters (`A **short** note.`), not 13.
 
+The `message` of a field level validation can contain manual line breaks (`\n`). They are kept in the error
+text: the message is shown on several lines, at the places the author put the breaks, both under the field in a
+Form and in the error tooltip of a List cell.
+
 ### How does it look?
 === "List widget"
     === "BusinessException"

@@ -372,6 +372,10 @@
    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample335){:target="_blank"} ·
    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multivalue/validationdynamic){:target="_blank"}
 
+The `message` of a field level validation can contain manual line breaks (`\n`). They are kept in the error
+text: the message is shown on several lines, at the places the author put the breaks, both under the field in a
+Form and in the error tooltip of a List cell.
+
 ### How does it look?
 === "List widget"
     === "BusinessException"

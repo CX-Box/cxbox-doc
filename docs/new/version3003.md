@@ -176,6 +176,21 @@ only entries from `values`. No configuration changes are required.
 
     ![CXBOX-640-edit-before.png](v3.0.3/CXBOX-640-edit-before.png)
 
+#### Added: Form, List - the field validation error text keeps manual line breaks
+<!-- CXBOX-980 -->
+
+A field validation message can contain manual line breaks (`\n`), for example in the `message` of a Bean Validation
+annotation. Before, the message was shown as a single paragraph: the browser collapsed the line breaks into spaces.
+Now the message is shown on several lines, at the places the author put the breaks, both under the field in a Form
+and in the error tooltip of a List cell.
+
+=== "After"
+    The message is shown on several lines, at the places of the `\n`.  
+    ![CXBOX-980-after.png](v3.0.3/CXBOX-980-after.png)
+=== "Before"
+    The same message collapsed into a single paragraph.  
+    ![CXBOX-980-before.png](v3.0.3/CXBOX-980-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

@@ -139,6 +139,20 @@ After - the checkbox is centred vertically against the label (`vertical-align: m
     The checkbox is higher than the label.  
     ![CXBOX-909-before.png](v3.0.3/CXBOX-909-before.png)
 
+#### Fixed: GroupingHierarchy - inline editing of the same record across widgets
+<!-- CXBOX-683 -->
+
+When two widgets on a view displayed the same record, clicking it in the second widget left the editor open in the first. The row click handler compared record IDs and missed the change of widget.
+
+The click now moves inline editing to the second widget. For example, users can select a record in **GroupingHierarchy (GH) widget Text**, then edit its date in **GroupingHierarchy (GH) widget DateTime**. The existing inline editing configuration applies. See [Inline edit](https://doc.cxbox.org/widget/type/groupinghierarchy/groupinghierarchy/#editline).
+
+=== "After"
+    The DateTime editor opens for the selected record.
+    ![DateTime field in edit mode](v3.0.3/CXBOX-683-after.png)
+=== "Before"
+    The same record in the DateTime widget stays in read mode after the click.
+    ![DateTime field in read mode](v3.0.3/CXBOX-683-before.png)
+
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
 #### Added: Description of suggestionPickList - search behavior

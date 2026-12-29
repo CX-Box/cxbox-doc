@@ -142,9 +142,15 @@ After - the checkbox is centred vertically against the label (`vertical-align: m
 #### Fixed: GroupingHierarchy - inline editing of the same record across widgets
 <!-- CXBOX-683 -->
 
-When two widgets on a view displayed the same record, clicking it in the second widget left the editor open in the first. The row click handler compared record IDs and missed the change of widget.
+When two widgets on a view displayed the same record, clicking it in the second widget left the editor open in the first.
 
-The click now moves inline editing to the second widget. For example, users can select a record in **GroupingHierarchy (GH) widget Text**, then edit its date in **GroupingHierarchy (GH) widget DateTime**. The existing inline editing configuration applies. See [Inline edit](https://doc.cxbox.org/widget/type/groupinghierarchy/groupinghierarchy/#editline).
+The click now moves inline editing to the second widget. For example, users can select a record in **GroupingHierarchy (GH) widget Text**, then edit its date in **GroupingHierarchy (GH) widget DateTime**. Editable fields use the standard row metadata configuration. See [Inline edit](https://doc.cxbox.org/widget/type/groupinghierarchy/groupinghierarchy/#editline).
+
+??? info "Implementation and impact"
+    - **Changed in `cxbox-demo` and `cxbox-code-samples`.** The `useTableRows` hook in `ui/src/components/widgets/Table/hooks/useTableRows.ts` handles row clicks. Its `handleRow` callback previously compared only the record ID, so it skipped `selectTableRowInit` when the same record was clicked in another widget. The callback now compares both `widgetName` and `rowId` and refreshes when either value changes.
+    - **Widget scope.** `GroupingHierarchy` and `List` use `Table`. `TreeTable` uses the same hook for interactive tree nodes. Table and tree popups also reuse these components. The change affects row clicks routed through inline edit selection (`selectEditableRow`). `TableCell` displays the editor when editing is allowed and the selected widget, row, and business component cursor match.
+    - **Selection and saving.** `autosaveMiddleware` processes pending changes that qualify for autosave before switching the editor. `selectTableRowInitEpic` dispatches `selectTableRow` to update `view.selectedRow`. It selects a new business component cursor only when the target record differs from the current cursor. Clicking the same record in a second widget of that business component therefore keeps its cursor in place.
+    - **Regression coverage.** `BugFixTests.groupingHierarchySwitchesEditorForSameRecord` opens the Text editor, selects the same record in DateTime, and checks that the date editor opens and the Text editor closes. The local checks also covered autosaving and reloading the updated date, the List row menu, and the GroupingHierarchy column settings. [Regression test PR](https://github.com/CX-Box/cxbox-code-samples/pull/862).
 
 === "After"
     The DateTime editor opens for the selected record.

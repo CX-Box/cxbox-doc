@@ -123,19 +123,28 @@ After - these widgets work with a Tree of the same business component, with no e
     The same view, the console has the error `Tree widget cannot be used simultaneously` for each Info widget (the console is filtered by this text).  
     ![CXBOX-1454-before.png](v3.0.3/CXBOX-1454-before.png)
 
-#### Fixed: Drilldown - tooltip buttons and a field of a form block with drillDownKey
+#### Fixed: Drilldown - tooltip actions, Form blocks and multifield links with drillDownKey
 <!-- CXBOX-297 -->
 
-Before - clicking a field opened the URL from `drillDownKey`, but the tooltip actions **Open link in new tab** and **Copy link address** had no URL when `rowMeta` supplied none. Fields in Form blocks ignored `drillDownKey` and opened the URL from `rowMeta`. The application silently ignored misspelled settings such as `drilldown` instead of `drillDown`.
+Previously, **Open link in new tab** and **Copy link address** had no URL when only the record supplied one. These tooltip actions now use the same URL as a click on the field.
 
-After - the tooltip actions use the same URL as a click. Fields in Form blocks use the URL from the record first. If the record field is empty, the field opens the URL from `rowMeta` only when the widget field explicitly sets `"drillDown": true`. The browser console now warns about incorrect capitalization of drilldown settings. See [Link from a record field: drillDownKey](https://doc.cxbox.org/features/element/drilldown/drilldown/#drilldownkey).
+Fields in Form blocks previously ignored `drillDownKey`. They now use the URL from the record first. If the record field is empty, they use the URL from `rowMeta` only with `"drillDown": true`.
+See [Link from a record field: drillDownKey](https://doc.cxbox.org/features/element/drilldown/drilldown/#drilldownkey).
+
+Each field inside a multifield now supports its own `drillDownKey`. Configure links on the individual fields in the `fields` array.
+See [Links inside a multifield](https://doc.cxbox.org/features/element/drilldown/drilldown/#drilldownkey_multifield).
+
+The browser console now warns about incorrect capitalization such as `drilldown` instead of `drillDown`.
+It also warns if the multifield itself has `drillDown` enabled or specifies `drillDownKey` or `drillDownTypeKey`.
 
 === "After"
-    A Form field in a block with `drillDownKey`: the click opens the view of the link from the record field, "Opened by drillDownKey".  
-    ![CXBOX-297-after.png](v3.0.3/CXBOX-297-after.png)
+    Radio and Money are separate links in **Custom Field Multifield**.
+
+    ![Radio and Money are separate links in Custom Field Multifield](v3.0.3/CXBOX-297-multifield-after.png)
 === "Before"
-    The same click opens the view of the link from rowMeta, "Opened by drill-down from meta".  
-    ![CXBOX-297-before.png](v3.0.3/CXBOX-297-before.png)
+    Radio and Money appear as plain text in **Custom Field Multifield**.
+
+    ![Radio and Money appear as plain text in Custom Field Multifield](v3.0.3/CXBOX-297-multifield-before.png)
 
 #### Added: Drilldown - drillDownKey without drillDown, link type from the record
 <!-- CXBOX-1050 -->
@@ -149,10 +158,12 @@ To control how each record's URL opens, set `drillDownTypeKey` to the name of th
 Field links retain the URL scheme supplied by the record or `rowMeta`. Applications should validate URLs before returning them.
 
 === "After"
-    The column "drillDownKey without drillDown" is a link in the records with a value of the link field, the record without it shows plain text; the column with `"drillDown": false` is never a link.  
+    The **drillDownKey without drillDown** column shows a link only when the record provides a URL. The column with `"drillDown": false` always shows plain text.
+
     ![CXBOX-1050-after.png](v3.0.3/CXBOX-1050-after.png)
 === "Before"
-    The column "drillDownKey without drillDown" is plain text in every record: a field was a link only with `"drillDown": "true"`.  
+    The **drillDownKey without drillDown** column shows plain text in every record. A link required `"drillDown": true`.
+
     ![CXBOX-1050-before.png](v3.0.3/CXBOX-1050-before.png)
 
 ### CXBOX [documentation](https://doc.cxbox.org/)

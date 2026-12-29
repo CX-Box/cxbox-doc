@@ -2,7 +2,14 @@
 
 `FileUpload` is a component that allows to view and attach single file.
 
-**We support visualization for the following types:**: .webp,.svg,.png,.gif,.jpg,.jpeg,.jfif,.bmp,.dpg,.ico,.heic,.heif,.pdf,.mp3,.wav,.m4a
+=== "List widget"
+    ![img_list.png](img_list.png)
+=== "Info widget"
+    ![img_info.png](img_info.png)
+=== "Form widget"
+    ![img_form.png](img_form.png)
+
+**We support visualization for the following types:** .webp,.svg,.png,.gif,.jpg,.jpeg,.jfif,.bmp,.dpg,.ico,.heic,.heif,.pdf,.mp3,.wav,.m4a
 
 !!! info
     * When a file is selected, it is stored in the storage system immediately, which then generates a unique "file ID". When the save button is clicked, only this "file ID" is sent to the backend
@@ -12,16 +19,6 @@
 ## Basics
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample94){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/fileupload/basic){:target="_blank"}
-
-### How does it look?
-
-=== "List widget"
-    ![img_list.png](img_list.png)
-=== "Info widget"
-    ![img_info.png](img_info.png)
-=== "Form widget"
-    ![img_form.png](img_form.png)
-
 
 ### How to add?
 
@@ -84,6 +81,12 @@
     
         [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample94){:target="_blank"} ·
         [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/fileupload/basic){:target="_blank"}
+
+**Authorization**
+
+The client adds the current user's authorization token to both single-file and bulk upload requests. The file API requires authentication for uploads, previews, and downloads.
+
+Available since [v2.0.4](../../../../new/version204.md#file-api-authorization).
 
 ## Placeholder
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample100){:target="_blank"} ·

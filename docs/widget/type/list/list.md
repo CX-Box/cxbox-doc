@@ -414,25 +414,44 @@ With `Create with view`, clicking the "Add" button opens a separate view that di
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/list/actions/create/newview){:target="_blank"}
 
 
-#### Edit 
-`Edit` enables you to change the field value. Just like with `Create` button, there are three ways of implementing this Action. 
+#### Edit
 
-There are three methods to create a record:
+Edit a record [directly in the row](#editline), [in a form within the current view](#editwithwidget), or [in a separate view](#editwithview).
 
-* [Inline edit](#editline): You can edit a line directly.
+##### <a id="roweditingstyles">Row editing styles</a>
 
-* [Inline-form](#editwithwidget): You can edit data using a form widget without leaving your current view.
+Set `style` in `options.edit` in the List `.widget.json` to control how existing rows open for editing. The same settings under `options.create` control how new rows open.
 
-* [With view](#editwithview): You can edit a record by navigating to a view.
+| `style` | `widget` | Result |
+| --- | --- | --- |
+| `inline` | Any | Edit the row directly in the table. |
+| `inlineForm` | Available form widget | Open the specified form in the current view. |
+| `inlineForm` | Omitted or unavailable | Edit the row directly in the table. |
+| `none` | Any | Keep the row in read-only mode. |
+| Omitted | Available form widget | Open the specified form in the current view. |
+| Omitted | Omitted or unavailable | Edit the row directly in the table. |
+
+An explicit `inline` or `none` takes precedence over `widget`. Set `options.edit.style` to `none` to keep a row in read-only mode when clicked.
+
+=== "Read-only row"
+    ![A row stays in read-only mode when clicked with style set to none](../../../new/v2.0.6/style_none.gif)
+
+=== "Style priority"
+    ![Row editing with different style values and a form widget configured](../../../new/v2.0.6/different_style_for_inlineForm.gif)
+
+The editing modes were introduced in [v2.0.6](../../../new/version206.md#changed-the-editing-row-format).
 
 ##### <a id="editline">Inline edit </a>
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3700){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/list/actions/edit/basic){:target="_blank"}
 
 
-`Edit Inline` implies inline-edit. Click twice on the value you want to change.
+Click the row once to enter inline edit mode. All editable fields in the row open for editing at the same time. Read-only fields stay read-only.
+
+The List highlights the row under the pointer and the row being edited. You can customize the row colors in the frontend styles for hover (pointer over the row), focus (row receives focus), and active (row in edit mode).
+
 ###### How does it look?
-![list_edit_basic.gif](list_edit_basic.gif)
+![A single click opens the editable fields in the row](../../../new/v2.0.6/row_edit.gif)
 
 ###### How to add?
 ??? Example
@@ -447,11 +466,11 @@ There are three methods to create a record:
     [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3700){:target="_blank"} ·
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/list/actions/edit/basic){:target="_blank"}
 
-##### <a id="editwithwidger">Inline-form</a>
+##### <a id="editwithwidger"></a><a id="editwithwidget">Inline-form</a>
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3065){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/widgets/list/actions/edit/withwidget){:target="_blank"}
 
-`Edit with widget` opens an additional widget when clicking the edit icon in the row. 
+Click the edit icon in the row to open the form configured in `options.edit.widget`. Set `options.edit.style` to `inlineForm` to choose this mode explicitly.
 
 ###### How does it look?
 ![list_edit_with_widget.gif](list_edit_with_widget.gif)

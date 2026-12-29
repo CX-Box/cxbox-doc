@@ -1,6 +1,8 @@
 # suggestionPickList
 `suggestionPickList` is a component that allows you to select values from a dropdown list and display data from various external sources, such as microservices, files, and others.
  
+For database-backed suggestions, see [Fuzzy Search](../../../../features/element/fuzzysearch/fuzzySearch.md) to match words in any order and enable typo tolerance on PostgreSQL.
+
 ## Basics
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3080){:target="_blank"} ·
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/suggestion/basic){:target="_blank"}

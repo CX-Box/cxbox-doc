@@ -146,10 +146,16 @@ When two widgets on a view displayed the same record, clicking it in the second 
 
 The click now moves inline editing to the second widget. For example, users can select a record in **GroupingHierarchy (GH) widget Text**, then edit its date in **GroupingHierarchy (GH) widget DateTime**. Editable fields use the standard row metadata configuration. See [Inline edit](https://doc.cxbox.org/widget/type/groupinghierarchy/groupinghierarchy/#editline).
 
+In Hierarchy mode, records with an unchecked checkbox (`false`) or a numeric zero (`0`) now appear under their grouping value. Expand a group with multiple records to access and edit the remaining rows.
+
+Grouping uses only the [supported field types](../widget/type/groupinghierarchy/groupinghierarchy.md). If a configuration lists only unsupported grouping fields, the widget displays its records in Table mode.
+
 ??? info "Implementation and impact"
     - **Changed in `cxbox-demo` and `cxbox-code-samples`.** The `useTableRows` hook in `ui/src/components/widgets/Table/hooks/useTableRows.ts` handles row clicks. Its `handleRow` callback previously compared only the record ID, so it skipped `selectTableRowInit` when the same record was clicked in another widget. The callback now compares both `widgetName` and `rowId` and refreshes when either value changes.
     - **Widget scope.** `GroupingHierarchy` and `List` use `Table`. `TreeTable` uses the same hook for interactive tree nodes. Table and tree popups also reuse these components. The change affects row clicks routed through inline edit selection (`selectEditableRow`). `TableCell` displays the editor when editing is allowed and the selected widget, row, and business component cursor match.
     - **Selection and saving.** `autosaveMiddleware` processes pending changes that qualify for autosave before switching the editor. `selectTableRowInitEpic` dispatches `selectTableRow` to update `view.selectedRow`. It selects a new business component cursor only when the target record differs from the current cursor. Clicking the same record in a second widget of that business component therefore keeps its cursor in place.
+    - **Group paths and expansion.** `getGroupPaths` builds a path from the populated grouping values. `TableCell` checks for a value when rendering the expand control and its record counter. Both now use the hierarchy's `isExistRecordItem` helper, which accepts `false` and `0`. Missing values still follow the existing unallocated-row logic.
+    - **Supported fields.** `useGroupingHierarchy` reads the supported grouping keys from `getGroupingFieldKeys`. The same keys control the tree, grouping headers, and expand controls. The widget offers Hierarchy mode when at least one configured field supports grouping.
     - **Regression coverage.** `BugFixTests.groupingHierarchySwitchesEditorForSameRecord` opens the Text editor, selects the same record in DateTime, and checks that the date editor opens and the Text editor closes. The local checks also covered autosaving and reloading the updated date, the List row menu, and the GroupingHierarchy column settings. [Regression test PR](https://github.com/CX-Box/cxbox-code-samples/pull/862).
 
 === "After"

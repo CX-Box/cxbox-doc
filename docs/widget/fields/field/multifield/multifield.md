@@ -216,7 +216,35 @@ Fields of type hint can be filtered as well: the filtering is case-insensitive a
     [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/fields/multifield/filtration){:target="_blank"}
 
 ## Drilldown
-_not applicable_
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/MyExample4300/view/MyExample4300DrilldownKey){:target="_blank"} ·
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/drilldown/drilldownfilter){:target="_blank"}
+
+Configure [drilldown](/features/element/drilldown/drilldown/) separately for each field inside a multifield.
+You can link some values and leave others as plain text. The multifield itself does not support drilldown.
+
+### How does it look?
+
+=== "List widget"
+    ![Radio and Money links in Custom Field Multifield](../../../../new/v3.0.3/CXBOX-297-multifield-after.png)
+
+### How to add?
+??? Example
+    === "List widget"
+        **Step 1** Add a URL field to the DTO for each link and populate it for each record.
+
+        **Step 2** In the widget's `.widget.json` file, find the multifield's `fields` array.
+        For each value you want to make clickable, set `drillDownKey` to the name of the corresponding URL field in the DTO.
+
+        ```json
+        --8<--
+        {{ external_links.github_raw_doc }}/feature/drilldown/drilldownfilter/myexample4300withdrilldownkeylist.widget.json
+        --8<--
+        ```
+
+    [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/MyExample4300/view/MyExample4300DrilldownKey){:target="_blank"} ·
+    [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/drilldown/drilldownfilter){:target="_blank"}
+
+[Advanced customization](/features/element/drilldown/drilldown/#drilldownkey_multifield)
 
 ## Validation
 _not applicable_

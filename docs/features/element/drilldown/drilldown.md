@@ -313,28 +313,19 @@ screen/meeting/view/meetingview/meeting/1100012
 [:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/myexample3627){:target="_blank"}
 [:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/drilldown/drilldownkey){:target="_blank"}
 
-`drillDownKey` names the record field that contains the link. The backend supplies the URL in a DTO field.
-Set `drillDownKey` on the widget field to the name of that DTO field.
+Set `drillDownKey` on a widget field to the name of the DTO field that supplies the URL for each record.
+Each widget reads its own settings, so the same field can open different links in different widgets.
 
-Widgets of the same business component can open different links for the same field.
-In sample 3627, both the Form and the List set `"drillDown": true` on the field.
-
-* The Form field has no `drillDownKey` and opens the link from `rowMeta`.
-* The List field uses `drillDownKey` to open the link from the record. If the record field is empty, it opens the link from `rowMeta`, if available.
-
-**To use a URL from `rowMeta`, explicitly set `"drillDown": true` on the widget field.**
-If neither source provides a URL, clicking the field opens nothing. See the **Chart** tab in sample 3627.
+With `"drillDown": true`, the widget uses the URL from the record first. If you omit `drillDownKey` or the record field is empty, the widget uses the URL from `rowMeta`, if available.
+If neither source provides a URL, clicking the field opens nothing.
 
 See [Link availability](#drilldownkey_availability) for the effect of omitting `drillDown` and
 [Link type from a record field](#drilldownkey_typekey) for how the link opens.
 
 The field uses the URL supplied by the record or `rowMeta` without filtering its scheme.
 Validate URLs in your application before returning them, especially if users can edit the source field.
-The browser may still restrict navigation.
 
-To check the original address in [sample 3632]({{ external_links.code_samples }}/ui/#/screen/myexample3632), find `data:text/plain,CXBOX-1050` in the **Link** column.
-Hover over **Copy plain text URL, external from the record** and select **Copy link address**.
-The clipboard should contain the exact value from **Link**.
+The tooltip actions **Open link in new tab** and **Copy link address** use the same URL as a click on the field.
 
 Widget field settings are case-sensitive. If you write `drilldownKey` instead of `drillDownKey`, the application ignores the setting and logs a warning in the browser console.
 
@@ -343,7 +334,7 @@ Widget field settings are case-sensitive. If you write `drilldownKey` instead of
 
 ### How to add?
 ??? Example
-    **Step 1** Add a field with the link to the DTO and fill it.
+    **Step 1** Add a URL field to the DTO and populate it for each record that needs a link.
 
     ```java
     --8<--
@@ -366,12 +357,49 @@ Widget field settings are case-sensitive. If you write `drilldownKey` instead of
     --8<--
     ```
 
-    **Step 3** Use `fields.setDrilldown` in `FieldMetaBuilder` to supply the URL in `rowMeta`.
-    In this example, the Form field uses this URL because it sets `"drillDown": true` and omits `drillDownKey`.
+    **Step 3 (optional)** To provide a fallback URL in `rowMeta`, call `fields.setDrilldown` in `FieldMetaBuilder`.
 
     ```java
     --8<--
     {{ external_links.github_raw_doc }}/feature/drilldown/drilldownkey/MyExample3627Meta.java:buildRowDependentMeta
+    --8<--
+    ```
+
+### <a id="drilldownkey_multifield">Links inside a multifield</a>
+Available since [v3.0.3](/new/version3003/)
+
+[:material-play-circle: Live Sample]({{ external_links.code_samples }}/ui/#/screen/MyExample4300/view/MyExample4300DrilldownKey){:target="_blank"}
+[:fontawesome-brands-github: GitHub]({{ external_links.github_ui }}/{{ external_links.github_branch }}/src/main/java/org/demo/documentation/feature/drilldown/drilldownfilter){:target="_blank"}
+
+Each field inside a [multifield](/widget/fields/field/multifield/multifield/#drilldown) can have its own `drillDownKey`.
+Links in the same cell can open different views or apply different filters to the same view.
+
+Configure drilldown on the individual fields in the `fields` array.
+The browser console warns if you enable `drillDown` or set `drillDownKey` or `drillDownTypeKey` on the multifield itself.
+
+#### How does it look?
+
+![Radio and Money links in Custom Field Multifield](../../../new/v3.0.3/CXBOX-297-multifield-after.png)
+
+#### How to add?
+
+??? Example
+    **Step 1** Add a DTO field for each distinct URL.
+
+    **Step 2** Populate the URL fields when mapping each record to the DTO. Include any filters in the corresponding URL.
+
+    ```java
+    --8<--
+    {{ external_links.github_raw_doc }}/feature/drilldown/drilldownfilter/MyExample4300WithDrilldownKeyService.java
+    --8<--
+    ```
+
+    **Step 3** In the widget's `.widget.json` file, set each nested field's `drillDownKey` to the name of its URL field in the DTO.
+    If the same value also appears in a standalone column with a different link, use a separate `key` and `drillDownKey` for the nested field.
+
+    ```json
+    --8<--
+    {{ external_links.github_raw_doc }}/feature/drilldown/drilldownfilter/myexample4300withdrilldownkeylist.widget.json
     --8<--
     ```
 
@@ -390,11 +418,7 @@ An explicit `drillDown` setting takes precedence.
 | `drillDownKey` without `drillDown` | URL from the record | No link, even if `rowMeta` provides a URL |
 | `"drillDown": false` and `drillDownKey` | No link | No link |
 
-In sample 3632, open **Link and type from rowMeta** and find a row with an empty **Link**.
-Both columns have a URL in `rowMeta`. **With drillDown** opens the record form in a new tab.
-**Without drillDown** displays plain text.
-
-These rules apply to List, Form, Info, CardList, CardCarouselList, charts, StatsBlock, RelationGraph, CalendarList and CalendarYearList.
+These rules apply to List, Form, Info and other widgets that support drilldown.
 
 ### <a id="drilldownkey_typekey">Link type from a record field: drillDownTypeKey</a>
 Available since [v3.0.3](/new/version3003/)
@@ -411,13 +435,10 @@ Use `drillDownTypeKey` only with `drillDownKey`. The supported [drilldown types]
 * A URL from `rowMeta` always uses its own type. The application ignores `drillDownTypeKey` for this URL.
 * If no valid type is available, the link opens inside the application.
 
-In sample 3632, the **Link and type from rowMeta** tab uses `relativeNew` in `rowMeta`.
-When **Link** contains a URL and **Link type** is empty, clicking either **With drillDown** or **Without drillDown** opens the list in a new tab.
-
 #### How to add?
 
 ??? Example
-    **Step 1** Add the fields with the link and with its type to the DTO and fill them.
+    **Step 1** Add fields for the URL and link type to the DTO and populate them for each record.
 
     ```java
     --8<--

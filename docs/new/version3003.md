@@ -83,23 +83,23 @@ Before - when several widgets of a view show one business component, the click o
 
 After - `drillDownKey` is taken from the field of the clicked widget, see [Link from a record field: drillDownKey](/features/element/drilldown/drilldown/#drilldownkey).
 
-#### Fixed: Column customization - newly added fields appear with a saved order
+#### Fixed: List, Tree - new columns appear when a column order is saved
 <!-- CXBOX-665 -->
 
-Before - when a user had a saved order of the columns (after dragging a column or changing the columns in the window "Change"), a field added to the widget later was not shown in the table. The table, the window of the columns and the Excel export of List and Tree took only the fields listed in the saved order and dropped all the others. Dragging columns did not help either: the new order was built from the same incomplete list.
+Previously, List and Tree built the column list using only the field keys in the user's saved order. If a developer added a visible field to the widget, the field could appear in **Change** even though it was missing from the table and from Excel exports of List widgets.
 
-After - the columns of the saved order keep their places and the fields that are not in the saved order are shown after them, in the order of the widget metadata. The new column can be dragged like any other, and the new order is saved with it. Fields that the user moved to "Additional" stay hidden, fields that are no longer in the widget are ignored. List, Tree and the Excel export use the same calculation.
+List and Tree now append new visible columns in widget metadata order, preserving the relative order of the saved columns. Users can drag a new column to a different position and keep it there after reloading the page. Excel exports from List follow the visible column order.
+
+Columns moved to **Additional** stay hidden. When a user reorders columns or changes their visibility, the application removes obsolete keys from the saved order. Fields temporarily hidden with `hidden: true` or `type: hidden` keep their keys in the saved order.
 
 === "After"
-    The saved order Radio, Percent, Input is kept, the new field Custom Field Text is shown after it and can be dragged to another place.
-    <video controls width="800">
-    <source src="/new/v3.0.3/CXBOX-665-after.mp4" type="video/mp4">
-    </video>
+    **Custom Field Text** appears after **Custom Field Percent**.
+
+    ![CXBOX-665-after.png](v3.0.3/CXBOX-665-after.png)
 === "Before"
-    The same saved order: Custom Field Text is not shown and cannot be dragged.
-    <video controls width="800">
-    <source src="/new/v3.0.3/CXBOX-665-before.mp4" type="video/mp4">
-    </video>
+    With the same saved order, the table ends at **Custom Field Percent**.
+
+    ![CXBOX-665-before.png](v3.0.3/CXBOX-665-before.png)
 
 ### CXBOX [documentation](https://doc.cxbox.org/)
 
